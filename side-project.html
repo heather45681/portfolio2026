@@ -175,6 +175,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
         <li><b>Claude Haiku（Anthropic API）：</b>在工具裡依我的口吻產生健檢建議。</li>
         <li><b>Cloudflare Workers、KV、Turnstile：</b>部署網站與 API、記錄每日次數、擋機器人。</li>
         <li><b>Google PageSpeed Insights API：</b>取得速度、無障礙與 SEO 分數。</li>
+        <li><b>Microsoft Clarity：</b>事件追蹤、熱點圖和錄影，看使用者在哪裡卡住。</li>
         <li><b>GitHub：</b>推送後自動部署。</li>
       </ul>
       <p class="sub-h">AI 幫了什麼</p>
@@ -187,8 +188,17 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   </section>
 
   <section class="sec">
+    <h2>上線後用數據迭代</h2>
+    <div class="body">
+      <p>上線後我用 Microsoft Clarity 追蹤每次健檢的開始、完成和失敗，並記下失敗原因，再搭配熱點圖和錄影，找出使用者卡住的地方。</p>
+      <div class="fix"><span>數據</span><p>有一週健檢完成 37 次、失敗 36 次，失敗率約 49%。看失敗原因，多半是 AI 服務忙碌，不是使用者操作錯誤。</p><span>修正</span><p>忙碌時先自動重試一次，仍失敗才暫停，並告訴使用者要等多久；這類失敗不扣使用次數。下一週失敗率降到約 38%。</p></div>
+      <div class="fix"><span>數據</span><p>熱點圖顯示，手機使用者的第一下和最後一下點擊，都落在顯示「驗證中…」的按鈕上。很多人一直點一顆鎖住的按鈕，然後離開。</p><span>修正</span><p>查出人機驗證卡住或失敗時，按鈕不會解鎖，使用者也不知道下一步。改成 12 秒沒通過就解鎖並說明怎麼做，每種卡住的情況都記成事件，持續追蹤成效。</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
     <h2>成果</h2>
-    <div class="body"><p>已上線，任何人都可以免費試用。</p><a class="go" href="check.html?lang=zh&amp;from=portfolio">試用工具 <span class="ar ar-ne">↗</span></a></div>
+    <div class="body"><p>已上線，任何人都可以免費試用。最近一週有 464 次造訪，約 78% 來自手機。</p><a class="go" href="check.html?lang=zh&amp;from=portfolio">試用工具 <span class="ar ar-ne">↗</span></a></div>
   </section>
 
   <section class="sec">
@@ -248,6 +258,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
         <li><b>Claude Haiku (Anthropic API):</b> writes the findings inside the tool, in my voice.</li>
         <li><b>Cloudflare Workers, KV and Turnstile:</b> hosting the site and API, counting daily checks, and keeping bots out.</li>
         <li><b>Google PageSpeed Insights API:</b> speed, accessibility and SEO scores.</li>
+        <li><b>Microsoft Clarity:</b> event tracking, heatmaps and recordings to see where people get stuck.</li>
         <li><b>GitHub:</b> automatic deploys on every push.</li>
       </ul>
       <p class="sub-h">What AI did</p>
@@ -260,8 +271,17 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   </section>
 
   <section class="sec">
+    <h2>Iterating with data</h2>
+    <div class="body">
+      <p>After launch I tracked every check in Microsoft Clarity, including starts, completions, failures and the reason for each failure, and used heatmaps and recordings to find where people got stuck.</p>
+      <div class="fix"><span>Data</span><p>One week had 37 completed checks and 36 failures, a failure rate of about 49%. Most failures came from the AI service being busy, not from anything users did.</p><span>Fix</span><p>When the service is busy, the tool now retries once, then pauses and tells people how long to wait, and these failures don't count toward the daily limit. The next week the failure rate dropped to about 38%.</p></div>
+      <div class="fix"><span>Data</span><p>Heatmaps showed mobile users' first and last taps both landed on a locked "Verifying…" button. Many people kept tapping it, then left.</p><span>Fix</span><p>When the human check stalled or failed, the button never unlocked and gave no next step. It now unlocks after 12 seconds and explains what to do, and each kind of stall is logged as an event so I can track the effect.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
     <h2>Outcome</h2>
-    <div class="body"><p>Live and free for anyone to try.</p><a class="go" href="check.html?lang=en&amp;from=portfolio">Try the tool <span class="ar ar-ne">↗</span></a></div>
+    <div class="body"><p>Live and free for anyone to try. In the latest week it had 464 sessions, about 78% on mobile.</p><a class="go" href="check.html?lang=en&amp;from=portfolio">Try the tool <span class="ar ar-ne">↗</span></a></div>
   </section>
 
   <section class="sec">
