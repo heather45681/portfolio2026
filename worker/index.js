@@ -82,7 +82,7 @@ async function handleCheck(request, env, ctx) {
   if (!human) return json({ error: 'turnstile' }, 403);
 
   // 2. cached result for this URL: free, does not use quota
-  const cacheKey = `c17:${lang}:${target.href}`; // bump the prefix when the prompt changes
+  const cacheKey = `c18:${lang}:${target.href}`; // bump the prefix when the prompt changes
   const cached = await env.KV.get(cacheKey, 'json');
   if (cached) return json({ ...cached, cached: true });
 
@@ -467,7 +467,8 @@ async function readPage(target, env) {
   const push = (arr, v, max, len = 120) => { v = v.replace(/\s+/g, ' ').trim(); if (v && arr.length < max) arr.push(v.slice(0, len)); };
   const sig = { svg: 0, svgViewBox: [], svgStroke: [], svgSize: [], iconSets: [], radius: [], deadLinks: 0, anchors: [], gradientText: 0, generator: '', favicon: false, altValues: [],
     placeholderImages: [], fakeContacts: [], socialHomeOnly: [], builderTraces: [], faviconHref: '', fonts: [], aiGradientClasses: 0, aiGradientInline: 0, og: { image: false, title: false }, altFilenames: [], cjkChars: 0, latinChars: 0, langToggleEn: false, langToggleLocal: false,
-    contact: { email: false, emailObfuscated: false, phone: false, chat: false, form: false, contactPage: false }, jsSections: false };
+    contact: { email: false, emailObfuscated: false, phone: false, chat: false, form: false, contactPage: false }, jsSections: false,
+    coverage: { headingsTotal: 0, textTotal: 0, linksTotal: 0 } };
   const ids = new Set();
   const add = (arr, v, max = 12) => { if (v && !arr.includes(v) && arr.length < max) arr.push(String(v).slice(0, 40)); };
   const ICONS = [[/\bfa[srlbd]?\b|\bfa-/, 'Font Awesome'], [/\bbi-|\bbi\b/, 'Bootstrap Icons'], [/material-icons|material-symbols/, 'Material'], [/lucide/, 'Lucide'], [/heroicon/, 'Heroicons'], [/\bph-|\bph\b/, 'Phosphor'], [/\bri-/, 'Remix'], [/tabler/, 'Tabler'], [/feather/, 'Feather']];
@@ -476,11 +477,28 @@ async function readPage(target, env) {
   const PLACEHOLDER_IMG = /pravatar\.cc|randomuser\.me|picsum\.photos|placehold\.(co|it)|placeholder\.com|via\.placeholder|dummyimage|placekitten|loremflickr|unsplash\.it|fakeimg|placeimg/i;
   const iconSet = c => { if (!c) return; for (const [re, name] of ICONS) if (re.test(c)) add(sig.iconSets, name); };
   let cur = null;
+  // where a link goes, so the model can tell "the sign-up form is on another page" from "there is no sign-up"
+  const linkTarget = h => {
+    h = (h || '').trim();
+    if (!h || h === '#' || /^javascript:/i.test(h)) return '#';
+    if (h.startsWith('#')) return h.slice(0, 40);
+    if (/^mailto:/i.test(h)) return 'mailto';
+    if (/^tel:/i.test(h)) return 'tel';
+    try {
+      const u = new URL(h, target.href);
+      const bare = x => x.toLowerCase().replace(/^www\./, '');
+      return bare(u.hostname) === bare(target.hostname) ? (u.pathname + u.search).slice(0, 60) : u.hostname.slice(0, 60);
+    } catch { return ''; }
+  };
   const collect = (list, max, tag) => ({
     element(el) {
-      cur = { list, max, tag: tag || el.tagName, buf: '' };
+      cur = { list, max, tag: tag || el.tagName, buf: '', href: el.tagName === 'a' ? linkTarget(el.getAttribute('href')) : '' };
       const c = cur;
-      el.onEndTag(() => { push(c.list, (c.tag.startsWith('h') ? c.tag + ': ' : '') + c.buf, c.max); if (cur === c) cur = null; });
+      el.onEndTag(() => {
+        const label = c.buf.replace(/\s+/g, ' ').trim();
+        push(c.list, (c.tag.startsWith('h') ? c.tag + ': ' : '') + label + (c.href && label ? ' → ' + c.href : ''), c.max, c.href ? 190 : 120);
+        if (cur === c) cur = null;
+      });
     },
     text(t) { if (cur) cur.buf += t.text; },
   });
@@ -490,11 +508,15 @@ async function readPage(target, env) {
     .on('title', { text(t) { if (facts.title.length < 200) facts.title += t.text; } })
     .on('meta[name="description" i]', { element(el) { facts.description = (el.getAttribute('content') || '').slice(0, 300); } })
     .on('meta[name="viewport" i]', { element(el) { facts.viewport = (el.getAttribute('content') || '').slice(0, 120); } })
-    .on('h1, h2, h3', collect(facts.headings, 20))
+    .on('h1, h2, h3', collect(facts.headings, 30))
     .on('button', collect(facts.buttons, 20))
     .on('a', collect(facts.links, 40))
     .on('label', collect(facts.labels, 20))
-    .on('p, li', collect(facts.text, 30))
+    .on('p, li', collect(facts.text, 45))
+    // whole-page counts, so the model knows when the lists above only hold part of the page
+    .on('h1, h2, h3', { element() { sig.coverage.headingsTotal++; } })
+    .on('p, li', { element() { sig.coverage.textTotal++; } })
+    .on('a', { element() { sig.coverage.linksTotal++; } })
     .on('form', { element() { facts.forms++; } })
     .on('input, select, textarea', {
       element(el) {
@@ -585,7 +607,8 @@ async function readPage(target, env) {
   const limited = new Response(res.body.pipeThrough(limiter), { headers: { 'content-type': 'text/html' } });
   await rw.transform(limited).arrayBuffer();
   facts.title = facts.title.replace(/\s+/g, ' ').trim();
-  const all = [...facts.headings, ...facts.buttons, ...facts.links, ...facts.text];
+  // link targets (" → /path") are for the model only; keep them out of the text-based signals
+  const all = [...facts.headings, ...facts.buttons, ...facts.links.map(t => t.replace(/ → \S*$/, '')), ...facts.text];
   const EMOJI = /\p{Extended_Pictographic}/u;
   const PLACEHOLDER = /lorem ipsum|your company|company name|acme|john doe|jane doe|example\.com|\[[a-z ]{3,}\]|placeholder|coming soon|todo/i;
   const BUZZ = /unlock|seamless|elevate|revolutioni[sz]e|empower|cutting-edge|next-level|supercharge|game-?changer|world-class|一站式|賦能|革命性|無縫|全方位|打造極致|釋放潛能/i;
@@ -613,7 +636,8 @@ async function readPage(target, env) {
     })(),
     cjkChars: undefined, latinChars: undefined, langToggleEn: undefined, langToggleLocal: undefined,
     templateVars: (all.join(' ').match(/\{\{[^}]{1,40}\}\}/g) || []).length,
-    englishUiOnCJKPage: [...facts.buttons, ...facts.links].filter(t => /^(submit|read more|learn more|get started|sign up|sign in|log in|login|contact us|subscribe|send|send message|next|back|view more|see more|click here|more)\s*[→›>]?$/i.test(t.replace(/^h\d: /, ''))).slice(0, 6),
+    englishUiOnCJKPage: [...facts.buttons, ...facts.links].filter(t => /^(submit|read more|learn more|get started|sign up|sign in|log in|login|contact us|subscribe|send|send message|next|back|view more|see more|click here|more)\s*[→›>]?$/i.test(t.replace(/^h\d: /, '').replace(/ → \S*$/, ''))).slice(0, 6),
+    coverage: { ...sig.coverage, headingsShown: facts.headings.length, textShown: facts.text.length, linksShown: facts.links.length },
     // a status, not the text itself; the description text is in page.description
     metaDescription: !facts.description ? 'missing' : facts.description.trim() === facts.title.trim() ? 'same as title' : 'present (see page.description)',
   };
@@ -784,7 +808,14 @@ const RULES = {
   - signals.jsSections 為 true 時，頁面有些區塊（作品集、輪播、圖庫常見）是 JavaScript 執行後才出現的，原始 HTML 裡只看到「請啟用 JavaScript」這類提示或空的容器。禁止說這些區塊「空白」「沒有作品」「沒有內容」；「整理中」「敬請期待」「載入中」這類文字也可能只是載入前的佔位文字，同樣不能當成證據。有附截圖就以截圖為準，沒有就說「自動健檢讀不到這區的內容」
   - 只有圖片、沒有文字說明的作品區（facts.images 很多）也是有作品，不能說空白；可以建議補上作品標題或說明，讓訪客知道每張圖是什麼
 - 聯絡方式以 signals.contact 為準，它掃過整頁（links 只列前 40 個）：email、phone、chat、form、contactPage 任一個為 true，就禁止說「沒有」或「只能靠某個連結」聯絡。emailObfuscated 為 true 代表 email 有做防爬蟲處理，訪客點得到，不要當成問題
-- 給訪客看的頁面上，寫給開發者或網站主人自己看的內容是問題，不是優點，要列進 findings：實作說明（程式怎麼運作、資料怎麼存放、「後續新增不必改版面」「資料與介面已拆開」這類寫給維護者看的話）、TODO、內部備註、測試用文字。頁尾一行「使用 ○○ 製作」這種署名不算。highlights 只能放對訪客有用的內容
+- 給訪客看的頁面上，寫給開發者或網站主人自己看的內容是問題，不是優點，要列進 findings：實作說明（程式怎麼運作、資料怎麼存放、寫給維護者看的話）、TODO、內部備註、測試用文字。但必須在 page_data 裡找得到那一句，並原文引用；找不到就不要寫，不能憑感覺推測。頁尾一行「使用 ○○ 製作」這種署名不算。highlights 只能放對訪客有用的內容
+- 先判斷網站類型：個人部落格、作品集，還是公司、店家或產品網站。個人部落格和作品集不需要銷售型的主按鈕或 CTA，不要用商業網站的標準要求它們；重點放在讀不讀得下去、找不找得到想看的內容、知不知道作者是誰
+- page_data 的 headings、buttons、links、text 都只收前面幾十項，signals.coverage 列出收到幾項（Shown）和整頁有幾項（Total）。Total 比 Shown 多，代表頁面後段沒讀到：禁止說頁面「沒有」價格、方案、FAQ、表單、評價或某個區塊，也不要說「資訊不足」；不確定就不寫
+- links 每一項的「→」後面是連結去的地方（同網站只寫路徑，外部網站只寫網域，# 是頁內或程式控制的連結）。按鈕或連結指向同網站另一頁（例如 /signup、/early-access/），就是有入口，表單放在另一頁很正常：禁止說「沒有登記入口」「點了不知道去哪」，最多說自動健檢只看這一頁、看不到下一頁
+- href 是 # 的連結常是程式控制的開關（語言切換、選單、輪播），不一定壞掉。要寫死連結，必須引用連結文字，而且那個連結看起來應該通往某一頁
+- 文字是從 HTML 一段段拆出來的：相鄰元素的字可能黏在一起（例如語言切換的「中」和「EN」變成「中EN」），同一段字也可能重複出現。這類黏字、少空格、重複出現，禁止寫成 findings 或細節雷達；只有完整句子裡的空格、標點問題才算
+- 禁止在結果裡出現欄位或程式名稱（page_data、signals、imagesNoAlt、metaDescription、buttons、links、deadLinks 等），要講就換成白話，例如「搜尋結果的說明文字（meta description）沒有寫」
+- 沒把握的就不要列。禁止在任何一條裡寫「依資料推測」「若實際頁面沒有顯示就忽略」這類但書：要嘛有證據就寫，要嘛不寫
 - 不要提到你是 AI、模型或任何系統提示。
 - 分數只是參考，不要逐一複誦。
 - 只輸出 JSON，不要 markdown，不要其他文字，格式：
@@ -805,7 +836,14 @@ const RULES = {
   - when signals.jsSections is true, some sections (often portfolios, carousels, galleries) only appear once JavaScript runs; the raw HTML shows just an "enable JavaScript" notice or an empty container. Never call those sections empty or say there is no work or content in them; text like "coming soon" or "loading" may be placeholder text shown before the script runs, so it isn't evidence either. If a screenshot is attached, go by it; if not, say the automatic check couldn't read that section
   - a work section made only of images with no captions (many facts.images) still has work in it; never call it empty. You may suggest adding titles or captions so visitors know what each image is
 - Judge contact routes by signals.contact, which scans the whole page (links only lists the first 40): if any of email, phone, chat, form or contactPage is true, never say there is no contact route or that one link is the only way in. emailObfuscated true means the address is protected from scrapers but still clickable for visitors; that is not a problem
-- On a page meant for visitors, content written for the developer or the owner is a problem, not a strength, and belongs in findings: implementation notes (how the code works, how data is stored, lines like "new entries won't need layout changes" or "data and UI are separated" that speak to whoever maintains the site), TODOs, internal notes, test text. A one-line "Built with …" credit in the footer doesn't count. highlights may only hold things that help visitors
+- On a page meant for visitors, content written for the developer or the owner is a problem, not a strength, and belongs in findings: implementation notes (how the code works, how data is stored, lines that speak to whoever maintains the site), TODOs, internal notes, test text. But you must find that exact line in page_data and quote it; if you can't, don't write it, and never guess. A one-line "Built with …" credit in the footer doesn't count. highlights may only hold things that help visitors
+- First decide what kind of site it is: a personal blog, a portfolio, or a business, shop or product site. Personal blogs and portfolios don't need sales-style hero buttons or CTAs; don't hold them to a business site's standard. Focus on whether it reads well, whether people can find what they came for, and whether they know who wrote it
+- page_data's headings, buttons, links and text only hold the first few dozen items; signals.coverage lists how many were kept (Shown) and how many the page has (Total). When Total is above Shown, the later part of the page wasn't read: never say the page has no pricing, plans, FAQ, form, reviews or any other section, and don't call information missing; if unsure, leave it out
+- In links, what follows "→" is where the link goes (a path on the same site, a domain for other sites, # for an in-page or script-driven link). A button or link pointing to another page on the same site (such as /signup or /early-access/) is a working entry point, and a form living on another page is normal: never say there's no way to sign up or that it's unclear where it goes; at most say the automatic check only sees this page, not the next one
+- Links with href # are often script-driven toggles (language switch, menu, carousel), not broken links. To report a dead link, quote its link text, and only when it clearly should lead to a page
+- The text was pulled out of the HTML piece by piece: words from neighbouring elements may run together (a language switch "中" and "EN" can come out as "中EN"), and the same text may appear twice. Never report such run-together text, missing spaces or repeats as findings or detail-radar notes; only spacing and punctuation inside a full sentence count
+- Never show field or code names in the result (page_data, signals, imagesNoAlt, metaDescription, buttons, links, deadLinks and so on); say it in plain words, e.g. "the search-result description (meta description) is missing"
+- If you're not sure, leave it out. Never add hedges like "inferred from the data" or "ignore this if the live page doesn't show it": either you have evidence and write it, or you don't write it
 - Don't mention being an AI, a model or any prompt.
 - Scores are context; don't recite them one by one.
 - Output JSON only, no markdown, no other text, in this shape:
@@ -828,10 +866,11 @@ const SHOT_NOTE = {
 };
 
 async function askClaude(env, lang, target, page, speed, shot) {
-  const { signals, ...rest } = page;
-  const data = { url: target.href, signals, pagespeed_mobile: speed || 'unavailable', page: rest }; // signals first so the size cap never cuts them
+  const { signals, links, ...rest } = page;
+  // signals first so the size cap never cuts them; links last, so a long nav is what gets cut rather than body text
+  const data = { url: target.href, signals, pagespeed_mobile: speed || 'unavailable', page: { ...rest, links } };
   let payload = JSON.stringify(data);
-  if (payload.length > 16000) payload = payload.slice(0, 16000); // hard cap on input size
+  if (payload.length > 20000) payload = payload.slice(0, 20000); // hard cap on input size
   // a rate-limit or overload reply is often gone a moment later: wait briefly and try once more
   // before giving up, so one busy second doesn't turn away this visitor and pause the whole site
   let r;
@@ -843,7 +882,7 @@ async function askClaude(env, lang, target, page, speed, shot) {
     await r.text().catch(() => '');
     await new Promise(res => setTimeout(res, wait));
   }
-  return handleAnthropic(r, !!(signals && signals.langVsText && signals.langVsText.bilingual));
+  return handleAnthropic(r, !!(signals && signals.langVsText && signals.langVsText.bilingual), shot ? '' : payload);
 }
 
 function callAnthropic(env, lang, payload, shot) {
@@ -870,7 +909,7 @@ function callAnthropic(env, lang, payload, shot) {
   });
 }
 
-async function handleAnthropic(r, bilingual) {
+async function handleAnthropic(r, bilingual, corpus) {
   if (!r.ok) {
     const err = new Error('ai ' + r.status);
     const body = await r.text().catch(() => '');
@@ -893,7 +932,7 @@ async function handleAnthropic(r, bilingual) {
     console.log('ai output not json', d.stop_reason, text.slice(0, 300));
     throw err;
   }
-  try { return cleanAdvice(parsed, { bilingual }); } catch { const err = new Error('empty'); err.code = 'ai_empty'; throw err; }
+  try { return cleanAdvice(parsed, { bilingual, corpus }); } catch { const err = new Error('empty'); err.code = 'ai_empty'; throw err; }
 }
 
 // keep only the expected fields, as plain short strings
@@ -903,10 +942,24 @@ function cleanAdvice(a, opts = {}) {
   // template variables are filled in by script, and a bilingual page holds both languages on purpose: neither is a real finding
   const BILINGUAL_FALSE = /中英(混|夾|並)|英文(按鈕|UI|介面|字樣|文字)|混用.{0,4}(語言|中英)|read more|出現兩次|重複出現|mixed (language|chinese)|english (button|ui|label|text) on|appears twice|duplicated/i;
   const noVars = o => { const t = Object.values(o || {}).join(' '); return !/\{\{/.test(t) && !(opts.bilingual && BILINGUAL_FALSE.test(t)); };
-  const findings = Array.isArray(a.findings) ? a.findings.filter(noVars).slice(0, 5).map(f => ({ severity: sev(f.severity), where: s(f.where, 60), title: s(f.title, 80), current: s(f.current || f.why, 240), expected: s(f.expected, 200), fix: s(f.fix, 260) })).filter(f => f.title) : [];
+  // a quote that isn't on the page is made up (it once copied an example line from these rules), so drop it.
+  // Compared without spaces and punctuation, so small quoting differences still pass. No corpus (screenshot reviews) = no check.
+  const loose = v => String(v || '').toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '');
+  const corpus = opts.corpus ? loose(opts.corpus) : '';
+  const onPage = q => !corpus || !loose(q) || corpus.includes(loose(q));
+  const quotesOnPage = t => (String(t || '').match(/「[^」]{2,80}」/g) || []).every(q => onPage(q.slice(1, -1)));
+  // internal field names and hedges like "ignore this if the page doesn't show it" mean the point isn't solid
+  const LEAK = /page_data|signals\.|imagesNoAlt|metaDescription|deadLinks|brokenAnchors|jsSections|templateVars|若實際頁面|依.{0,8}推測|如果實際頁面|if the (actual|live) page (doesn't|does not)|ignore this (point|finding)/i;
+  const solid = o => !LEAK.test(Object.values(o || {}).join(' '));
+  const allFindings = Array.isArray(a.findings) ? a.findings.filter(noVars).map(f => ({ severity: sev(f.severity), where: s(f.where, 60), title: s(f.title, 80), current: s(f.current || f.why, 240), expected: s(f.expected, 200), fix: s(f.fix, 260) })).filter(f => f.title) : [];
+  // drop findings with made-up quotes or hedges, but never drop everything: an empty result would show the visitor an error
+  const quoted = allFindings.filter(f => quotesOnPage(f.current));
+  const pool = quoted.length ? quoted : allFindings;
+  const firm = pool.filter(solid);
+  const findings = (firm.length ? firm : pool).slice(0, 5);
   if (!findings.length) throw new Error('empty');
-  const nitpicks = Array.isArray(a.nitpicks) ? a.nitpicks.filter(noVars).slice(0, 3).map(n => ({ quote: s(n.quote, 90), note: s(n.note, 200) })).filter(n => n.quote && n.note) : [];
-  const highlights = Array.isArray(a.highlights) ? a.highlights.slice(0, 2).map(n => ({ quote: s(n.quote, 90), note: s(n.note, 200) })).filter(n => n.quote && n.note) : [];
+  const nitpicks = Array.isArray(a.nitpicks) ? a.nitpicks.filter(noVars).filter(solid).slice(0, 3).map(n => ({ quote: s(n.quote, 90), note: s(n.note, 200) })).filter(n => n.quote && n.note && onPage(n.quote)) : [];
+  const highlights = Array.isArray(a.highlights) ? a.highlights.filter(solid).slice(0, 2).map(n => ({ quote: s(n.quote, 90), note: s(n.note, 200) })).filter(n => n.quote && n.note && onPage(n.quote)) : [];
   const tells = Array.isArray(a.template_tells) ? a.template_tells.filter(noVars).slice(0, 5).map(n => ({ issue: s(n.issue, 80), evidence: s(n.evidence, 200), fix: s(n.fix, 220) })).filter(n => n.issue) : [];
   return { summary: s(a.summary, 160), highlights, journey: s(a.journey, 360), findings, tells, nitpicks, closing: s(a.closing, 400) };
 }
