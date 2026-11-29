@@ -149,9 +149,11 @@ async function handleCheck(request, env, ctx) {
         env.KV.put(ipKey, String(ipCount), { expirationTtl: 60 * 60 * 26 }),
         env.KV.put(gKey, String(gCount), { expirationTtl: 60 * 60 * 26 }),
       ]));
-      // out of credit: pause until the next reset; still overloaded or rate limited after one retry: pause 2 minutes
-      const until = e.busy === 'credit' ? nextResetMs() : Date.now() + 2 * 60 * 1000;
+      // out of credit: pause until the next reset; key rejected (401/403): pause 10 minutes so it recovers on its own
+      // soon after Fifi swaps the key; still overloaded or rate limited after one retry: pause 2 minutes
+      const until = e.busy === 'credit' ? nextResetMs() : e.busy === 'auth' ? Date.now() + 10 * 60 * 1000 : Date.now() + 2 * 60 * 1000;
       console.log('ai_busy', e.busy, e.code || '', e.detail || '');
+      if (e.busy === 'auth') ctx.waitUntil(alertKeyProblem(env, e));
       ctx.waitUntil(env.KV.put('busy', `${until}|${e.busy}`, { expirationTtl: Math.max(60, Math.ceil((until - Date.now()) / 1000)) }));
       return busy(until, e.busy);
     }
@@ -363,7 +365,28 @@ function nextResetMs() {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
 }
 
-// reason: quota (the site's daily cap), credit (API balance or spend limit), overload (API busy or rate limited)
+// The API key was rejected (401/403). Visitors see "taking a break"; Fifi gets one email per hour with the reason.
+async function alertKeyProblem(env, e) {
+  if (!env.EMAIL) return;
+  if (await env.KV.get('alert:auth')) return; // already emailed within the hour
+  await env.KV.put('alert:auth', '1', { expirationTtl: 60 * 60 });
+  const text = [
+    `健檢工具呼叫 Anthropic 時被拒絕（${e.code || 'ai_auth'}），代表 API key 有問題。`,
+    `Anthropic 回傳的原因：${e.detail || '（沒有說明）'}`,
+    '',
+    '網站已自動暫停健檢 10 分鐘，訪客會看到「暫時維護中」，不會被扣次數。',
+    '',
+    '怎麼處理：',
+    '1. 到 Anthropic Console → API Keys，確認 key 是 Active，而且在有額度的工作區',
+    '2. 有需要就建立新 key，貼到 Cloudflare → Workers & Pages → fifilee-design → Settings → Variables and Secrets → ANTHROPIC_API_KEY',
+    '3. 換好後最多 10 分鐘自動恢復；想立刻恢復，到 KV → fifilee-check 刪掉 busy 那筆',
+    '',
+    '— 同一個小時內只會寄一次這封信。',
+  ].join('\n');
+  await sendMail(env, { subject: `[健檢工具] API key 被拒絕（${e.code || 'ai_auth'}）`, text });
+}
+
+// reason: quota (the site's daily cap), credit (API balance or spend limit), overload (API busy or rate limited), auth (API key rejected)
 function busy(untilMs, reason) {
   const retryMin = Math.max(1, Math.ceil((untilMs - Date.now()) / 60000));
   return new Response(JSON.stringify({ error: 'busy', reason: reason || 'other', retryMin }), {
@@ -855,6 +878,7 @@ async function handleAnthropic(r, bilingual) {
     try { const m = JSON.parse(body).error; err.detail = String(m.type + ': ' + m.message).replace(/[<>]/g, '').slice(0, 140); } catch { err.detail = body.replace(/<[^>]*>/g, '').trim().slice(0, 140); }
     console.log('anthropic error', r.status, body.slice(0, 300));
     if (/credit balance|billing|spend limit|usage limit/i.test(body)) err.busy = 'credit';
+    else if (r.status === 401 || r.status === 403) err.busy = 'auth'; // the API key is wrong or not allowed: nothing billed, Fifi has to swap it
     else if (r.status === 429 || r.status === 529 || r.status === 503) err.busy = 'overload';
     throw err;
   }
