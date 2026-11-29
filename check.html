@@ -187,6 +187,13 @@ html[lang="en"] .good q{quotes:'\201C' '\201D'}
 .close .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.12em;padding:10px 22px;border:1px solid currentColor;border-radius:999px;text-decoration:none}
 .close .btn{color:var(--bg)}.close .btn.pri{background:var(--accent);border-color:var(--accent)}
+.close .up{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.close .up-h{font-size:19px;font-weight:600;line-height:1.5;color:var(--bg)}
+.close .up-p{font-size:15px;line-height:1.8}
+.close .up-price{font-size:14.5px;line-height:1.7;color:var(--bg)}
+.up-tag{display:inline-block;margin-right:8px;vertical-align:1px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;padding:2px 9px;border-radius:999px;background:var(--accent);color:#fff}
+.err-retry{flex:none;margin-left:auto;align-self:center;font:inherit;font-size:13px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid #b2452d;background:#fff;color:#8f3622;cursor:pointer}
+.err-retry:hover{background:#b2452d;color:#fff}
 .meta{font-size:12px;color:var(--mute);margin:0}
 .foot{text-align:center;padding:32px 24px;font-family:'DM Mono',monospace;font-size:12px;color:var(--mute)}
 [hidden]{display:none !important}
@@ -312,9 +319,15 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   <div class="close">
     <p class="eyebrow" style="color:var(--accent-l)" data-t="closeEyebrow"></p>
     <p id="closing"></p>
+    <div class="up" id="up">
+      <p class="up-h" data-t="upH"></p>
+      <p class="up-p" data-t="upP"></p>
+      <p class="up-price"><span class="up-tag" data-t="upTag"></span><span data-t="upPrice"></span></p>
+    </div>
     <div class="btns">
-      <a class="btn pri" id="ctaContact" href="services.html#contact" data-t="ctaContact"></a>
-      <a class="btn" id="ctaSvc" href="services.html" data-t="ctaSvc"></a>
+      <a class="btn pri" id="ctaSvc" href="services.html#product" data-t="ctaSvc"></a>
+      <a class="btn" id="ctaSample" href="img/sample-test-report-zh.pdf" target="_blank" rel="noopener" data-t="ctaSample"></a>
+      <a class="btn" id="ctaContact" href="services.html#contact" data-t="ctaContact"></a>
     </div>
   </div>
   <p class="meta" data-t="disclaimer"></p>
@@ -333,7 +346,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       title: '免費網站 UX 健檢｜1 分鐘看速度、無障礙與表單問題｜Fifi Lee', navWork: '作品集', navSvc: '接案服務',
       eyebrow: '網站快速健檢｜免費', h1: '貼上網址，看看你的網站哪裡可以更好',
       lead: '我把自己看網站時會先檢查的重點，做成這個自動健檢：速度、無障礙、行動版，以及文案、按鈕、表單這些第一眼就會影響使用者的地方。大約 1 分鐘，結果會用我的口吻整理成幾點具體建議。',
-      label: '要健檢的網址', go: '開始健檢', going: '健檢中…', waiting: '驗證中…', pending: '已收到你的網址，人機驗證通過後會自動開始健檢。如果下方出現驗證方塊，請點一下。',
+      label: '要健檢的網址', go: '開始健檢', going: '健檢中…', waiting: '驗證中…', pending: '已收到你的網址，人機驗證通過後會自動開始健檢。如果下方出現驗證方塊，請點一下。', tsSlow: '人機驗證比平常久。如果下方有驗證方塊，請點一下；沒有的話，可以直接按「開始健檢」，或重新整理頁面。', tsFail: '人機驗證沒有成功，請按「開始健檢」再試一次。如果是在 Threads、IG 或 LINE 裡開的，改用 Safari 或 Chrome 開會比較順。',
       u1: '每人每天 3 次', u2: '只讀公開頁面', u3: '不需登入', pvSum: '資料怎麼使用',
       limitB: '網址和結果保留 90 天，用來改善建議品質，不會記錄你是誰。網站使用 GoatCounter 與 Microsoft Clarity 了解使用情況。',
       s1: '讀取網頁', s2: '速度與無障礙', s2sub: 'Google PageSpeed', s3: '整理建議', runTime: '已經過 {s} 秒，通常約 1 分鐘完成',
@@ -343,7 +356,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       fbQ: '這份健檢準嗎？', fbUp: '準', fbDown: '不太準', fbTagsL: '哪裡不準？（可複選）', fbCL: '想補充什麼？哪一條不對、漏了什麼都可以寫（選填）', fbSend: '送出回饋',
       fbTags: { false_alarm: '誤判：說有問題其實沒有', missed: '漏掉明顯的問題', vague: '建議不夠具體', wrong_fact: '描述跟網站不符', tone: '語氣不對', other: '其他' },
       fbDone: '謝謝你，我會拿這些回饋來調整健檢。', fbErr: '沒送出去，請稍後再試', fbQuota: '今天的回饋次數已達上限，謝謝你',
-      closeEyebrow: '想看得更完整？', ctaContact: '聊聊完整健檢 →', ctaSvc: '看服務項目',
+      closeEyebrow: '想看得更完整？', ctaContact: '直接聊聊', ctaSvc: '看實測方案 →', ctaSample: '看範例報告', upH: 'AI 看得到頁面，看不到流程卡在哪', upP: '流程實測是我親自把註冊、結帳、預約這類流程從頭走到尾，連付款失敗、驗證碼過期這些例外也一起測。每個問題附實機截圖，最後給你依影響排序的修正清單。', upTag: '早鳥', upPrice: '入門方案 NT$1,200（原價 NT$1,800），前 3 位限定；之後升級標準方案可全額折抵', retry: '再試一次',
       disclaimer: '這份結果由 AI 根據公開頁面內容自動產生，僅供參考，不代表完整的專業評估。',
       cached: '這個網址 24 小時內檢查過，以下是當時的結果。', checked: '檢查時間：',
       e: { bad_url: '網址格式看起來不太對，請輸入像 example.com 這樣的網址', turnstile: '人機驗證沒有通過，請重新整理頁面再試一次', quota_ip: '今天的 3 次已經用完了，明天再來試試', busy: '目前服務人數過多！請在 {t}後再來試試', busy_auth: '健檢工具暫時維護中，請在 {t}後再試，這次不會扣你的次數', fetch_failed: '讀不到這個網址的內容，可能網站擋掉了自動讀取，或網址需要登入', empty_page: '這個網頁的內容是載入後才用 JavaScript 畫出來的，自動健檢讀不到。這次不算次數，可以換一個網址再試', ai_failed: '整理建議時出了點問題，請稍後再試', origin: '請從 fifilee-design.com 使用這個工具', net: '連線失敗，請稍後再試', empty: '請先輸入網址', wait: '請先完成人機驗證' }
@@ -352,7 +365,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       title: 'Free website UX check in one minute | Fifi Lee', navWork: 'Portfolio', navSvc: 'Services',
       eyebrow: 'WEBSITE QUICK CHECK · FREE', h1: 'Paste a URL and see where your site could do better',
       lead: 'This automates the first things I look at on any website: speed, accessibility, mobile, and the copy, buttons and forms people notice at first glance. In about a minute you get a few concrete suggestions, written the way I would explain them.',
-      label: 'Website to check', go: 'Check it', going: 'Checking…', waiting: 'Verifying…', pending: 'Got your URL. The check starts automatically once the human check passes; if a box appears below, tap it.',
+      label: 'Website to check', go: 'Check it', going: 'Checking…', waiting: 'Verifying…', pending: 'Got your URL. The check starts automatically once the human check passes; if a box appears below, tap it.', tsSlow: 'The human check is taking longer than usual. If a box appears below, tap it; otherwise press Check it, or reload the page.', tsFail: "The human check didn't go through. Press Check it to try again. If you opened this inside Threads, Instagram or LINE, opening it in Safari or Chrome usually works better.",
       u1: '3 checks a day', u2: 'Public pages only', u3: 'No login', pvSum: 'How your data is used',
       limitB: "URLs and results are kept for 90 days to improve the suggestions; nothing about who you are is recorded. The site uses GoatCounter and Microsoft Clarity to understand how it's used.",
       s1: 'Reading the page', s2: 'Speed & accessibility', s2sub: 'Google PageSpeed', s3: 'Writing it up', runTime: '{s} s so far · usually about a minute',
@@ -362,7 +375,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       fbQ: 'Was this check accurate?', fbUp: 'Yes', fbDown: 'Not really', fbTagsL: 'What was off? (pick any)', fbCL: 'Anything to add? Which point was wrong, or what it missed (optional)', fbSend: 'Send feedback',
       fbTags: { false_alarm: 'Flagged something that isn\'t a problem', missed: 'Missed an obvious problem', vague: 'Suggestions too vague', wrong_fact: 'Described the site wrongly', tone: 'Tone felt off', other: 'Other' },
       fbDone: "Thanks. I'll use this to tune the check.", fbErr: "That didn't go through. Please try again later.", fbQuota: "You've hit today's feedback limit. Thank you!",
-      closeEyebrow: 'WANT THE FULL PICTURE?', ctaContact: 'Talk about a full review →', ctaSvc: 'See services',
+      closeEyebrow: 'WANT THE FULL PICTURE?', ctaContact: 'Talk to me', ctaSvc: 'See testing plans →', ctaSample: 'Sample report', upH: 'AI sees the page, not where the flow gets stuck', upP: 'In a flow test I go through sign-up, checkout or booking myself, end to end, including edge cases like failed payments and expired codes. Every issue comes with a real-device screenshot, and you get a fix list ranked by impact.', upTag: 'EARLY BIRD', upPrice: 'Starter NT$1,200 (normally NT$1,800) for the first 3 clients, fully credited if you upgrade to Standard', retry: 'Try again',
       disclaimer: 'These results are generated automatically by AI from the public page. They are a starting point, not a full professional review.',
       cached: 'This URL was checked in the last 24 hours; here is that result.', checked: 'Checked: ',
       e: { bad_url: "That doesn't look like a valid URL. Try something like example.com.", turnstile: "The human check didn't pass. Please reload the page and try again.", quota_ip: "You've used today's 3 checks. Please try again tomorrow.", busy: 'Too many people are using this right now! Please come back in {t}.', busy_auth: "The check is down for maintenance. Please try again in {t}; this try doesn't count toward your limit.", fetch_failed: "I couldn't read that page. The site may block automated visits, or it needs a login.", empty_page: "This page draws its content with JavaScript after it loads, so the automatic check can't read it. This try doesn't count; try another URL.", ai_failed: 'Something went wrong while writing the suggestions. Please try again later.', origin: 'Please use this tool on fifilee-design.com.', net: 'Connection failed. Please try again later.', empty: 'Please enter a URL first.', wait: 'Please finish the human check first.' }
@@ -386,7 +399,8 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
     document.querySelectorAll('[data-href-lang]').forEach(function (a) { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + L; });
     $('ctaContact').href = 'services.html?lang=' + L + (L === 'en' ? '#contact-en' : '#contact');
-    $('ctaSvc').href = 'services.html?lang=' + L;
+    $('ctaSvc').href = 'services.html?lang=' + L + (L === 'en' ? '#product-en' : '#product');
+    $('ctaSample').href = 'img/sample-test-report-' + L + '.pdf';
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === L ? 'true' : 'false'); });
     if (last) render(last);
     showPending();
@@ -395,22 +409,33 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     b.addEventListener('click', function () { L = b.getAttribute('data-set'); try { localStorage.setItem('fifi-lang', L); } catch (e) {} apply(); });
   });
 
+  var waiting = false, tsTimer = null, tsGaveUp = false;
   // a URL handed over from the services page: fill it in and run once the human check passes
   var autoRun = false;
   try { var pre = new URLSearchParams(location.search).get('url'); if (pre) { $('u').value = pre.slice(0, 300); autoRun = true; } } catch (e) {}
   // opened from the portfolio's Side Project card: keep the nav to the portfolio only
-  try { if (new URLSearchParams(location.search).get('from') === 'portfolio') { $('navSvc').style.display = 'none'; $('ctaContact').parentNode.style.display = 'none'; } } catch (e) {}
+  try { if (new URLSearchParams(location.search).get('from') === 'portfolio') { $('navSvc').style.display = 'none'; $('ctaContact').parentNode.style.display = 'none'; $('up').style.display = 'none'; } } catch (e) {}
   function showPending() {
     // tell the visitor the check will start by itself
-    if (!autoRun) return;
+    if (!autoRun || tsGaveUp) return;
+    waiting = true; clearTimeout(tsTimer);
     $('go').disabled = true; $('go').textContent = T[L].waiting;
     $('pending').textContent = T[L].pending; $('pending').hidden = false;
+    // don't leave a dead "Verifying…" button if the human check stalls (common in in-app browsers)
+    tsTimer = setTimeout(function () { if (waiting && !token) tsProblem('tsSlow', 'slow'); }, 12000);
+  }
+  function tsProblem(key, why) {
+    clearTimeout(tsTimer); tsGaveUp = true;
+    if (waiting) { waiting = false; $('go').disabled = false; $('go').textContent = T[L].go; }
+    if (key === 'tsFail') autoRun = false;
+    $('pending').textContent = T[L][key]; $('pending').hidden = false;
+    track('ts_problem', 'ts_issue', why);
   }
   function mountTurnstile() {
     if (!window.turnstile) { setTimeout(mountTurnstile, 200); return; }
     widget = window.turnstile.render('#ts', {
       sitekey: SITE_KEY, action: 'check', theme: 'light', language: L === 'en' ? 'en' : 'zh-tw',
-      callback: function (t) { token = t; if (autoRun) { autoRun = false; $('f').requestSubmit(); } }, 'expired-callback': function () { token = ''; }, 'error-callback': function () { token = ''; }
+      callback: function (t) { token = t; clearTimeout(tsTimer); waiting = false; if (autoRun) { autoRun = false; $('f').requestSubmit(); } }, 'expired-callback': function () { token = ''; }, 'error-callback': function (c) { token = ''; tsProblem('tsFail', 'err_' + String(c || '').slice(0, 12)); }, 'timeout-callback': function () { token = ''; tsProblem('tsFail', 'timeout'); }, 'unsupported-callback': function () { tsProblem('tsFail', 'unsupported'); }
     });
   }
   mountTurnstile();
@@ -436,6 +461,11 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     if (code === 'busy') msg = msg.replace('{t}', wait(Math.max(1, (d && d.retryMin) || 60)));
     if (d && d.code) msg += (L === 'zh' ? '（錯誤代碼：' : ' (Error code: ') + String(d.code).slice(0, 20) + (L === 'zh' ? '）' : ')');
     $('err').textContent = msg; $('err').hidden = false;
+    if (code === 'net' || code === 'ai_failed') {
+      var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'err-retry'; rb.textContent = T[L].retry;
+      rb.addEventListener('click', function () { track('retry_click', 'retry_from', code); $('f').requestSubmit(); });
+      $('err').appendChild(rb);
+    }
   }
   function track(n, k, v) { try { if (window.clarity) { if (k) window.clarity('set', k, String(v)); window.clarity('event', n); } } catch (x) {} }
   var timers = [];
@@ -460,7 +490,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     $('err').hidden = true;
     var url = $('u').value.trim();
     var prob = urlProblem(url); if (prob) { showErr(prob); return; } fieldErr('');
-    if (!token) { showErr('wait'); return; }
+    if (!token) { showErr('wait'); try { $('ts').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} return; }
     $('pending').hidden = true;
     $('go').disabled = true; $('go').textContent = T[L].going; $('res').hidden = true; steps(true); track('check_started');
     fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: url, token: token, lang: L }) })
@@ -538,6 +568,9 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     $('ctaContact').href = 'services.html?lang=' + L + '&topic=check&site=' + encodeURIComponent(d.url) + (L === 'en' ? '#contact-en' : '#contact');
   }
 
+  [['ctaSvc', 'cta_product_click'], ['ctaSample', 'cta_sample_click'], ['ctaContact', 'cta_contact_click']].forEach(function (c) {
+    $(c[0]).addEventListener('click', function () { track(c[1]); });
+  });
   $('pvBtn').addEventListener('click', function () {
     var open = this.getAttribute('aria-expanded') !== 'true';
     this.setAttribute('aria-expanded', String(open)); $('pvTxt').hidden = !open;
