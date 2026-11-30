@@ -187,6 +187,7 @@ async function handleLogs(request, env, url) {
     const rec = await env.KV.get(id, 'json');
     return rec ? json(rec) : json({ error: 'not_found' }, 404);
   }
+  if (url.searchParams.get('stats')) return json(await logStats(env));
   const cursor = url.searchParams.get('cursor') || undefined;
   const type = url.searchParams.get('type');
   const prefix = type === 'msg' ? 'msg:' : type === 'fb' ? 'fb:' : 'log:';
@@ -195,6 +196,35 @@ async function handleLogs(request, env, url) {
     items: page.keys.map(k => ({ id: k.name, ...(k.metadata || {}) })),
     cursor: page.list_complete ? null : page.cursor,
   });
+}
+
+// totals for the top of the log page. Records only exist for checks that produced a result
+// (not cache hits or failures) and expire after 90 days, so these count the last 90 days.
+async function logStats(env) {
+  const taipeiDay = t => new Date(t + 8 * 3600e3).toISOString().slice(0, 10);
+  const today = taipeiDay(Date.now()), weekAgo = Date.now() - 7 * 864e5;
+  const out = { total: 0, week: 0, today: 0, sites: 0, since: null, feedbackUp: 0, feedbackDown: 0 };
+  const urls = new Set();
+  let first = 0;
+  for (const prefix of ['log:', 'fb:']) {
+    let cursor;
+    for (let i = 0; i < 20; i++) { // up to 20,000 records each; far more than 90 days at 200 a day
+      const page = await env.KV.list({ prefix, limit: 1000, cursor });
+      for (const k of page.keys) {
+        const m = k.metadata || {};
+        if (prefix === 'fb:') { if (/^👎/.test(m.url || '')) out.feedbackDown++; else out.feedbackUp++; continue; }
+        out.total++;
+        if (m.url) urls.add(m.url);
+        const t = Date.parse(m.at || '');
+        if (t) { if (t >= weekAgo) out.week++; if (taipeiDay(t) === today) out.today++; if (!first || t < first) first = t; }
+      }
+      if (page.list_complete) break;
+      cursor = page.cursor;
+    }
+  }
+  out.sites = urls.size;
+  out.since = first ? new Date(first).toISOString() : null;
+  return out;
 }
 
 // ---------- feedback on a check result ----------

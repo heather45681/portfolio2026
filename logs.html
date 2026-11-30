@@ -23,6 +23,8 @@ button:hover{background:var(--accent-d)}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .msg{color:var(--accent);margin:0 0 16px}
 .count{color:var(--mute);font-size:13px;margin:0 0 8px}
+.stats{margin:0 0 18px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.8}
+.stats b{font-size:17px}
 ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .list>li{border-bottom:1px solid var(--line)}
 .row{width:100%;display:flex;gap:16px;align-items:baseline;padding:14px 4px;background:none;color:var(--ink);border-radius:0;text-align:left}
@@ -64,6 +66,7 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
     <button type="button" role="tab" data-type="msg" aria-selected="false">聯絡表單</button>
   </div>
   <p class="msg" id="msg" role="alert" hidden></p>
+  <p class="stats" id="stats" hidden></p>
   <section class="pin" id="pin" hidden></section>
   <p class="count" id="count" hidden></p>
   <ul class="list" id="list"></ul>
@@ -73,7 +76,7 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var token = '', cursor = null, shown = 0, type = 'log';
+  var token = '', cursor = null, shown = 0, type = 'log', statsDone = false;
   try { token = sessionStorage.getItem('fifi-logs') || ''; } catch (e) {}
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
@@ -92,11 +95,26 @@ ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   }
   function logout(keepMsg) {
     token = ''; try { sessionStorage.removeItem('fifi-logs'); } catch (e) {}
-    $('list').textContent = ''; $('more').hidden = true; $('count').hidden = true; $('out').hidden = true; $('tabs').hidden = true;
+    $('list').textContent = ''; $('more').hidden = true; $('count').hidden = true; $('out').hidden = true; $('tabs').hidden = true; $('stats').hidden = true; statsDone = false;
     if (!keepMsg) say('');
   }
 
+  // one summary line over the tabs: built with text nodes only
+  function loadStats() {
+    api('?stats=1').then(function (d) {
+      if (!d || typeof d.total !== 'number') return;
+      var box = $('stats'); box.textContent = '';
+      var since = d.since ? new Date(d.since).toLocaleDateString('zh-TW') : '';
+      var parts = [['總共 ', d.total, ' 次健檢'], ['（', d.sites, ' 個網站）'], ['，近 7 天 ', d.week, ' 次'], ['，今天 ', d.today, ' 次']];
+      parts.forEach(function (p) { box.appendChild(document.createTextNode(p[0])); box.appendChild(el('b', '', String(p[1]))); box.appendChild(document.createTextNode(p[2])); });
+      box.appendChild(el('br'));
+      box.appendChild(document.createTextNode('回饋 👍 ' + d.feedbackUp + '・👎 ' + d.feedbackDown + (since ? '｜從 ' + since + ' 起算，只算有產出結果的健檢（不含快取與失敗）' : '')));
+      box.hidden = false;
+    }).catch(function () {});
+  }
+
   function load(first) {
+    if (first && !statsDone) { statsDone = true; loadStats(); }
     api('?type=' + type + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '')).then(function (d) {
       if (first) { $('list').textContent = ''; shown = 0; }
       say(''); $('out').hidden = false; $('tabs').hidden = false;
