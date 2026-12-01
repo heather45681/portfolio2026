@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>預約時段｜Mira's Nail Studio（範例網站）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEEAF0;--paper:#F8F6F9;--ink:#2B2230;--ink2:#564B5B;--mute:#7A6F7E;--line:#D6CFDA;--berry:#8E2F55;--berry-d:#6F2141;--jelly:#F3DCE5;--err:#A3283A;--ok:#2F6B4F}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit}
+.demo{background:var(--ink);color:#EDE6EF;font-size:13px;text-align:center;padding:8px 16px}
+.demo a{color:#fff;text-underline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font-family:'Bodoni Moda',serif;font-size:20px;text-decoration:none}
+.logo i{color:var(--berry)}
+.back{font-size:14px;color:var(--ink2)}
+
+h1{margin:8px 0 6px;font-size:26px;font-weight:500;letter-spacing:.04em}
+.lead{margin:0 0 28px;color:var(--ink2);font-size:15px}
+
+/* the steps are a real sequence, so they are numbered */
+ol.steps{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s;font-size:13px;color:var(--mute);padding-top:10px;border-top:3px solid var(--line)}
+ol.steps li::before{content:counter(s) ' ';font-family:'Bodoni Moda',serif;font-size:15px}
+ol.steps li.done{color:var(--ink2);border-color:var(--ink2)}
+ol.steps li.now{color:var(--berry);border-color:var(--berry);font-weight:500}
+
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 4px;font-size:19px;font-weight:500}
+.panel .hint{margin:0 0 18px;color:var(--mute);font-size:14px}
+
+/* step 1 */
+.svc{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 18px;background:var(--paper);border-radius:16px;border:1.5px solid transparent;cursor:pointer}
+.opt:hover{border-color:var(--line)}
+.opt input{accent-color:var(--berry);width:18px;height:18px;margin:0}
+.opt .n{font-weight:500}
+.opt .n small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.opt .p{font-family:'Bodoni Moda',serif;font-size:19px;text-align:right;white-space:nowrap}
+.opt .p small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:12px;color:var(--mute)}
+.opt:has(input:checked){border-color:var(--berry);background:#fff}
+.addon{margin-top:18px}
+.addon .opt{background:transparent;border:1.5px dashed var(--line)}
+.addon .opt:has(input:checked){border-style:solid}
+
+/* step 2 */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 18px;scroll-snap-type:x mandatory}
+.day{flex:0 0 auto;scroll-snap-align:start;width:68px;padding:10px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);text-align:center;cursor:pointer;line-height:1.35}
+.day b{display:block;font-family:'Bodoni Moda',serif;font-size:22px;font-weight:400}
+.day span{font-size:12px;color:var(--mute)}
+.day[aria-pressed="true"]{border-color:var(--berry);background:var(--berry);color:#fff}
+.day[aria-pressed="true"] span{color:#F3DCE5}
+.day[aria-disabled="true"]{opacity:.45;cursor:not-allowed;background:transparent}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.slot{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.slot:hover{border-color:var(--ink2)}
+.slot[aria-pressed="true"]{border-color:var(--berry);background:var(--berry);color:#fff}
+.slot.short{background:transparent;color:var(--mute);border-style:dashed}
+.slot.full{background:transparent;color:#B3AAB6;text-decoration:line-through;border-color:transparent;cursor:not-allowed}
+.why{margin:0 0 12px;font-size:14px;color:var(--berry-d);min-height:1.7em}
+.notice{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:var(--jelly);color:var(--berry-d);font-size:14px}
+.notice[hidden]{display:none}
+.empty{margin:0;padding:24px;border-radius:16px;background:var(--paper);color:var(--ink2);font-size:15px}
+
+/* step 3 */
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:500;margin-bottom:6px;font-size:15px}
+.field label small{font-weight:400;color:var(--mute);margin-left:6px}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 3px rgba(142,47,85,.15)}
+.field input[aria-invalid="true"]{border-color:var(--err)}
+.ferr{margin:6px 0 0;font-size:14px;color:var(--err)}
+.ferr[hidden]{display:none}
+
+/* step 4 */
+.sum{margin:0;padding:0;list-style:none;background:#fff;border-radius:18px;padding:4px 20px}
+.sum li{display:grid;grid-template-columns:5em 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.sum li:last-child{border-bottom:0}
+.sum .k{font-size:14px;color:var(--mute)}
+.sum .edit{background:none;border:0;padding:0;color:var(--berry);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 0}
+.total b{font-family:'Bodoni Moda',serif;font-size:26px;font-weight:400}
+.trial{margin:22px 0 0;padding:14px 16px;border:1.5px dashed var(--line);border-radius:12px;font-size:14px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start}
+.trial input{accent-color:var(--berry);margin-top:5px}
+.policy{margin:16px 4px 0;font-size:14px;color:var(--mute)}
+
+/* done */
+.done-card{background:#fff;border-radius:22px;padding:32px 24px;text-align:center}
+.done-card h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;margin:0 0 6px}
+.done-card p{margin:0 0 6px;color:var(--ink2)}
+.done-card .when{font-size:20px;color:var(--ink);margin:14px 0}
+.done-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.next{margin:28px 0 0;padding:0 4px;list-style:none;color:var(--ink2);font-size:15px}
+.next li{padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* bottom bar: running total + one action */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(248,246,249,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar .meta{font-size:14px;color:var(--ink2);line-height:1.4}
+.bar .meta b{display:block;color:var(--ink);font-size:16px}
+.bar .meta b span{font-family:'Bodoni Moda',serif;font-size:19px}
+.btns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;padding:0 24px;border-radius:999px;background:var(--berry);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:0;cursor:pointer;letter-spacing:.03em}
+.btn:hover{background:var(--berry-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:#fff}
+.btn[aria-disabled="true"]{background:#C9C1CC;cursor:not-allowed}
+.bar[hidden]{display:none}
+footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text-align:center}
+@media (max-width:480px){
+  h1{font-size:22px}
+  ol.steps li{font-size:12px}
+  .sum li{grid-template-columns:4.2em 1fr auto}
+  .bar .meta{font-size:12px}
+  .bar .meta b span{font-size:17px}
+  .btn{padding:0 16px;font-size:14px}
+  .bar .btns{flex:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">範例網站：Mira's Nail Studio 為虛構品牌，這裡的時段是示範資料，不會真的送出預約。設計與切版：<a href="services.html#web">Fifi Lee</a></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="demo-nail.html">Mira<i>'s</i> Nail Studio</a>
+    <a class="back" href="demo-nail.html">回首頁</a>
+  </header>
+
+  <main>
+    <div id="intro">
+      <h1>預約時段</h1>
+      <p class="lead">先選服務，我們會依總時間只列出排得進去的時段。</p>
+      <ol class="steps" aria-label="預約步驟">
+        <li data-s="1">選服務</li><li data-s="2">選時段</li><li data-s="3">填資料</li><li data-s="4">確認</li>
+      </ol>
+    </div>
+
+    <!-- step 1 -->
+    <section class="panel" id="p1" aria-labelledby="p1t">
+      <h2 id="p1t" tabindex="-1">想做哪一種？</h2>
+      <p class="hint">時間已含修型與基礎保養，價格是當天實付</p>
+      <div class="svc" role="radiogroup" aria-labelledby="p1t" id="svcList"></div>
+      <div class="addon">
+        <label class="opt"><input type="checkbox" id="removal"><span class="n">要卸掉現在的凝膠<small>本店或他店做的都可以，多留 20 分鐘</small></span><span class="p">+NT$300</span></label>
+      </div>
+    </section>
+
+    <!-- step 2 -->
+    <section class="panel" id="p2" aria-labelledby="p2t" hidden>
+      <h2 id="p2t" tabindex="-1">選一個時段</h2>
+      <p class="hint" id="needHint"></p>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <div class="days" id="days" aria-label="日期"></div>
+      <p class="why" id="why" aria-live="polite"></p>
+      <div class="slots" id="slots" aria-label="時段"></div>
+    </section>
+
+    <!-- step 3 -->
+    <section class="panel" id="p3" aria-labelledby="p3t" hidden>
+      <h2 id="p3t" tabindex="-1">留下聯絡方式</h2>
+      <p class="hint">只用來確認這次預約，不會寄廣告</p>
+      <form id="form" novalidate>
+        <div class="field"><label for="name">稱呼</label><input id="name" autocomplete="name" maxlength="20" aria-describedby="nameErr"><p class="ferr" id="nameErr" hidden></p></div>
+        <div class="field"><label for="phone">手機號碼</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" maxlength="14" aria-describedby="phoneErr"><p class="ferr" id="phoneErr" hidden></p></div>
+        <div class="field"><label for="line">LINE ID<small>選填，改期時比較好聯絡</small></label><input id="line" maxlength="30"></div>
+        <div class="field"><label for="memo">備註<small>選填，例如參考圖連結、指甲狀況</small></label><textarea id="memo" maxlength="300"></textarea></div>
+      </form>
+    </section>
+
+    <!-- step 4 -->
+    <section class="panel" id="p4" aria-labelledby="p4t" hidden>
+      <h2 id="p4t" tabindex="-1">確認預約內容</h2>
+      <p class="hint">送出前可以點「修改」回到那一步</p>
+      <ul class="sum" id="sum"></ul>
+      <div class="total"><span>當天付款</span><b id="sumTotal"></b></div>
+      <p class="policy">改期或取消請在 24 小時前告訴我們；遲到 15 分鐘以上，可能需要改成較簡單的款式。</p>
+      <label class="trial"><input type="checkbox" id="trial"><span>示範例外情況：送出時，這個時段剛好被別人訂走</span></label>
+    </section>
+
+    <!-- done -->
+    <section class="panel" id="p5" aria-labelledby="p5t" hidden>
+      <div class="done-card">
+        <h2 id="p5t" tabindex="-1">See you soon</h2>
+        <p>預約好了，確認訊息會傳到你的手機。</p>
+        <p class="when" id="doneWhen"></p>
+        <p id="doneWhat"></p>
+        <div class="done-acts">
+          <button class="btn" type="button" id="ics">加入行事曆</button>
+          <a class="btn ghost" href="demo-nail.html">回首頁</a>
+        </div>
+      </div>
+      <ul class="next">
+        <li>前一天會再傳一次提醒，附上詳細地址。</li>
+        <li>要改期或取消，直接回覆確認訊息，請在 24 小時前告訴我們。</li>
+        <li>（範例網站，實際上不會傳送任何訊息。）</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="made">範例網站｜Mira's Nail Studio 為虛構品牌｜設計與切版：<a href="services.html#web">Fifi Lee</a></footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="meta" id="meta"><b>還沒選服務</b>選好後會顯示總時間與價格</div>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="prev" hidden>上一步</button>
+      <button class="btn" type="button" id="next">下一步</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var SERVICES = [
+    { id: 'solid', name: '單色凝膠', note: '一個顏色，亮面或霧面', min: 60, price: 900 },
+    { id: 'cateye', name: '貓眼／漸層', note: '磁吸光帶或兩色暈染', min: 75, price: 1200 },
+    { id: 'chrome', name: '鏡面／法式', note: '鏡面粉或細線法式邊', min: 90, price: 1400 },
+    { id: 'art', name: '手繪款', note: '依難度報價，以起價計算', min: 120, price: 1800, from: true },
+    { id: 'feet', name: '足部單色凝膠', note: '含足部修型', min: 75, price: 1300 }
+  ];
+  var REMOVAL = { min: 20, price: 300 };
+  var OPEN = 12 * 60, CLOSE = 21 * 60, STEP = 30; // minutes; last service must end by 21:00
+  var WD = ['日', '一', '二', '三', '四', '五', '六'];
+  var st = { step: 1, svc: null, removal: false, day: null, time: null, taken: {} };
+
+  var need = function () { return st.svc ? st.svc.min + (st.removal ? REMOVAL.min : 0) : 0; };
+  var cost = function () { return st.svc ? st.svc.price + (st.removal ? REMOVAL.price : 0) : 0; };
+  var money = function (n) { return 'NT$' + n.toLocaleString('en-US'); };
+  var hhmm = function (m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  var dayLabel = function (d) { return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; };
+  var key = function (d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+
+  // demo bookings: the same every visit for a given date, so the page doesn't reshuffle while you use it
+  function seeded(s) { return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  var cache = {};
+  function booked(d) {
+    var k = key(d); if (cache[k]) return cache[k];
+    var r = seeded(d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate());
+    var units = (CLOSE - OPEN) / STEP, busy = new Array(units).fill(false);
+    var n = 2 + Math.floor(r() * 3);
+    for (var i = 0; i < n; i++) {
+      var len = 2 + Math.floor(r() * 3), at = Math.floor(r() * (units - len + 1));
+      for (var j = at; j < at + len; j++) busy[j] = true;
+    }
+    (st.taken[k] || []).forEach(function (t) { busy[(t - OPEN) / STEP] = true; });
+    return (cache[k] = busy);
+  }
+  function freeAfter(busy, u) { var f = 0; while (u + f < busy.length && !busy[u + f]) f++; return f * STEP; }
+  function slotsFor(d) {
+    var busy = booked(d), out = [];
+    for (var u = 0; u < busy.length; u++) {
+      var t = OPEN + u * STEP;
+      if (busy[u]) { out.push({ t: t, kind: 'full' }); continue; }
+      var room = freeAfter(busy, u);
+      out.push({ t: t, kind: room >= need() ? 'ok' : 'short', room: room });
+    }
+    return out;
+  }
+  var closed = function (d) { return d.getDay() === 0 || d.getDay() === 1; };
+  var dayOpen = function (d) { return !closed(d) && slotsFor(d).some(function (s) { return s.kind === 'ok'; }); };
+
+  // ---------- step 1 ----------
+  var svcList = $('svcList');
+  SERVICES.forEach(function (s) {
+    var l = document.createElement('label'); l.className = 'opt';
+    l.innerHTML = '<input type="radio" name="svc"><span class="n"></span><span class="p"></span>';
+    var inp = l.querySelector('input'); inp.value = s.id;
+    l.querySelector('.n').textContent = s.name;
+    var sm = document.createElement('small'); sm.textContent = s.note; l.querySelector('.n').appendChild(sm);
+    l.querySelector('.p').textContent = money(s.price) + (s.from ? ' 起' : '');
+    var tm = document.createElement('small'); tm.textContent = s.min + ' 分鐘'; l.querySelector('.p').appendChild(tm);
+    inp.addEventListener('change', function () { st.svc = s; afterServiceChange(); });
+    svcList.appendChild(l);
+  });
+  $('removal').addEventListener('change', function (e) { st.removal = e.target.checked; afterServiceChange(); });
+  var pre = new URLSearchParams(location.search).get('service');
+  if (pre) { var m = svcList.querySelector('input[value="' + pre.replace(/[^a-z]/g, '') + '"]'); if (m) { m.checked = true; st.svc = SERVICES.filter(function (s) { return s.id === m.value; })[0]; } }
+
+  // a longer service can no longer fit the time already picked: drop it and say why
+  function afterServiceChange() {
+    if (st.day && st.time !== null) {
+      var s = slotsFor(st.day).filter(function (x) { return x.t === st.time; })[0];
+      if (!s || s.kind !== 'ok') {
+        showNotice('你改選的服務需要 ' + need() + ' 分鐘，原本選的 ' + dayLabel(st.day) + ' ' + hhmm(st.time) + ' 排不下，請重新選時段');
+        st.time = null;
+      }
+    }
+    updateBar();
+  }
+
+  // ---------- step 2 ----------
+  var days = [];
+  (function () { var d = new Date(); d.setHours(0, 0, 0, 0); for (var i = 1; i <= 14; i++) { var x = new Date(d); x.setDate(d.getDate() + i); days.push(x); } })();
+  function showNotice(t) { $('notice').textContent = t; $('notice').hidden = !t; }
+  function renderDays() {
+    var box = $('days'); box.textContent = '';
+    if (!st.day) st.day = days.filter(dayOpen)[0] || null;
+    days.forEach(function (d) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'day';
+      var full = !closed(d) && !dayOpen(d);
+      b.innerHTML = '<span></span><b></b><span></span>';
+      b.children[0].textContent = (d.getMonth() + 1) + '月'; b.children[1].textContent = d.getDate();
+      b.children[2].textContent = closed(d) ? '公休' : full ? '已滿' : '週' + WD[d.getDay()];
+      var on = st.day && key(st.day) === key(d);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', dayLabel(d) + (closed(d) ? '，公休' : full ? '，排不進 ' + need() + ' 分鐘的服務' : ''));
+      if (closed(d) || full) {
+        b.setAttribute('aria-disabled', 'true');
+        b.addEventListener('click', function () { $('why').textContent = closed(d) ? dayLabel(d) + '是公休日' : dayLabel(d) + '剩下的空檔都不到 ' + need() + ' 分鐘，換一天試試'; });
+      } else b.addEventListener('click', function () { st.day = d; st.time = null; $('why').textContent = ''; renderDays(); renderSlots(); updateBar(); });
+      box.appendChild(b);
+    });
+  }
+  function renderSlots() {
+    var box = $('slots'); box.textContent = '';
+    $('needHint').textContent = '你選的服務需要 ' + need() + ' 分鐘，最晚要在 21:00 前結束';
+    if (!st.day) { var e = document.createElement('p'); e.className = 'empty'; e.textContent = '接下來兩週都排不進 ' + need() + ' 分鐘的服務，可以改選時間較短的項目，或直接傳訊息詢問'; box.appendChild(e); return; }
+    slotsFor(st.day).forEach(function (s) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'slot' + (s.kind === 'ok' ? '' : ' ' + s.kind);
+      b.textContent = hhmm(s.t);
+      b.setAttribute('aria-pressed', st.time === s.t ? 'true' : 'false');
+      if (s.kind === 'full') { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', hhmm(s.t) + ' 已有預約'); }
+      else if (s.kind === 'short') {
+        b.setAttribute('aria-disabled', 'true');
+        b.setAttribute('aria-label', hhmm(s.t) + '，空檔只有 ' + s.room + ' 分鐘');
+        b.addEventListener('click', function () { $('why').textContent = hhmm(s.t) + ' 後面只空 ' + s.room + ' 分鐘，你選的服務需要 ' + need() + ' 分鐘'; });
+      } else b.addEventListener('click', function () { st.time = s.t; $('why').textContent = ''; showNotice(''); renderSlots(); updateBar(); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- step 3 ----------
+  var RULES = {
+    name: function (v) { return v.trim() ? '' : '請填寫稱呼，我們會用這個名字確認預約'; },
+    phone: function (v) { var d = v.replace(/[\s-]/g, ''); if (!d) return '請填寫手機號碼'; return /^09\d{8}$/.test(d) ? '' : '手機號碼是 09 開頭的 10 碼數字，例如 0912 345 678'; }
+  };
+  function check(id, show) {
+    var msg = RULES[id]($(id).value), err = $(id + 'Err');
+    if (show || $(id).getAttribute('aria-invalid') === 'true') { err.textContent = msg; err.hidden = !msg; $(id).setAttribute('aria-invalid', msg ? 'true' : 'false'); }
+    return !msg;
+  }
+  ['name', 'phone'].forEach(function (id) {
+    $(id).addEventListener('blur', function () { if ($(id).value) check(id, true); });
+    $(id).addEventListener('input', function () { check(id, false); });
+  });
+
+  // ---------- step 4 ----------
+  function renderSum() {
+    var rows = [
+      ['服務', st.svc.name + (st.removal ? ' + 卸甲' : '') + '（' + need() + ' 分鐘）', 1],
+      ['時間', dayLabel(st.day) + ' ' + hhmm(st.time) + '–' + hhmm(st.time + need()), 2],
+      ['聯絡', $('name').value.trim() + '・' + $('phone').value.trim() + ($('line').value.trim() ? '・LINE ' + $('line').value.trim() : ''), 3]
+    ];
+    if ($('memo').value.trim()) rows.push(['備註', $('memo').value.trim(), 3]);
+    var ul = $('sum'); ul.textContent = '';
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = r[0];
+      var v = document.createElement('span'); v.textContent = r[1];
+      var e = document.createElement('button'); e.type = 'button'; e.className = 'edit'; e.textContent = '修改';
+      e.setAttribute('aria-label', '修改' + r[0]);
+      e.addEventListener('click', function () { go(r[2]); });
+      li.appendChild(k); li.appendChild(v); li.appendChild(e); ul.appendChild(li);
+    });
+    $('sumTotal').textContent = money(cost()) + (st.svc.from ? ' 起' : '');
+  }
+
+  // ---------- flow ----------
+  function canGo(n) {
+    if (n === 2) return !!st.svc;
+    if (n === 3) return !!st.svc && st.day && st.time !== null;
+    if (n === 4) return canGo(3) && check('name', true) & check('phone', true);
+    return true;
+  }
+  function go(n, quiet) {
+    st.step = n;
+    for (var i = 1; i <= 5; i++) $('p' + i).hidden = i !== n;
+    $('intro').hidden = n === 5;
+    document.querySelectorAll('ol.steps li').forEach(function (li) {
+      var s = +li.dataset.s; li.className = s < n ? 'done' : s === n ? 'now' : '';
+      if (s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    if (n === 2) { renderDays(); renderSlots(); }
+    if (n === 4) renderSum();
+    $('bar').hidden = n === 5;
+    updateBar();
+    if (!quiet) { window.scrollTo(0, 0); var h = $('p' + n).querySelector('[tabindex="-1"]'); if (h) h.focus({ preventScroll: true }); }
+  }
+  function updateBar() {
+    var meta = $('meta'); meta.textContent = '';
+    if (!st.svc) { var b0 = document.createElement('b'); b0.textContent = '還沒選服務'; meta.appendChild(b0); meta.appendChild(document.createTextNode('選好後會顯示總時間與價格')); }
+    else {
+      var b = document.createElement('b'), sp = document.createElement('span');
+      sp.textContent = money(cost()) + (st.svc.from ? ' 起' : ''); b.appendChild(sp);
+      meta.appendChild(b);
+      meta.appendChild(document.createTextNode('共 ' + need() + ' 分鐘' + (st.day && st.time !== null && st.step > 1 ? '・' + dayLabel(st.day) + ' ' + hhmm(st.time) : '')));
+    }
+    $('prev').hidden = st.step === 1;
+    var nx = $('next');
+    nx.textContent = st.step === 4 ? '確認預約' : '下一步';
+    var ready = st.step === 1 ? !!st.svc : st.step === 2 ? st.time !== null : true;
+    nx.setAttribute('aria-disabled', ready ? 'false' : 'true');
+  }
+  $('prev').addEventListener('click', function () { if (st.step > 1) go(st.step - 1); });
+  $('next').addEventListener('click', function () {
+    if (st.step === 1) { if (!st.svc) { svcList.querySelector('input').focus(); return; } go(2); return; }
+    if (st.step === 2) { if (st.time === null) { $('why').textContent = '先選一個時段，才能繼續'; return; } go(3); return; }
+    if (st.step === 3) { if (!canGo(4)) { var bad = document.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; } go(4); return; }
+    if (st.step === 4) submit();
+  });
+
+  // the slot was taken while they filled in the form: back to step 2, nothing they typed is lost
+  function submit() {
+    if ($('trial').checked) {
+      var k = key(st.day); (st.taken[k] = st.taken[k] || []).push(st.time); delete cache[k];
+      var lost = dayLabel(st.day) + ' ' + hhmm(st.time);
+      st.time = null; $('trial').checked = false;
+      go(2);
+      showNotice(lost + ' 剛剛被訂走了。請改選其他時段，你填的資料都還在');
+      return;
+    }
+    $('doneWhen').textContent = dayLabel(st.day) + ' ' + hhmm(st.time) + '–' + hhmm(st.time + need());
+    $('doneWhat').textContent = st.svc.name + (st.removal ? ' + 卸甲' : '') + '・當天付款 ' + money(cost()) + (st.svc.from ? ' 起' : '');
+    go(5);
+  }
+
+  // add to calendar: a small .ics file made in the browser
+  $('ics').addEventListener('click', function () {
+    var d = st.day, pad = function (n) { return String(n).padStart(2, '0'); };
+    var stamp = function (min) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(Math.floor(min / 60)) + pad(min % 60) + '00'; };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mira demo//ZH', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@demo',
+      'DTSTART;TZID=Asia/Taipei:' + stamp(st.time), 'DTEND;TZID=Asia/Taipei:' + stamp(st.time + need()),
+      'SUMMARY:Mira\'s Nail Studio（範例）' + st.svc.name, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'mira-nail.ics'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  go(1, true);
+})();
+</script>
+</body>
+</html>

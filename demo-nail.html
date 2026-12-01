@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mira's Nail Studio｜範例網站（虛構品牌）</title>
+<meta name="description" content="範例網站：虛構的一人美甲工作室 Mira's Nail Studio，網站設計與切版由 Fifi Lee 製作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEEAF0;--paper:#F8F6F9;--ink:#2B2230;--ink2:#564B5B;--mute:#7A6F7E;--line:#D6CFDA;--berry:#8E2F55;--berry-d:#6F2141;--jelly:#E9B7C8;--chrome:#C9CBD3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:4px}
+.serif{font-family:'Bodoni Moda',serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* demo strip: always visible, so nobody mistakes this for a real shop */
+.demo{background:var(--ink);color:#EDE6EF;font-size:13px;text-align:center;padding:8px 16px}
+.demo a{color:#fff;text-underline-offset:3px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{font-family:'Bodoni Moda',serif;font-size:22px;text-decoration:none;letter-spacing:.01em}
+.logo i{font-style:italic;color:var(--berry)}
+nav.links{display:flex;gap:22px;font-size:14px}
+nav.links a{text-decoration:none;color:var(--ink2)}
+nav.links a:hover{color:var(--berry)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--berry);color:#fff;text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.04em;border:0;cursor:pointer}
+.btn:hover{background:var(--berry-d)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+
+/* hero: the hand of nails is the one memorable thing on the page */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:56px 0 88px}
+.hero h1{margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(52px,8vw,96px);line-height:.95;letter-spacing:-.01em}
+.hero h1 i{display:block;font-size:.42em;font-style:italic;color:var(--ink2);letter-spacing:.02em;margin-top:10px}
+.hero p{max-width:30em;margin:28px 0 32px;color:var(--ink2);font-size:17px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hand{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.8vw,22px);height:400px}
+.hand svg{width:auto;aspect-ratio:3/5;filter:drop-shadow(0 16px 20px rgba(43,34,48,.18))}
+.hand svg:nth-child(1){height:58%}.hand svg:nth-child(2){height:84%}.hand svg:nth-child(3){height:100%}.hand svg:nth-child(4){height:88%}.hand svg:nth-child(5){height:66%}
+.hand svg{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hand svg:nth-child(2){animation-delay:.06s}.hand svg:nth-child(3){animation-delay:.12s}.hand svg:nth-child(4){animation-delay:.18s}.hand svg:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+section.block{padding:88px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-h h2{margin:0;font-size:28px;font-weight:500;letter-spacing:.04em}
+.sec-h p{margin:0;color:var(--mute);font-size:14px}
+
+/* price list reads like a salon menu, not cards */
+.menu{list-style:none;margin:0;padding:0;max-width:760px}
+.menu li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.menu .n{font-size:18px;font-weight:500}
+.menu .n small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:2px}
+.menu .dots{border-bottom:1px dotted var(--mute);transform:translateY(-6px);min-width:24px}
+.menu .t{font-size:14px;color:var(--mute);white-space:nowrap}
+.menu .p{font-family:'Bodoni Moda',serif;font-size:22px;white-space:nowrap;min-width:5.5em;text-align:right}
+.menu .p small{font-family:'Noto Sans TC',sans-serif;font-size:13px;color:var(--mute)}
+.menu li.add .n{font-size:16px;color:var(--ink2)}
+.menu-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.menu-foot p{margin:0;color:var(--mute);font-size:14px}
+
+.works{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.work{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 10px 18px;background:var(--paper);border-radius:22px}
+.work svg{height:150px;width:auto}
+.work figcaption{font-size:14px;text-align:center;line-height:1.5}
+.work figcaption span{display:block;color:var(--mute);font-size:12px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.notes{margin:0;padding:0;list-style:none}
+.notes li{padding:14px 0;border-bottom:1px solid var(--line)}
+.notes b{display:block;font-weight:500}
+.notes span{color:var(--ink2);font-size:15px}
+.info dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;row-gap:14px}
+.info dt{color:var(--mute);font-size:14px}
+.info dd{margin:0}
+.map{margin-top:28px;height:180px;border-radius:22px;background:
+  linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),
+  linear-gradient(0deg,transparent 30%,#fff 30%,#fff 36%,transparent 36%),
+  linear-gradient(0deg,transparent 72%,#fff 72%,#fff 76%,transparent 76%),
+  #E2DCE5;position:relative}
+.map::after{content:'';position:absolute;left:calc(50% + 22px);top:38%;width:16px;height:16px;border-radius:50% 50% 50% 0;background:var(--berry);transform:rotate(-45deg)}
+.map span{position:absolute;left:16px;bottom:12px;font-size:12px;color:var(--mute)}
+
+.faq details{border-bottom:1px solid var(--line);max-width:760px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-weight:500;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:14px;font-size:22px;font-weight:400;color:var(--berry)}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin:0 0 18px;color:var(--ink2);max-width:40em}
+
+.cta-end{text-align:center;padding:96px 0}
+.cta-end h2{margin:0 0 10px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,5vw,48px)}
+.cta-end p{margin:0 0 28px;color:var(--ink2)}
+
+footer.made{background:var(--ink);color:#D9D0DC;padding:40px 0;font-size:14px}
+footer.made .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer.made a{color:#fff}
+
+@media (max-width:860px){
+  nav.links{display:none}
+  .hero{grid-template-columns:1fr;gap:12px;padding:24px 0 64px}
+  .hand{order:-1;height:min(128px,33vw);gap:min(9px,2.2vw);margin:16px 0 20px}
+  .works{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two{grid-template-columns:1fr;gap:48px}
+  section.block{padding:64px 0}
+}
+@media (max-width:520px){
+  .menu li{grid-template-columns:1fr auto;row-gap:2px}
+  .menu .dots{display:none}
+  .menu .t{grid-column:1;grid-row:2}
+  .menu .p{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .work svg{height:120px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">這是範例網站，Mira's Nail Studio 為虛構品牌，頁面上的地址與時段都是示範資料。設計與切版：<a href="services.html#web">Fifi Lee</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="tip" d="M30 2C47 2 56 20 56 42V93a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V42C4 20 13 2 30 2Z"/>
+    <clipPath id="tipClip"><use href="#tip"/></clipPath>
+    <linearGradient id="milktea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9BBAE"/><stop offset="1" stop-color="#B98F80"/></linearGradient>
+    <linearGradient id="cateye" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B2230"/><stop offset=".38" stop-color="#4C3A57"/><stop offset=".5" stop-color="#D8D5E2"/><stop offset=".62" stop-color="#4C3A57"/><stop offset="1" stop-color="#2B2230"/></linearGradient>
+    <linearGradient id="sheer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3E8"/><stop offset="1" stop-color="#EBC9D2"/></linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F7FA"/><stop offset=".35" stop-color="#A9ADB8"/><stop offset=".55" stop-color="#ECEDF1"/><stop offset=".8" stop-color="#8E93A0"/><stop offset="1" stop-color="#D9DBE1"/></linearGradient>
+    <linearGradient id="jelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2456F" stop-opacity=".78"/><stop offset="1" stop-color="#7A2147"/></linearGradient>
+    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D2BF"/><stop offset="1" stop-color="#9DAA92"/></linearGradient>
+    <radialGradient id="shine" cx=".32" cy=".24" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Mira<i>'s</i> Nail Studio</a>
+    <nav class="links" aria-label="頁面導覽">
+      <a href="#menu">價目</a><a href="#works">作品</a><a href="#notes">預約須知</a><a href="#visit">地點</a><a href="#faq">常見問題</a>
+    </nav>
+    <a class="btn sm" href="demo-nail-book.html">預約時段</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-t">
+      <div>
+        <h1 id="hero-t">Mira's<i>Nail Studio · Taipei</i></h1>
+        <p>台北大安的一人美甲工作室。一次只接一位客人，下班後來坐一個半小時，安靜地把指甲整理好。</p>
+        <div class="acts">
+          <a class="btn" href="demo-nail-book.html">預約時段</a>
+          <a class="btn line" href="#menu">看價目</a>
+        </div>
+      </div>
+      <div class="hand" aria-hidden="true">
+        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#milktea)"/><use href="#tip" fill="url(#shine)" opacity=".35"/></svg>
+        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#cateye)"/><use href="#tip" fill="url(#shine)"/></svg>
+        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#sheer)"/><g clip-path="url(#tipClip)"><path d="M0 0H60V24Q30 34 0 24Z" fill="#fff"/></g><use href="#tip" fill="url(#shine)"/></svg>
+        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg>
+        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg>
+      </div>
+    </section>
+
+    <section class="block" id="menu" aria-labelledby="menu-t">
+      <div class="sec-h"><h2 id="menu-t">價目</h2><p>時間是預估，已含修型與基礎保養</p></div>
+      <ul class="menu">
+        <li><span class="n">單色凝膠<small>一個顏色，亮面或霧面</small></span><span class="dots"></span><span class="t">60 分鐘</span><span class="p">NT$900</span></li>
+        <li><span class="n">貓眼／漸層<small>磁吸光帶或兩色暈染</small></span><span class="dots"></span><span class="t">75 分鐘</span><span class="p">NT$1,200</span></li>
+        <li><span class="n">鏡面／法式<small>鏡面粉或細線法式邊</small></span><span class="dots"></span><span class="t">90 分鐘</span><span class="p">NT$1,400</span></li>
+        <li><span class="n">手繪款<small>帶參考圖來討論，依難度報價</small></span><span class="dots"></span><span class="t">120 分鐘</span><span class="p">NT$1,800<small> 起</small></span></li>
+        <li><span class="n">足部單色凝膠<small>含足部修型</small></span><span class="dots"></span><span class="t">75 分鐘</span><span class="p">NT$1,300</span></li>
+        <li class="add"><span class="n">加購｜卸甲<small>本店或他店的凝膠都可以卸</small></span><span class="dots"></span><span class="t">+20 分鐘</span><span class="p">+NT$300</span></li>
+      </ul>
+      <div class="menu-foot">
+        <a class="btn" href="demo-nail-book.html">選服務並預約</a>
+        <p>預約時會依你選的服務算好總時間，只顯示排得進去的時段。</p>
+      </div>
+    </section>
+
+    <section class="block" id="works" aria-labelledby="works-t">
+      <div class="sec-h"><h2 id="works-t">最近做的</h2><p>每一款都可以換成你喜歡的顏色</p></div>
+      <div class="works">
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#milktea)"/><use href="#tip" fill="url(#shine)" opacity=".35"/></svg><figcaption>霧面奶茶<span>單色凝膠</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#cateye)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>夜空貓眼<span>貓眼</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sheer)"/><g clip-path="url(#tipClip)"><path d="M0 0H60V24Q30 34 0 24Z" fill="#fff"/></g><use href="#tip" fill="url(#shine)"/></svg><figcaption>裸粉法式<span>法式</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>冷調鏡面<span>鏡面</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>莓果果凍<span>單色凝膠</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sage)"/><g clip-path="url(#tipClip)"><circle cx="20" cy="56" r="4" fill="#fff" opacity=".85"/><circle cx="38" cy="70" r="3" fill="#fff" opacity=".85"/><circle cx="28" cy="82" r="2.4" fill="#fff" opacity=".85"/></g><use href="#tip" fill="url(#shine)"/></svg><figcaption>鼠尾草點點<span>手繪款</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block" aria-label="預約須知與地點">
+      <div class="two">
+        <div id="notes">
+          <div class="sec-h"><h2>預約前先看</h2></div>
+          <ul class="notes">
+            <li><b>遲到 15 分鐘以上</b><span>後面還有客人，可能需要改成較簡單的款式，或改約其他時間。</span></li>
+            <li><b>改期與取消</b><span>請在預約時間 24 小時前告訴我，24 小時內臨時取消，下次預約需先付訂金。</span></li>
+            <li><b>指甲狀況</b><span>如果有傷口、破皮或還在癒合，先跟我說一聲，我們再決定要不要延後。</span></li>
+            <li><b>參考圖</b><span>預約時可以在備註貼上連結，或當天帶照片來一起討論。</span></li>
+          </ul>
+        </div>
+        <div id="visit" class="info">
+          <div class="sec-h"><h2>地點與時間</h2></div>
+          <dl>
+            <dt>地址</dt><dd>台北市大安區（範例地址），捷運站步行 5 分鐘，預約完成後會傳送詳細位置</dd>
+            <dt>營業</dt><dd>週二至週六 12:00–21:00</dd>
+            <dt>公休</dt><dd>週日、週一</dd>
+            <dt>付款</dt><dd>現金、轉帳、LINE Pay</dd>
+          </dl>
+          <div class="map" role="img" aria-label="示意地圖"><span>示意地圖</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block faq" id="faq" aria-labelledby="faq-t">
+      <div class="sec-h"><h2 id="faq-t">常見問題</h2></div>
+      <details><summary>一定要先預約嗎？</summary><p>是的。工作室一次只接一位客人，沒有預約的話，現場通常排不進去。</p></details>
+      <details><summary>別家做的凝膠可以直接來卸嗎？</summary><p>可以。預約時勾選「卸甲」，系統會自動多留 20 分鐘，價目是 NT$300。</p></details>
+      <details><summary>不知道要做什麼款式怎麼辦？</summary><p>先選「單色凝膠」或「貓眼／漸層」預約就好，當天看色板再決定。若最後改做比較花時間的款式，我會先跟你確認時間和價格。</p></details>
+      <details><summary>預約後怎麼聯絡？</summary><p>預約完成後會收到確認訊息，改期或有問題直接回覆那則訊息即可。</p></details>
+    </section>
+
+    <section class="cta-end">
+      <h2>Saturday, 3 p.m.?</h2>
+      <p>選好服務，就能看到還空著的時段。</p>
+      <a class="btn" href="demo-nail-book.html">預約時段</a>
+    </section>
+  </main>
+</div>
+
+<footer class="made">
+  <div class="wrap">
+    <span>範例網站｜Mira's Nail Studio 為虛構品牌，不接受真實預約。</span>
+    <span>網站設計與切版：<a href="services.html#web">Fifi Lee</a></span>
+  </div>
+</footer>
+</body>
+</html>
