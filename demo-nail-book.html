@@ -56,7 +56,15 @@ ol.steps li.now{color:#000;border-color:#000;font-weight:500}
 .addon .opt:has(input:checked){border-style:solid}
 
 /* step 2 */
-.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 18px;scroll-snap-type:x mandatory}
+.days-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.days-head p{margin:0;font-size:13px;color:var(--mute)}
+.days-nav{display:flex;gap:6px}
+.days-nav button{width:36px;height:36px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;border-radius:0}
+.days-nav button:disabled{border-color:var(--line);color:var(--line);cursor:default}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.days.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+.days.more-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 56px);mask-image:linear-gradient(to right,transparent,#000 56px)}
+.days.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 .day{flex:0 0 auto;scroll-snap-align:start;width:68px;padding:10px 0;border-radius:0;border:1.5px solid var(--line);background:var(--paper);text-align:center;cursor:pointer;line-height:1.35}
 .day b{display:block;font-family:'Bodoni Moda',serif;font-size:22px;font-weight:600}
 .day span{font-size:12px;color:var(--mute)}
@@ -187,6 +195,7 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
       <h2 id="p2t" tabindex="-1">選一個時段</h2>
       <p class="hint" id="needHint"></p>
       <p class="notice" id="notice" role="status" hidden></p>
+      <div class="days-head"><p>可預約未來兩週</p><div class="days-nav"><button type="button" id="dPrev" aria-label="前幾天">‹</button><button type="button" id="dNext" aria-label="後面幾天">›</button></div></div>
       <div class="days" id="days" aria-label="日期"></div>
       <p class="why" id="why" aria-live="polite"></p>
       <div class="slots" id="slots" aria-label="時段"></div><p class="dnote" data-for="#slots"><b>設計說明</b>排不下的時段不直接藏起來，而是用虛線顯示，點了會說明原因。客人知道「為什麼不能選」，就不會以為系統壞了，也不用另外傳訊息問。</p>
@@ -349,7 +358,18 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
       } else b.addEventListener('click', function () { st.day = d; st.time = null; $('why').textContent = ''; renderDays(); renderSlots(); updateBar(); });
       box.appendChild(b);
     });
+    requestAnimationFrame(dayEdges);
   }
+  function dayEdges() {
+    var box = $('days'), max = box.scrollWidth - box.clientWidth - 2;
+    var l = box.scrollLeft > 2, r = box.scrollLeft < max;
+    box.classList.toggle('more-l', l); box.classList.toggle('more-r', r);
+    $('dPrev').disabled = !l; $('dNext').disabled = !r;
+  }
+  $('days').addEventListener('scroll', dayEdges, { passive: true });
+  window.addEventListener('resize', dayEdges);
+  $('dPrev').addEventListener('click', function () { var b = $('days'); b.scrollBy({ left: -b.clientWidth * 0.8, behavior: 'smooth' }); });
+  $('dNext').addEventListener('click', function () { var b = $('days'); b.scrollBy({ left: b.clientWidth * 0.8, behavior: 'smooth' }); });
   function renderSlots() {
     var box = $('slots'); box.textContent = '';
     $('needHint').textContent = '你選的服務需要 ' + need() + ' 分鐘，最晚要在 21:00 前結束';
