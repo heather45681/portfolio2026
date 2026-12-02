@@ -140,7 +140,7 @@ footer.made a{color:#fff}
 .tour-tip .acts{display:flex;align-items:center;gap:8px}
 .tour-tip .skip{margin-right:auto;border:0;background:none;padding:6px 0;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tour-tip .tb{min-height:40px;padding:0 18px;border-radius:0;border:0;font-size:14px;font-weight:500;cursor:pointer;background:var(--berry);color:#fff;white-space:nowrap}
-.tour-tip .tb.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.tour-tip .tb.ghost{background:transparent;color:#000;box-shadow:inset 0 0 0 1px #000}
 .tour-tip .tb[hidden]{display:none}
 </style>
 </head>
@@ -288,7 +288,7 @@ footer.made a{color:#fff}
   var tip = document.createElement('div'); tip.className = 'tour-tip'; tip.hidden = true;
   tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', '設計說明'); tip.tabIndex = -1;
   tip.innerHTML = '<div class="row"><span><b>設計說明</b><span class="c"></span></span><button type="button" class="x" aria-label="結束設計說明">×</button></div><p></p>' +
-    '<div class="acts"><button type="button" class="skip">略過導覽</button><button type="button" class="tb ghost prev">上一則</button><button type="button" class="tb next">下一則</button></div>';
+    '<div class="acts"><button type="button" class="skip">略過導覽</button><button type="button" class="tb ghost t-prev">上一則</button><button type="button" class="tb t-next">下一則</button></div>';
   document.body.appendChild(block); document.body.appendChild(hole); document.body.appendChild(tip);
   var q = function (s) { return tip.querySelector(s); };
 
@@ -309,8 +309,8 @@ footer.made a{color:#fff}
     var n = list[i]; if (seen.indexOf(n) < 0) seen.push(n);
     q('.c').textContent = (i + 1) + ' / ' + list.length;
     q('p').textContent = n.text;
-    q('.prev').hidden = i === 0;
-    q('.next').textContent = i === list.length - 1 ? '看完了' : '下一則';
+    q('.t-prev').hidden = i === 0;
+    q('.t-next').textContent = i === list.length - 1 ? '看完了' : '下一則';
     var rect = n.el.getBoundingClientRect();
     var fits = rect.height < window.innerHeight * 0.55;
     n.el.scrollIntoView({ block: fits ? 'center' : 'start', behavior: reduce ? 'auto' : 'smooth' });
@@ -330,15 +330,15 @@ footer.made a{color:#fff}
     if (skip) setMode(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
-  q('.next').addEventListener('click', function () { if (i < list.length - 1) { i++; render(); } else end(false); });
-  q('.prev').addEventListener('click', function () { if (i > 0) { i--; render(); } });
+  q('.t-next').addEventListener('click', function () { if (i < list.length - 1) { i++; render(); } else end(false); });
+  q('.t-prev').addEventListener('click', function () { if (i > 0) { i--; render(); } });
   q('.skip').addEventListener('click', function () { end(true); });
   q('.x').addEventListener('click', function () { end(true); });
   document.addEventListener('keydown', function (e) {
     if (!active) return;
     if (e.key === 'Escape') end(true);
-    else if (e.key === 'ArrowRight') q('.next').click();
-    else if (e.key === 'ArrowLeft' && i > 0) q('.prev').click();
+    else if (e.key === 'ArrowRight') q('.t-next').click();
+    else if (e.key === 'ArrowLeft' && i > 0) q('.t-prev').click();
   });
   window.addEventListener('scroll', function () { if (active) requestAnimationFrame(place); }, { passive: true });
   window.addEventListener('resize', function () { if (active) requestAnimationFrame(place); });
