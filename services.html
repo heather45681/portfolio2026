@@ -418,6 +418,18 @@ a:hover .ar-d{transform:translateY(3px)}
 .e-item .e-role{font-size:13px;color:var(--mute);margin-top:-4px}
 .e-link{align-self:flex-start;font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 .e-link:hover{color:var(--ink)}
+.demo-ft{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px;margin:8px 0 0;background:var(--bg);border-radius:20px}
+.demo-ft .d-pic{display:block;border-radius:10px;overflow:hidden}
+.demo-ft .d-pic img{display:block;width:100%;height:auto;transition:transform .35s ease}
+.demo-ft .d-pic:hover img{transform:scale(1.02)}
+.demo-ft h3{margin:4px 0 10px;font-family:'Noto Serif TC',serif;font-size:22px;line-height:1.45}
+.demo-ft p{margin:0 0 14px;color:var(--ink2);font-size:15px;line-height:1.8}
+.demo-ft ul{margin:0 0 20px;padding-left:1.2em;color:var(--ink2);font-size:14.5px;line-height:1.9}
+.demo-ft .d-acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.demo-ft .btn-s{margin-top:0}
+@media (max-width:760px){.demo-ft{grid-template-columns:1fr;padding:20px}.demo-ft .btn-s{align-self:auto}}
+@media (prefers-reduced-motion: reduce){.demo-ft .d-pic img{transition:none}.demo-ft .d-pic:hover img{transform:none}}
+
 .web-wrap .svc-row+.svc-row{margin-top:-24px}
 @media (prefers-reduced-motion: reduce){.e-pic img{transition:none}.e-pic:hover img{transform:none}}
 /* two plans + early bird */
@@ -740,6 +752,23 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       <li>元件與標註，方便工程師照著做</li>
     </ul>
     <p class="svc-price">依畫面數報價，諮詢後提供書面報價</p>
+  </div>
+  <div class="demo-ft">
+    <a class="d-pic" href="demo-nail.html?notes=1" target="_blank" rel="noopener"><img src="img/demo-nail-thumb.jpg" alt="範例網站 Mira's Nail Studio 的首頁與手機預約畫面" loading="lazy" width="1600" height="1000"></a>
+    <div>
+      <p class="eyebrow">Sample site|</p>
+      <h3>範例：預約制美甲工作室</h3>
+      <p>用虛構品牌示範一個店家網站會怎麼做：首頁加上完整的線上預約流程。打開後會有導覽，逐一說明每個區塊為什麼這樣設計。</p>
+      <ul>
+        <li>先選服務再選時段，只列出排得下的時間</li>
+        <li>排不下的時段會說明原因，客人不用另外傳訊息問</li>
+        <li>時段被搶走時，資料保留，只要重選時間</li>
+      </ul>
+      <div class="d-acts">
+        <a class="btn-s" href="demo-nail.html?notes=1" target="_blank" rel="noopener">看範例與設計說明 <span class="ar ar-r">↗</span></a>
+        <a class="e-link" href="demo-nail-book.html" target="_blank" rel="noopener">直接試預約流程 <span class="ar ar-r">↗</span></a>
+      </div>
+    </div>
   </div>
   <div id="earlier" class="earlier">
     <div style="display:flex;flex-direction:column;gap:4px">
@@ -1068,6 +1097,23 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       <li>Components and annotations engineers can build from</li>
     </ul>
     <p class="svc-price">Quoted by number of screens, in writing after a free call</p>
+  </div>
+  <div class="demo-ft">
+    <a class="d-pic" href="demo-nail.html?notes=1" target="_blank" rel="noopener"><img src="img/demo-nail-thumb.jpg" alt="Sample site Mira's Nail Studio: home page and phone booking screen" loading="lazy" width="1600" height="1000"></a>
+    <div>
+      <p class="eyebrow">Sample site|</p>
+      <h3>Sample: a booking-only nail studio</h3>
+      <p>A made-up brand showing how I'd build a shop's site: a home page plus a full online booking flow. It opens with a short guided tour explaining why each part is designed the way it is. The site is in Chinese.</p>
+      <ul>
+        <li>Pick a service first, then see only the times it fits</li>
+        <li>Times that don't fit say why, so nobody has to message to ask</li>
+        <li>If the time is taken while booking, the details stay and only the time is picked again</li>
+      </ul>
+      <div class="d-acts">
+        <a class="btn-s" href="demo-nail.html?notes=1" target="_blank" rel="noopener">See the sample and notes <span class="ar ar-r">↗</span></a>
+        <a class="e-link" href="demo-nail-book.html" target="_blank" rel="noopener">Try the booking flow <span class="ar ar-r">↗</span></a>
+      </div>
+    </div>
   </div>
   <div id="earlier-en" class="earlier">
     <div style="display:flex;flex-direction:column;gap:4px">
