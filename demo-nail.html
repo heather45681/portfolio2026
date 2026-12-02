@@ -8,7 +8,7 @@
 <meta name="description" content="範例網站：虛構的一人美甲工作室 Mira's Nail Studio，網站設計與切版由 Fifi Lee 製作。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,800;1,6..96,400;1,6..96,500&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFFFF;--paper:#F4F2EF;--ink:#000;--ink2:#3A3A3A;--mute:#767676;--line:#000;--soft:#D9D6D1;--berry:#000;--berry-d:#000;--red:#8E1B2E;--jelly:#F4F2EF}
 *{box-sizing:border-box}
@@ -25,7 +25,7 @@ a{color:inherit}
 .demo a{color:#fff;text-underline-offset:3px}
 .demo button{margin-left:10px;font:inherit;font-size:13px;color:#000;background:#fff;border:0;padding:3px 12px;cursor:pointer}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:#000;color:#fff;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:.12em;border:1px solid #000;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:#000;color:#fff;text-decoration:none;font-size:14px;font-weight:400;letter-spacing:.16em;border:1px solid #000;cursor:pointer}
 .btn:hover{background:var(--red);border-color:var(--red)}
 .btn.line{background:transparent;color:#000}
 .btn.line:hover{background:#000;color:#fff}
@@ -37,7 +37,7 @@ a{color:inherit}
 .top nav{display:flex;gap:24px}
 .top nav a{text-decoration:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.mast{margin:6px 0 0;font-family:'Bodoni Moda',serif;font-weight:800;font-size:clamp(84px,21.5vw,272px);line-height:.82;letter-spacing:-.035em;text-align:center;border-bottom:1px solid #000;padding-bottom:14px}
+.mast{margin:10px 0 0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(84px,21.5vw,272px);line-height:.82;letter-spacing:-.01em;text-align:center;border-bottom:1px solid #000;padding-bottom:14px}
 .mast a{text-decoration:none}
 .mast-sub{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #000;font-size:13px;letter-spacing:.08em}
 
@@ -45,8 +45,8 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:1fr minmax(0,1.25fr) 1fr;gap:32px;align-items:center;padding:40px 0 72px}
 .cl{display:flex;flex-direction:column;gap:30px}
 .cl .k{display:block;font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--red);margin-bottom:4px}
-.cl h2{margin:0;font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(26px,2.6vw,36px);line-height:1.3}
-.cl p{margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:19px;line-height:1.5}
+.cl h2{margin:0;font-family:'Noto Serif TC',serif;font-weight:500;font-size:clamp(26px,2.6vw,36px);line-height:1.3}
+.cl p{margin:0;font-family:'Noto Serif TC',serif;font-weight:500;font-size:19px;line-height:1.5}
 .cl small{display:block;font-size:14px;font-weight:400;font-family:'Noto Sans TC',sans-serif;color:var(--ink2);margin-top:6px}
 .cl.right{text-align:right}
 .cover{position:relative;aspect-ratio:4/5;background:radial-gradient(120% 80% at 50% 30%,#3A0B14 0%,#1A0509 55%,#000 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -59,14 +59,14 @@ a{color:inherit}
 section.block{padding:80px 0;border-top:1px solid #000}
 .sec-h{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:40px}
 .sec-h h2{margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-style:italic;font-size:clamp(48px,7vw,88px);line-height:.9;letter-spacing:-.02em}
-.sec-h h2 span{display:block;font-family:'Noto Serif TC',serif;font-style:normal;font-weight:700;font-size:18px;letter-spacing:.2em;margin-top:14px}
+.sec-h h2 span{display:block;font-family:'Noto Serif TC',serif;font-style:normal;font-weight:400;font-size:18px;letter-spacing:.2em;margin-top:14px}
 .sec-h p{margin:0;max-width:22em;color:var(--ink2);font-size:14px;text-align:right}
 
 /* price list set like a contents page */
 .menu{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
 .menu li{break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--soft)}
-.menu .n{font-family:'Noto Serif TC',serif;font-weight:700;font-size:21px}
-.menu .p{font-family:'Bodoni Moda',serif;font-size:28px;line-height:1.1;text-align:right}
+.menu .n{font-family:'Noto Serif TC',serif;font-weight:500;font-size:21px}
+.menu .p{font-family:'Bodoni Moda',serif;font-size:26px;line-height:1.1;text-align:right}
 .menu .p small{font-family:'Noto Sans TC',sans-serif;font-size:13px}
 .menu .d{grid-column:1 / -1;display:flex;justify-content:space-between;color:var(--ink2);font-size:14px}
 .menu .d i{font-family:'Bodoni Moda',serif;color:var(--mute)}
@@ -83,10 +83,10 @@ section.block{padding:80px 0;border-top:1px solid #000}
 .p-black{background:#111}.p-cream{background:#EFE9E1}.p-red{background:#6E1422}.p-grey{background:#CFCDC9}.p-nude{background:#E6D3C6}.p-white{background:#F7F7F5;outline:1px solid var(--soft);outline-offset:-1px}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
-.col h3{margin:0 0 18px;font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px}
+.col h3{margin:0 0 18px;font-family:'Noto Serif TC',serif;font-weight:500;font-size:26px}
 .notes{margin:0;padding:0;list-style:none}
 .notes li{padding:16px 0;border-top:1px solid var(--soft)}
-.notes b{display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:17px}
+.notes b{display:block;font-family:'Noto Serif TC',serif;font-weight:500;font-size:17px}
 .notes span{color:var(--ink2);font-size:15px}
 .info dl{margin:0;display:grid;grid-template-columns:5em 1fr;row-gap:16px;border-top:1px solid var(--soft);padding-top:16px}
 .info dt{font-family:'Bodoni Moda',serif;font-style:italic;color:var(--mute)}
@@ -94,7 +94,7 @@ section.block{padding:80px 0;border-top:1px solid #000}
 
 .faq details{border-top:1px solid #000;max-width:820px}
 .faq details:last-of-type{border-bottom:1px solid #000}
-.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:20px 0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:19px}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:20px 0;font-family:'Noto Serif TC',serif;font-weight:500;font-size:19px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before{content:'Q.';font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.2}
 .faq summary::after{content:'+';font-family:'Bodoni Moda',serif;font-weight:400;font-size:26px;line-height:1}
@@ -103,7 +103,7 @@ section.block{padding:80px 0;border-top:1px solid #000}
 
 .cta-end{padding:96px 0 104px;border-top:1px solid #000;text-align:center}
 .cta-end h2{margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-style:italic;font-size:clamp(44px,8vw,104px);line-height:1}
-.cta-end p{margin:22px 0 30px;font-family:'Noto Serif TC',serif;font-weight:700;font-size:19px}
+.cta-end p{margin:22px 0 30px;font-family:'Noto Serif TC',serif;font-weight:400;font-size:19px}
 
 footer.made{background:#000;color:#bbb;padding:36px 0;font-size:14px}
 footer.made .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}

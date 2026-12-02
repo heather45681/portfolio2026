@@ -7,7 +7,7 @@
 <title>預約時段｜Mira's Nail Studio（範例網站）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,800;1,6..96,400&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFFFF;--paper:#F4F2EF;--ink:#000;--ink2:#3A3A3A;--mute:#767676;--line:#D9D6D1;--berry:#000;--berry-d:#8E1B2E;--jelly:#F4F2EF;--err:#B3122B;--ok:#2F6B4F}
 *{box-sizing:border-box}
@@ -20,11 +20,11 @@ button{font:inherit;color:inherit}
 .demo a{color:#fff;text-underline-offset:3px}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.logo{font-family:'Bodoni Moda',serif;font-weight:800;font-size:26px;letter-spacing:-.02em;text-decoration:none}
+.logo{font-family:'Bodoni Moda',serif;font-weight:400;font-size:28px;letter-spacing:0;text-decoration:none}
 .logo i{font-style:normal}
 .back{font-size:14px;color:var(--ink2)}
 
-h1{margin:8px 0 6px;font-family:'Noto Serif TC',serif;font-size:30px;font-weight:900}
+h1{margin:8px 0 6px;font-family:'Noto Serif TC',serif;font-size:30px;font-weight:500}
 .lead{margin:0 0 28px;color:var(--ink2);font-size:15px}
 
 /* the steps are a real sequence, so they are numbered */
@@ -32,10 +32,10 @@ ol.steps{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-co
 ol.steps li{counter-increment:s;font-size:13px;color:var(--mute);padding-top:10px;border-top:2px solid var(--line)}
 ol.steps li::before{content:counter(s) ' ';font-family:'Bodoni Moda',serif;font-size:15px}
 ol.steps li.done{color:var(--ink2);border-color:var(--ink2)}
-ol.steps li.now{color:#000;border-color:#000;font-weight:700}
+ol.steps li.now{color:#000;border-color:#000;font-weight:500}
 
 .panel[hidden]{display:none}
-.panel h2{margin:0 0 4px;font-family:'Noto Serif TC',serif;font-size:21px;font-weight:700}
+.panel h2{margin:0 0 4px;font-family:'Noto Serif TC',serif;font-size:21px;font-weight:500}
 .panel .hint{margin:0 0 18px;color:var(--mute);font-size:14px}
 
 /* step 1 */
@@ -110,7 +110,7 @@ ol.steps li.now{color:#000;border-color:#000;font-weight:700}
 .bar .meta b{display:block;color:var(--ink);font-size:16px}
 .bar .meta b span{font-family:'Bodoni Moda',serif;font-weight:700;font-size:19px}
 .btns{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;padding:0 24px;border-radius:0;background:#000;color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid #000;cursor:pointer;letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;padding:0 24px;border-radius:0;background:#000;color:#fff;text-decoration:none;font-weight:400;font-size:14px;border:1px solid #000;cursor:pointer;letter-spacing:.14em}
 .btn:hover{background:var(--berry-d);border-color:var(--berry-d)}
 .btn.ghost{background:transparent;color:#000}
 .btn.ghost:hover{background:#fff}
