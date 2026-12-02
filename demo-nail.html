@@ -126,7 +126,15 @@ footer.made a{color:#fff}
 .demo button[aria-pressed="true"]{background:var(--berry);color:#fff}
 .dnote{display:none;margin:18px 0;padding:12px 16px;background:#fff;border:1.5px dashed var(--berry);border-radius:14px;font-size:14px;line-height:1.7;color:var(--ink2);max-width:640px}
 .dnote b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:var(--berry);color:#fff;font-size:12px;font-weight:500;line-height:1.8}
-body.notes-on .dnote{display:block}
+/* the notes live in one floating card, so they read as a layer on top of the site, not part of it */
+.dnote{display:none!important}
+.anno{position:fixed;right:24px;bottom:24px;z-index:20;width:min(340px,calc(100vw - 32px));padding:16px 18px 18px;border-radius:16px;background:#2B2230;color:#F1ECF3;font-size:14px;line-height:1.75;box-shadow:0 18px 40px -12px rgba(43,34,48,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.anno.show{opacity:1;transform:none;pointer-events:auto}
+.anno .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:#CDB7D3}
+.anno .k b{font-weight:500;color:#fff;background:var(--berry);border-radius:999px;padding:0 9px;line-height:1.9}
+.anno p{margin:0}
+.anno-target{outline:2px dashed var(--berry);outline-offset:10px;border-radius:14px;transition:outline-color .2s}
+@media (max-width:640px){.anno{left:16px;right:16px;bottom:16px;width:auto}}
 </style>
 </head>
 <body>
@@ -164,7 +172,7 @@ body.notes-on .dnote{display:block}
         <div class="acts">
           <a class="btn" href="demo-nail-book.html">預約時段</a>
           <a class="btn line" href="#menu">看價目</a>
-        </div><p class="dnote"><b>設計說明</b>第一屏只做一件事：讓人預約。一人工作室沒有櫃台幫忙接待，所以「預約時段」放在右上角和主按鈕兩處，手機上不用捲動就看得到。</p>
+        </div><p class="dnote" data-for=".hero"><b>設計說明</b>第一屏只做一件事：讓人預約。一人工作室沒有櫃台幫忙接待，所以「預約時段」放在右上角和主按鈕兩處，手機上不用捲動就看得到。</p>
       </div>
       <div class="hand" aria-hidden="true">
         <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#milktea)"/><use href="#tip" fill="url(#shine)" opacity=".35"/></svg>
@@ -188,7 +196,7 @@ body.notes-on .dnote{display:block}
       <div class="menu-foot">
         <a class="btn" href="demo-nail-book.html">選服務並預約</a>
         <p>預約時會依你選的服務算好總時間，只顯示排得進去的時段。</p>
-      </div><p class="dnote"><b>設計說明</b>每項都標出時間，因為下班族最在意「來不來得及」。價目和預約頁用同一組時間計算，老闆改一次價目，預約時段就會跟著變。</p>
+      </div><p class="dnote" data-for="#menu .menu"><b>設計說明</b>每項都標出時間，因為下班族最在意「來不來得及」。價目和預約頁用同一組時間計算，老闆改一次價目，預約時段就會跟著變。</p>
     </section>
 
     <section class="block" id="works" aria-labelledby="works-t">
@@ -200,7 +208,7 @@ body.notes-on .dnote{display:block}
         <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>冷調鏡面<span>鏡面</span></figcaption></figure>
         <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>莓果果凍<span>單色凝膠</span></figcaption></figure>
         <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sage)"/><g clip-path="url(#tipClip)"><circle cx="20" cy="56" r="4" fill="#fff" opacity=".85"/><circle cx="38" cy="70" r="3" fill="#fff" opacity=".85"/><circle cx="28" cy="82" r="2.4" fill="#fff" opacity=".85"/></g><use href="#tip" fill="url(#shine)"/></svg><figcaption>鼠尾草點點<span>手繪款</span></figcaption></figure>
-      </div><p class="dnote"><b>設計說明</b>每件作品都標出對應的價目項目，客人看到喜歡的款式，就知道要預約哪一項。實際案子會換成店家自己的照片，比例固定，換圖時版面不會跑掉。</p>
+      </div><p class="dnote" data-for=".works"><b>設計說明</b>每件作品都標出對應的價目項目，客人看到喜歡的款式，就知道要預約哪一項。實際案子會換成店家自己的照片，比例固定，換圖時版面不會跑掉。</p>
     </section>
 
     <section class="block" aria-label="預約須知與地點">
@@ -212,7 +220,7 @@ body.notes-on .dnote{display:block}
             <li><b>改期與取消</b><span>請在預約時間 24 小時前告訴我，24 小時內臨時取消，下次預約需先付訂金。</span></li>
             <li><b>指甲狀況</b><span>如果有傷口、破皮或還在癒合，先跟我說一聲，我們再決定要不要延後。</span></li>
             <li><b>參考圖</b><span>預約時可以在備註貼上連結，或當天帶照片來一起討論。</span></li>
-          </ul><p class="dnote"><b>設計說明</b>遲到、改期、取消是最容易起爭執的規則，所以放在預約之前講清楚，預約頁送出前也會再提醒一次，老闆不必在訊息裡一再解釋。</p>
+          </ul><p class="dnote" data-for=".notes"><b>設計說明</b>遲到、改期、取消是最容易起爭執的規則，所以放在預約之前講清楚，預約頁送出前也會再提醒一次，老闆不必在訊息裡一再解釋。</p>
         </div>
         <div id="visit" class="info">
           <div class="sec-h"><h2>地點與時間</h2></div>
@@ -232,7 +240,7 @@ body.notes-on .dnote{display:block}
       <details><summary>一定要先預約嗎？</summary><p>是的。工作室一次只接一位客人，沒有預約的話，現場通常排不進去。</p></details>
       <details><summary>別家做的凝膠可以直接來卸嗎？</summary><p>可以。預約時勾選「卸甲」，系統會自動多留 20 分鐘，價目是 NT$300。</p></details>
       <details><summary>不知道要做什麼款式怎麼辦？</summary><p>先選「單色凝膠」或「貓眼／漸層」預約就好，當天看色板再決定。若最後改做比較花時間的款式，我會先跟你確認時間和價格。</p></details>
-      <p class="dnote"><b>設計說明</b>這幾題來自預約前最常被私訊問的事。每在網站上先回答一題，老闆就少回一則訊息。</p><details><summary>預約後怎麼聯絡？</summary><p>預約完成後會收到確認訊息，改期或有問題直接回覆那則訊息即可。</p></details>
+      <p class="dnote" data-for="#faq"><b>設計說明</b>這幾題來自預約前最常被私訊問的事。每在網站上先回答一題，老闆就少回一則訊息。</p><details><summary>預約後怎麼聯絡？</summary><p>預約完成後會收到確認訊息，改期或有問題直接回覆那則訊息即可。</p></details>
     </section>
 
     <section class="cta-end">
@@ -259,9 +267,40 @@ body.notes-on .dnote{display:block}
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.textContent = on ? '關閉設計說明' : '看設計說明';
     try { localStorage.setItem('mira-notes', on ? '1' : '0'); } catch (e) {}
+    if (window.miraNotesRefresh) window.miraNotesRefresh();
   }
   b.addEventListener('click', function () { set(!on); });
   set(on);
+})();
+</script>
+<script>
+(function () {
+  // floating design-notes card: shows the note for whichever annotated block is in the middle of the screen
+  var notes = [].slice.call(document.querySelectorAll('.dnote')).map(function (n) {
+    var t = n.cloneNode(true); t.removeChild(t.querySelector('b'));
+    return { el: document.querySelector(n.getAttribute('data-for')), text: t.textContent.trim() };
+  }).filter(function (x) { return x.el; });
+  var card = document.createElement('aside'); card.className = 'anno'; card.setAttribute('aria-live', 'polite');
+  card.innerHTML = '<div class="k"><b>設計說明</b><span></span></div><p></p>';
+  document.body.appendChild(card);
+  var cur = null, seen = new Set();
+  function show(x) {
+    if (cur === x) return;
+    if (cur) cur.el.classList.remove('anno-target');
+    cur = x;
+    if (!x || !document.body.classList.contains('notes-on')) { card.classList.remove('show'); return; }
+    x.el.classList.add('anno-target');
+    card.querySelector('span').textContent = (notes.indexOf(x) + 1) + ' / ' + notes.length;
+    card.querySelector('p').textContent = x.text;
+    card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var x = notes.filter(function (n) { return n.el === e.target; })[0]; if (e.isIntersecting) seen.add(x); else seen.delete(x); });
+    var vis = notes.filter(function (n) { return seen.has(n) && n.el.offsetParent !== null; });
+    show(vis[vis.length - 1] || null);
+  }, { rootMargin: '-30% 0px -40% 0px' });
+  notes.forEach(function (n) { io.observe(n.el); });
+  window.miraNotesRefresh = function () { var x = cur; cur = null; show(x && x.el.offsetParent !== null ? x : null); };
 })();
 </script>
 </body>
