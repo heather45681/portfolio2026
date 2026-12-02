@@ -126,10 +126,17 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
   .btn{padding:0 16px;font-size:14px}
   .bar .btns{flex:none}
 }
+
+/* design notes: off by default, switched on from the demo strip */
+.demo button{margin-left:10px;font:inherit;font-size:13px;color:var(--ink);background:#fff;border:0;border-radius:999px;padding:3px 12px;cursor:pointer}
+.demo button[aria-pressed="true"]{background:var(--berry);color:#fff}
+.dnote{display:none;margin:18px 0;padding:12px 16px;background:#fff;border:1.5px dashed var(--berry);border-radius:14px;font-size:14px;line-height:1.7;color:var(--ink2);max-width:640px}
+.dnote b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:var(--berry);color:#fff;font-size:12px;font-weight:500;line-height:1.8}
+body.notes-on .dnote{display:block}
 </style>
 </head>
 <body>
-<div class="demo">範例網站：Mira's Nail Studio 為虛構品牌，這裡的時段是示範資料，不會真的送出預約。設計與切版：<a href="services.html#web">Fifi Lee</a></div>
+<div class="demo">範例網站：Mira's Nail Studio 為虛構品牌，這裡的時段是示範資料，不會真的送出預約。設計與切版：<a href="services.html#web">Fifi Lee</a><button type="button" id="notesBtn" aria-pressed="false">看設計說明</button></div>
 
 <div class="wrap">
   <header class="top">
@@ -149,11 +156,11 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
     <!-- step 1 -->
     <section class="panel" id="p1" aria-labelledby="p1t">
       <h2 id="p1t" tabindex="-1">想做哪一種？</h2>
-      <p class="hint">時間已含修型與基礎保養，價格是當天實付</p>
+      <p class="hint">時間已含修型與基礎保養，價格是當天實付</p><p class="dnote"><b>設計說明</b>先選服務、再選時間：每項服務長短不同，先知道要做多久，下一步才能只列出排得下的時段。畫面底部的總計會隨選擇即時更新，不會到最後一步才看到金額。</p>
       <div class="svc" role="radiogroup" aria-labelledby="p1t" id="svcList"></div>
       <div class="addon">
         <label class="opt"><input type="checkbox" id="removal"><span class="n">要卸掉現在的凝膠<small>本店或他店做的都可以，多留 20 分鐘</small></span><span class="p">+NT$300</span></label>
-      </div>
+      </div><p class="dnote"><b>設計說明</b>卸甲做成勾選的加購，並自動多留 20 分鐘。超時最常見的原因，就是忘了把卸甲時間算進去。</p>
     </section>
 
     <!-- step 2 -->
@@ -163,7 +170,7 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
       <p class="notice" id="notice" role="status" hidden></p>
       <div class="days" id="days" aria-label="日期"></div>
       <p class="why" id="why" aria-live="polite"></p>
-      <div class="slots" id="slots" aria-label="時段"></div>
+      <div class="slots" id="slots" aria-label="時段"></div><p class="dnote"><b>設計說明</b>排不下的時段不直接藏起來，而是用虛線顯示，點了會說明原因。客人知道「為什麼不能選」，就不會以為系統壞了，也不用另外傳訊息問。</p>
     </section>
 
     <!-- step 3 -->
@@ -174,7 +181,7 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
         <div class="field"><label for="name">稱呼</label><input id="name" autocomplete="name" maxlength="20" aria-describedby="nameErr"><p class="ferr" id="nameErr" hidden></p></div>
         <div class="field"><label for="phone">手機號碼</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" maxlength="14" aria-describedby="phoneErr"><p class="ferr" id="phoneErr" hidden></p></div>
         <div class="field"><label for="line">LINE ID<small>選填，改期時比較好聯絡</small></label><input id="line" maxlength="30"></div>
-        <div class="field"><label for="memo">備註<small>選填，例如參考圖連結、指甲狀況</small></label><textarea id="memo" maxlength="300"></textarea></div>
+        <p class="dnote"><b>設計說明</b>只問必要的資料：稱呼、手機，LINE 選填。手機號碼在離開欄位時才檢查，錯誤訊息直接給正確的寫法範例，不只說「格式錯誤」。</p><div class="field"><label for="memo">備註<small>選填，例如參考圖連結、指甲狀況</small></label><textarea id="memo" maxlength="300"></textarea></div>
       </form>
     </section>
 
@@ -185,7 +192,7 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
       <ul class="sum" id="sum"></ul>
       <div class="total"><span>當天付款</span><b id="sumTotal"></b></div>
       <p class="policy">改期或取消請在 24 小時前告訴我們；遲到 15 分鐘以上，可能需要改成較簡單的款式。</p>
-      <label class="trial"><input type="checkbox" id="trial"><span>示範例外情況：送出時，這個時段剛好被別人訂走</span></label>
+      <p class="dnote"><b>設計說明</b>每一項都能直接「修改」跳回那一步，不用一路按上一步。如果送出時時段剛好被訂走，會帶回選時段並保留已填的資料，客人只要重選時間。可以勾選下面的選項試試看。</p><label class="trial"><input type="checkbox" id="trial"><span>示範例外情況：送出時，這個時段剛好被別人訂走</span></label>
     </section>
 
     <!-- done -->
@@ -449,6 +456,21 @@ footer.made{margin-top:56px;padding:24px 0;font-size:13px;color:var(--mute);text
   });
 
   go(1, true);
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('notesBtn'), on = false;
+  try { on = localStorage.getItem('mira-notes') === '1'; } catch (e) {}
+  if (/[?&]notes=1/.test(location.search)) on = true; // links from the services page open with notes on
+  function set(v) {
+    on = v; document.body.classList.toggle('notes-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '關閉設計說明' : '看設計說明';
+    try { localStorage.setItem('mira-notes', on ? '1' : '0'); } catch (e) {}
+  }
+  b.addEventListener('click', function () { set(!on); });
+  set(on);
 })();
 </script>
 </body>
