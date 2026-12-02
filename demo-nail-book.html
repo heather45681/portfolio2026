@@ -40,16 +40,19 @@ ol.steps li.now{color:#000;border-color:#000;font-weight:500}
 
 /* step 1 */
 .svc{display:grid;gap:10px}
-.opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px;background:var(--paper);border-radius:0;border:1.5px solid transparent;cursor:pointer}
-.opt:hover{border-color:var(--line)}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px;background:#fff;border-radius:0;border:1px solid var(--line);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.opt:hover{border-color:#000}
 .opt input{accent-color:#000;width:18px;height:18px;margin:0}
 .opt .n{font-weight:500}
 .opt .n small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
-.opt .p{font-family:'Bodoni Moda',serif;font-weight:600;font-size:18px;text-align:right;white-space:nowrap}
+.opt .p{font-family:'Bodoni Moda',serif;font-weight:400;font-size:20px;text-align:right;white-space:nowrap}
 .opt .p small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:12px;color:var(--mute)}
-.opt:has(input:checked){border-color:#000;background:#fff}
+/* chosen = inverted, so it can't be mistaken for the others */
+.opt:has(input:checked){background:#000;border-color:#000;color:#fff}
+.opt:has(input:checked) small{color:#BDBDBD}
+.opt:has(input:checked) input{accent-color:#fff}
 .addon{margin-top:18px}
-.addon .opt{background:transparent;border:1.5px dashed var(--line)}
+.addon .opt{border-style:dashed}
 .addon .opt:has(input:checked){border-style:solid}
 
 /* step 2 */
