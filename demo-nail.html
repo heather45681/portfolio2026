@@ -44,17 +44,16 @@ a{color:inherit}
 /* cover: one big image with cover lines around it */
 .hero{display:grid;grid-template-columns:1fr minmax(0,1.25fr) 1fr;gap:32px;align-items:center;padding:40px 0 72px}
 .cl{display:flex;flex-direction:column;gap:30px}
-.cl .k{display:block;font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--red);margin-bottom:4px}
+.cl .k{display:block;font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:#9A7B5C;margin-bottom:4px}
 .cl h2{margin:0;font-family:'Noto Serif TC',serif;font-weight:500;font-size:clamp(26px,2.6vw,36px);line-height:1.3}
 .cl p{margin:0;font-family:'Noto Serif TC',serif;font-weight:500;font-size:19px;line-height:1.5}
 .cl small{display:block;font-size:14px;font-weight:400;font-family:'Noto Sans TC',sans-serif;color:var(--ink2);margin-top:6px}
 .cl.right{text-align:right}
-.cover{position:relative;aspect-ratio:4/5;background:radial-gradient(120% 80% at 50% 30%,#3A0B14 0%,#1A0509 55%,#000 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cover svg{height:78%;width:auto;transform:rotate(-12deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-.cover .no{position:absolute;left:18px;top:14px;color:#fff;font-family:'Bodoni Moda',serif;font-size:15px;letter-spacing:.06em}
-.cover .credit{position:absolute;right:18px;bottom:14px;color:#bbb;font-size:12px}
-.cover svg{animation:in 1.1s cubic-bezier(.2,.7,.2,1) both}
-@keyframes in{from{opacity:0;transform:rotate(-4deg) translateY(30px)}to{opacity:1;transform:rotate(-12deg)}}
+.cover{position:relative;aspect-ratio:4/5;background:#E9DED2;overflow:hidden}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%;animation:in 1.2s cubic-bezier(.2,.7,.2,1) both}
+.cover .no{position:absolute;left:18px;top:14px;color:#2B2118;font-family:'Bodoni Moda',serif;font-size:15px;letter-spacing:.06em}
+.cover .credit{position:absolute;right:18px;bottom:14px;color:#2B2118;font-size:12px}
+@keyframes in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 
 section.block{padding:80px 0;border-top:1px solid #000}
 .sec-h{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:40px}
@@ -147,7 +146,7 @@ footer.made a{color:#fff}
 </head>
 <body>
 
-<div class="demo">這是範例網站，Mira's Nail Studio 為虛構品牌，頁面上的地址與時段都是示範資料。設計與切版：<a href="services.html#web">Fifi Lee</a><button type="button" id="notesBtn">看設計說明</button></div>
+<div class="demo">這是範例網站，Mira's Nail Studio 為虛構品牌，頁面上的照片、地址與時段都是示範素材。設計與切版：<a href="services.html#web">Fifi Lee</a><button type="button" id="notesBtn">看設計說明</button></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -175,16 +174,16 @@ footer.made a{color:#fff}
   <main id="top">
     <section class="hero" aria-label="本期重點">
       <div class="cl">
-        <div><span class="k">The Winter Issue</span><h2>酒紅，是今年冬天的答案</h2></div>
+        <div><span class="k">The Pearl Issue</span><h2>一點珍珠光，<br>就是今年冬天的答案</h2></div>
         <p>下班後的九十分鐘<small>一次只接一位客人，安靜地把指甲整理好</small></p>
       </div>
-      <div class="cover" aria-hidden="true">
-        <span class="no">Nº 12 — 冬季號</span>
-        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#oxblood)"/><use href="#tip" fill="url(#shine)"/></svg>
-        <span class="credit">Look 01｜酒紅鏡面</span>
+      <div class="cover">
+        <img src="img/demo-nail-cover.jpg" alt="交疊的雙手，指甲是帶金箔與珍珠的裸色光澤凝膠" width="1408" height="768" fetchpriority="high">
+        <span class="no" aria-hidden="true">Nº 12 — 冬季號</span>
+        <span class="credit" aria-hidden="true">Cover｜珍珠光澤・金箔</span>
       </div>
       <div class="cl right">
-        <p>六款冬季色<small>從裸色、正紅到黑色鏡面</small></p>
+        <p>六款冬季色<small>從珍珠裸色、正紅到黑色鏡面</small></p>
         <p>選服務，只看得到排得進去的時段<small>線上預約，三分鐘完成</small></p>
         <div><a class="btn" href="demo-nail-book.html">預約時段</a></div>
       </div>
