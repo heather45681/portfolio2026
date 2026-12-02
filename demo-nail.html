@@ -8,67 +8,71 @@
 <meta name="description" content="範例網站：虛構的一人美甲工作室 Mira's Nail Studio，網站設計與切版由 Fifi Lee 製作。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEEAF0;--paper:#F8F6F9;--ink:#2B2230;--ink2:#564B5B;--mute:#7A6F7E;--line:#D6CFDA;--berry:#8E2F55;--berry-d:#6F2141;--jelly:#E9B7C8;--chrome:#C9CBD3}
+:root{--bg:#FFFFFF;--paper:#F3F5FC;--ink:#1F2433;--ink2:#4B5163;--mute:#868CA0;--line:#E3E6F0;--berry:#5B6CF0;--berry-d:#4453D8;--jelly:#ECEEFF;--sky:#D9E6FF;--lilac:#E7E0FF;--mint:#DDF3EA;--peach:#FFE9E3;--err:#D2405A;--ok:#2F8A63}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Outfit','Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:4px}
-.serif{font-family:'Bodoni Moda',serif}
+.serif{font-family:'Outfit','Noto Sans TC',sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
 /* demo strip: always visible, so nobody mistakes this for a real shop */
-.demo{background:var(--ink);color:#EDE6EF;font-size:13px;text-align:center;padding:8px 16px}
+.demo{background:var(--ink);color:#E6E9F5;font-size:13px;text-align:center;padding:8px 16px}
 .demo a{color:#fff;text-underline-offset:3px}
 
 header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.logo{font-family:'Bodoni Moda',serif;font-size:22px;text-decoration:none;letter-spacing:.01em}
-.logo i{font-style:italic;color:var(--berry)}
+.logo{font-family:'Outfit',sans-serif;font-weight:600;font-size:20px;text-decoration:none;letter-spacing:-.01em;text-transform:lowercase}
+.logo i{font-style:normal;color:var(--berry)}
 nav.links{display:flex;gap:22px;font-size:14px}
 nav.links a{text-decoration:none;color:var(--ink2)}
 nav.links a:hover{color:var(--berry)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--berry);color:#fff;text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.04em;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--berry);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer}
 .btn:hover{background:var(--berry-d)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.btn.line:hover{background:var(--ink);color:#fff}
+.btn.line{background:var(--jelly);color:var(--berry-d)}
+.btn.line:hover{background:var(--sky);color:var(--berry-d)}
 .btn.sm{min-height:40px;padding:0 18px;font-size:14px}
 
-/* hero: the hand of nails is the one memorable thing on the page */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:56px 0 88px}
-.hero h1{margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(52px,8vw,96px);line-height:.95;letter-spacing:-.01em}
-.hero h1 i{display:block;font-size:.42em;font-style:italic;color:var(--ink2);letter-spacing:.02em;margin-top:10px}
-.hero p{max-width:30em;margin:28px 0 32px;color:var(--ink2);font-size:17px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
-.hand{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.8vw,22px);height:400px}
-.hand svg{width:auto;aspect-ratio:3/5;filter:drop-shadow(0 16px 20px rgba(43,34,48,.18))}
-.hand svg:nth-child(1){height:58%}.hand svg:nth-child(2){height:84%}.hand svg:nth-child(3){height:100%}.hand svg:nth-child(4){height:88%}.hand svg:nth-child(5){height:66%}
-.hand svg{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hand svg:nth-child(2){animation-delay:.06s}.hand svg:nth-child(3){animation-delay:.12s}.hand svg:nth-child(4){animation-delay:.18s}.hand svg:nth-child(5){animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* hero: a Korean-salon style tile collage is the one memorable thing on the page */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding:40px 0 96px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--paper);color:var(--ink2);font-size:13px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--berry);font-style:normal}
+.hero h1{margin:22px 0 0;font-weight:900;font-size:clamp(38px,5.4vw,60px);line-height:1.22;letter-spacing:-.02em}
+.hero p{max-width:28em;margin:22px 0 32px;color:var(--ink2);font-size:17px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:32px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile svg{height:68%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 14px 16px rgba(31,36,51,.14))}
+.tile:nth-child(2) svg{transform:rotate(7deg)}.tile:nth-child(3) svg{transform:rotate(5deg)}.tile:nth-child(4) svg{transform:rotate(-5deg)}
+.tile span{position:absolute;left:16px;bottom:14px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.88);font-size:13px;font-weight:500;color:var(--ink)}
+.t1{background:linear-gradient(160deg,#EAF1FF,#D6E3FF)}.t2{background:linear-gradient(160deg,#F1ECFF,#E1D8FF)}.t3{background:linear-gradient(160deg,#FFF1EC,#FFE0D7)}.t4{background:linear-gradient(160deg,#E9F7F1,#D3EFE3)}
+.tiles .tile{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}.tiles .tile:nth-child(2){animation-delay:.08s}.tiles .tile:nth-child(3){animation-delay:.16s}.tiles .tile:nth-child(4){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 
-section.block{padding:88px 0;border-top:1px solid var(--line)}
+section.block{padding:88px 0}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.sec-h h2{margin:0;font-size:28px;font-weight:500;letter-spacing:.04em}
+.sec-h h2{margin:0;font-size:30px;font-weight:900;letter-spacing:-.01em}
 .sec-h p{margin:0;color:var(--mute);font-size:14px}
 
 /* price list reads like a salon menu, not cards */
-.menu{list-style:none;margin:0;padding:0;max-width:760px}
+.menu{list-style:none;margin:0;padding:8px 28px;max-width:780px;background:var(--paper);border-radius:28px}
 .menu li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.menu li:last-child{border-bottom:0}
 .menu .n{font-size:18px;font-weight:500}
 .menu .n small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:2px}
-.menu .dots{border-bottom:1px dotted var(--mute);transform:translateY(-6px);min-width:24px}
-.menu .t{font-size:14px;color:var(--mute);white-space:nowrap}
-.menu .p{font-family:'Bodoni Moda',serif;font-size:22px;white-space:nowrap;min-width:5.5em;text-align:right}
+.menu .dots{min-width:24px}
+.menu .t{font-size:13px;color:var(--berry-d);background:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.menu .p{font-family:'Outfit',sans-serif;font-weight:600;font-size:20px;white-space:nowrap;min-width:5.5em;text-align:right}
 .menu .p small{font-family:'Noto Sans TC',sans-serif;font-size:13px;color:var(--mute)}
 .menu li.add .n{font-size:16px;color:var(--ink2)}
 .menu-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
 .menu-foot p{margin:0;color:var(--mute);font-size:14px}
 
 .works{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.work{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 10px 18px;background:var(--paper);border-radius:22px}
+.work{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 10px 18px;background:var(--paper);border-radius:28px}
 .work svg{height:150px;width:auto}
 .work figcaption{font-size:14px;text-align:center;line-height:1.5}
 .work figcaption span{display:block;color:var(--mute);font-size:12px}
@@ -81,11 +85,11 @@ section.block{padding:88px 0;border-top:1px solid var(--line)}
 .info dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;row-gap:14px}
 .info dt{color:var(--mute);font-size:14px}
 .info dd{margin:0}
-.map{margin-top:28px;height:180px;border-radius:22px;background:
+.map{margin-top:28px;height:180px;border-radius:28px;background:
   linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),
   linear-gradient(0deg,transparent 30%,#fff 30%,#fff 36%,transparent 36%),
   linear-gradient(0deg,transparent 72%,#fff 72%,#fff 76%,transparent 76%),
-  #E2DCE5;position:relative}
+  #E6EAF6;position:relative}
 .map::after{content:'';position:absolute;left:calc(50% + 22px);top:38%;width:16px;height:16px;border-radius:50% 50% 50% 0;background:var(--berry);transform:rotate(-45deg)}
 .map span{position:absolute;left:16px;bottom:12px;font-size:12px;color:var(--mute)}
 
@@ -96,18 +100,20 @@ section.block{padding:88px 0;border-top:1px solid var(--line)}
 .faq details[open] summary::after{content:'−'}
 .faq details p{margin:0 0 18px;color:var(--ink2);max-width:40em}
 
-.cta-end{text-align:center;padding:96px 0}
-.cta-end h2{margin:0 0 10px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,5vw,48px)}
+.cta-end{text-align:center;padding:72px 24px;margin:24px 0 88px;background:linear-gradient(160deg,#EAF1FF,#E7E0FF);border-radius:36px}
+.cta-end h2{margin:0 0 10px;font-weight:900;font-size:clamp(28px,4.4vw,40px);letter-spacing:-.01em}
 .cta-end p{margin:0 0 28px;color:var(--ink2)}
 
-footer.made{background:var(--ink);color:#D9D0DC;padding:40px 0;font-size:14px}
+footer.made{background:var(--paper);color:var(--ink2);padding:40px 0;font-size:14px}
 footer.made .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-footer.made a{color:#fff}
+footer.made a{color:var(--berry-d)}
 
 @media (max-width:860px){
   nav.links{display:none}
-  .hero{grid-template-columns:1fr;gap:12px;padding:24px 0 64px}
-  .hand{order:-1;height:min(128px,33vw);gap:min(9px,2.2vw);margin:16px 0 20px}
+  .hero{grid-template-columns:1fr;gap:28px;padding:16px 0 64px}
+  .tiles{order:-1;gap:10px}
+  .tile{border-radius:24px}
+  .tile span{left:10px;bottom:10px;font-size:12px}
   .works{grid-template-columns:repeat(3,minmax(0,1fr))}
   .two{grid-template-columns:1fr;gap:48px}
   section.block{padding:64px 0}
@@ -129,8 +135,8 @@ footer.made a{color:#fff}
 /* design-notes tour: dark mask with a spotlight on one block, like a product's first-run guide */
 .dnote{display:none!important}
 .tour-block{position:fixed;inset:0;z-index:49}
-.tour-hole{position:fixed;z-index:50;border-radius:18px;box-shadow:0 0 0 200vmax rgba(24,18,28,.74);pointer-events:none;transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
-.tour-hole::after{content:'';position:absolute;inset:-3px;border-radius:20px;border:2px solid #F3DCE5}
+.tour-hole{position:fixed;z-index:50;border-radius:18px;box-shadow:0 0 0 200vmax rgba(22,26,40,.62);pointer-events:none;transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+.tour-hole::after{content:'';position:absolute;inset:-3px;border-radius:20px;border:2px solid #fff}
 .tour-tip{position:fixed;z-index:51;width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 44px -12px rgba(0,0,0,.45);font-size:15px;line-height:1.75}
 .tour-tip:focus{outline:none}
 .tour-tip .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px;color:var(--mute)}
@@ -152,19 +158,19 @@ footer.made a{color:#fff}
   <defs>
     <path id="tip" d="M30 2C47 2 56 20 56 42V93a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V42C4 20 13 2 30 2Z"/>
     <clipPath id="tipClip"><use href="#tip"/></clipPath>
-    <linearGradient id="milktea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9BBAE"/><stop offset="1" stop-color="#B98F80"/></linearGradient>
-    <linearGradient id="cateye" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B2230"/><stop offset=".38" stop-color="#4C3A57"/><stop offset=".5" stop-color="#D8D5E2"/><stop offset=".62" stop-color="#4C3A57"/><stop offset="1" stop-color="#2B2230"/></linearGradient>
+    <linearGradient id="milktea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8F5"/><stop offset="1" stop-color="#E9E2DC"/></linearGradient>
+    <linearGradient id="cateye" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA9E0"/><stop offset=".4" stop-color="#AFC6F3"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#AFC6F3"/><stop offset="1" stop-color="#8FA9E0"/></linearGradient>
     <linearGradient id="sheer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3E8"/><stop offset="1" stop-color="#EBC9D2"/></linearGradient>
     <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F7FA"/><stop offset=".35" stop-color="#A9ADB8"/><stop offset=".55" stop-color="#ECEDF1"/><stop offset=".8" stop-color="#8E93A0"/><stop offset="1" stop-color="#D9DBE1"/></linearGradient>
-    <linearGradient id="jelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2456F" stop-opacity=".78"/><stop offset="1" stop-color="#7A2147"/></linearGradient>
-    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D2BF"/><stop offset="1" stop-color="#9DAA92"/></linearGradient>
+    <linearGradient id="jelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3C7FA" stop-opacity=".85"/><stop offset="1" stop-color="#A08CE8"/></linearGradient>
+    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDEEDF"/><stop offset="1" stop-color="#9FD4BE"/></linearGradient>
     <radialGradient id="shine" cx=".32" cy=".24" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   </defs>
 </svg>
 
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="#top">Mira<i>'s</i> Nail Studio</a>
+    <a class="logo" href="#top">mira<i>'s</i> nail studio</a>
     <nav class="links" aria-label="頁面導覽">
       <a href="#menu">價目</a><a href="#works">作品</a><a href="#notes">預約須知</a><a href="#visit">地點</a><a href="#faq">常見問題</a>
     </nav>
@@ -174,19 +180,19 @@ footer.made a{color:#fff}
   <main id="top">
     <section class="hero" aria-labelledby="hero-t">
       <div>
-        <h1 id="hero-t">Mira's<i>Nail Studio · Taipei</i></h1>
-        <p>台北大安的一人美甲工作室。一次只接一位客人，下班後來坐一個半小時，安靜地把指甲整理好。</p>
+        <span class="tag"><i></i>台北大安・一人工作室・全預約制</span>
+        <h1 id="hero-t">乾淨的指甲，<br>剛好的放鬆。</h1>
+        <p>一次只接一位客人。下班後來坐一個半小時，把指甲整理成你喜歡的樣子。</p>
         <div class="acts">
           <a class="btn" href="demo-nail-book.html">預約時段</a>
           <a class="btn line" href="#menu">看價目</a>
-        </div><p class="dnote" data-for=".hero"><b>設計說明</b>第一屏只做一件事：讓人預約。一人工作室沒有櫃台幫忙接待，所以「預約時段」放在右上角和主按鈕兩處，手機上不用捲動就看得到。</p>
+        </div>
       </div>
-      <div class="hand" aria-hidden="true">
-        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#milktea)"/><use href="#tip" fill="url(#shine)" opacity=".35"/></svg>
-        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#cateye)"/><use href="#tip" fill="url(#shine)"/></svg>
-        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#sheer)"/><g clip-path="url(#tipClip)"><path d="M0 0H60V24Q30 34 0 24Z" fill="#fff"/></g><use href="#tip" fill="url(#shine)"/></svg>
-        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg>
-        <svg viewBox="0 0 60 100"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg>
+      <div class="tiles" aria-hidden="true">
+        <div class="tile t1"><svg viewBox="0 0 60 100"><use href="#tip" fill="url(#cateye)"/><use href="#tip" fill="url(#shine)"/></svg><span>#冰藍貓眼</span></div>
+        <div class="tile t2"><svg viewBox="0 0 60 100"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg><span>#薰衣草果凍</span></div>
+        <div class="tile t3"><svg viewBox="0 0 60 100"><use href="#tip" fill="url(#sheer)"/><g clip-path="url(#tipClip)"><path d="M0 0H60V24Q30 34 0 24Z" fill="#fff"/></g><use href="#tip" fill="url(#shine)"/></svg><span>#裸粉法式</span></div>
+        <div class="tile t4"><svg viewBox="0 0 60 100"><use href="#tip" fill="url(#sage)"/><g clip-path="url(#tipClip)"><circle cx="20" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="38" cy="70" r="3" fill="#fff" opacity=".9"/><circle cx="28" cy="82" r="2.4" fill="#fff" opacity=".9"/></g><use href="#tip" fill="url(#shine)"/></svg><span>#薄荷點點</span></div>
       </div>
     </section>
 
@@ -209,12 +215,12 @@ footer.made a{color:#fff}
     <section class="block" id="works" aria-labelledby="works-t">
       <div class="sec-h"><h2 id="works-t">最近做的</h2><p>每一款都可以換成你喜歡的顏色</p></div>
       <div class="works">
-        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#milktea)"/><use href="#tip" fill="url(#shine)" opacity=".35"/></svg><figcaption>霧面奶茶<span>單色凝膠</span></figcaption></figure>
-        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#cateye)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>夜空貓眼<span>貓眼</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#milktea)"/><use href="#tip" fill="url(#shine)" opacity=".35"/></svg><figcaption>牛奶白<span>單色凝膠</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#cateye)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>冰藍貓眼<span>貓眼</span></figcaption></figure>
         <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sheer)"/><g clip-path="url(#tipClip)"><path d="M0 0H60V24Q30 34 0 24Z" fill="#fff"/></g><use href="#tip" fill="url(#shine)"/></svg><figcaption>裸粉法式<span>法式</span></figcaption></figure>
-        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>冷調鏡面<span>鏡面</span></figcaption></figure>
-        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>莓果果凍<span>單色凝膠</span></figcaption></figure>
-        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sage)"/><g clip-path="url(#tipClip)"><circle cx="20" cy="56" r="4" fill="#fff" opacity=".85"/><circle cx="38" cy="70" r="3" fill="#fff" opacity=".85"/><circle cx="28" cy="82" r="2.4" fill="#fff" opacity=".85"/></g><use href="#tip" fill="url(#shine)"/></svg><figcaption>鼠尾草點點<span>手繪款</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>銀色鏡面<span>鏡面</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#jelly)"/><use href="#tip" fill="url(#shine)"/></svg><figcaption>薰衣草果凍<span>單色凝膠</span></figcaption></figure>
+        <figure class="work"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sage)"/><g clip-path="url(#tipClip)"><circle cx="20" cy="56" r="4" fill="#fff" opacity=".85"/><circle cx="38" cy="70" r="3" fill="#fff" opacity=".85"/><circle cx="28" cy="82" r="2.4" fill="#fff" opacity=".85"/></g><use href="#tip" fill="url(#shine)"/></svg><figcaption>薄荷點點<span>手繪款</span></figcaption></figure>
       </div><p class="dnote" data-for=".works"><b>設計說明</b>每件作品都標出對應的價目項目，客人看到喜歡的款式，就知道要預約哪一項。實際案子會換成店家自己的照片，比例固定，換圖時版面不會跑掉。</p>
     </section>
 
@@ -251,7 +257,7 @@ footer.made a{color:#fff}
     </section>
 
     <section class="cta-end">
-      <h2>Saturday, 3 p.m.?</h2>
+      <h2>這週六下午，有空嗎？</h2>
       <p>選好服務，就能看到還空著的時段。</p>
       <a class="btn" href="demo-nail-book.html">預約時段</a>
     </section>
