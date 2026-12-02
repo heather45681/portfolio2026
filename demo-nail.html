@@ -75,8 +75,8 @@ section.block{padding:80px 0;border-top:1px solid #000}
 /* lookbook: tall plates with numbered captions (the looks are a series) */
 .works{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .look{margin:0}
-.look .plate{aspect-ratio:3/5;display:flex;align-items:center;justify-content:center}
-.look .plate svg{height:62%;width:auto}
+.look .plate{aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
+.look .plate img{display:block;width:100%;height:100%;object-fit:cover}
 .look figcaption{display:flex;gap:8px;align-items:baseline;padding-top:10px;border-top:1px solid #000;margin-top:12px;font-size:14px}
 .look figcaption i{font-family:'Bodoni Moda',serif;font-size:13px;color:var(--mute)}
 .p-black{background:#111}.p-cream{background:#EFE9E1}.p-red{background:#6E1422}.p-grey{background:#CFCDC9}.p-nude{background:#E6D3C6}.p-white{background:#F7F7F5;outline:1px solid var(--soft);outline-offset:-1px}
@@ -183,7 +183,7 @@ footer.made a{color:#fff}
         <span class="credit" aria-hidden="true">Cover｜珍珠光澤・金箔</span>
       </div>
       <div class="cl right">
-        <p>六款冬季色<small>從珍珠裸色、正紅到黑色鏡面</small></p>
+        <p>六款冬季色<small>從焦糖裸色、正紅到銀色鏡面</small></p>
         <p>選服務，只看得到排得進去的時段<small>線上預約，三分鐘完成</small></p>
         <div><a class="btn" href="demo-nail-book.html">預約時段</a></div>
       </div>
@@ -208,12 +208,12 @@ footer.made a{color:#fff}
     <section class="block" id="works" aria-labelledby="works-t">
       <div class="sec-h"><h2 id="works-t">Lookbook<span>最近做的</span></h2><p>每一款都可以換成你喜歡的顏色。</p></div>
       <div class="works">
-        <figure class="look"><div class="plate p-black"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#oxblood)"/><use href="#tip" fill="url(#shine)"/></svg></div><figcaption><i>01</i>酒紅鏡面・鏡面</figcaption></figure>
-        <figure class="look"><div class="plate p-cream"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#nude)"/><use href="#tip" fill="url(#shine)" opacity=".4"/></svg></div><figcaption><i>02</i>焦糖裸色・單色</figcaption></figure>
-        <figure class="look"><div class="plate p-red"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#red)"/><use href="#tip" fill="url(#shine)"/></svg></div><figcaption><i>03</i>經典正紅・單色</figcaption></figure>
-        <figure class="look"><div class="plate p-grey"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#black)"/><use href="#tip" fill="url(#shine)"/></svg></div><figcaption><i>04</i>黑色貓眼・貓眼</figcaption></figure>
-        <figure class="look"><div class="plate p-nude"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#sheer)"/><g clip-path="url(#tipClip)"><path d="M0 0H60V22Q30 31 0 22Z" fill="#111"/></g><use href="#tip" fill="url(#shine)"/></svg></div><figcaption><i>05</i>黑邊法式・法式</figcaption></figure>
-        <figure class="look"><div class="plate p-white"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#tip" fill="url(#chrome)"/><use href="#tip" fill="url(#shine)"/></svg></div><figcaption><i>06</i>銀色鏡面・鏡面</figcaption></figure>
+        <figure class="look"><div class="plate"><img src="img/demo-nail-look1.jpg" alt="紅色鏡面凝膠的尖形指甲，手放在深灰色石板上" loading="lazy" width="382" height="478"></div><figcaption><i>01</i>酒紅鏡面・鏡面</figcaption></figure>
+        <figure class="look"><div class="plate"><img src="img/demo-nail-look2.jpg" alt="焦糖裸色短方圓指甲，手握著亞麻布" loading="lazy" width="382" height="478"></div><figcaption><i>02</i>焦糖裸色・單色</figcaption></figure>
+        <figure class="look"><div class="plate"><img src="img/demo-nail-look3.jpg" alt="正紅色指甲的手拿著一朵紅玫瑰" loading="lazy" width="382" height="478"></div><figcaption><i>03</i>經典正紅・單色</figcaption></figure>
+        <figure class="look"><div class="plate"><img src="img/demo-nail-look4.jpg" alt="黑色貓眼光帶指甲，手放在黑色絨布上" loading="lazy" width="382" height="478"></div><figcaption><i>04</i>黑色貓眼・貓眼</figcaption></figure>
+        <figure class="look"><div class="plate"><img src="img/demo-nail-look5.jpg" alt="裸粉底色加黑色細邊的法式指甲，手放在大理石板上" loading="lazy" width="382" height="478"></div><figcaption><i>05</i>黑邊法式・法式</figcaption></figure>
+        <figure class="look"><div class="plate"><img src="img/demo-nail-look6.jpg" alt="銀色鏡面指甲的手拿著一面圓形小鏡子" loading="lazy" width="382" height="478"></div><figcaption><i>06</i>銀色鏡面・鏡面</figcaption></figure>
       </div>
     </section>
 
