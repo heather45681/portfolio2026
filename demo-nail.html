@@ -123,23 +123,30 @@ footer.made a{color:#fff}
 
 /* design notes: off by default, switched on from the demo strip */
 .demo button{margin-left:10px;font:inherit;font-size:13px;color:var(--ink);background:#fff;border:0;border-radius:999px;padding:3px 12px;cursor:pointer}
-.demo button[aria-pressed="true"]{background:var(--berry);color:#fff}
+
 .dnote{display:none;margin:18px 0;padding:12px 16px;background:#fff;border:1.5px dashed var(--berry);border-radius:14px;font-size:14px;line-height:1.7;color:var(--ink2);max-width:640px}
 .dnote b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:var(--berry);color:#fff;font-size:12px;font-weight:500;line-height:1.8}
-/* the notes live in one floating card, so they read as a layer on top of the site, not part of it */
+/* design-notes tour: dark mask with a spotlight on one block, like a product's first-run guide */
 .dnote{display:none!important}
-.anno{position:fixed;right:24px;bottom:24px;z-index:20;width:min(340px,calc(100vw - 32px));padding:16px 18px 18px;border-radius:16px;background:#2B2230;color:#F1ECF3;font-size:14px;line-height:1.75;box-shadow:0 18px 40px -12px rgba(43,34,48,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
-.anno.show{opacity:1;transform:none;pointer-events:auto}
-.anno .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:#CDB7D3}
-.anno .k b{font-weight:500;color:#fff;background:var(--berry);border-radius:999px;padding:0 9px;line-height:1.9}
-.anno p{margin:0}
-.anno-target{outline:2px dashed var(--berry);outline-offset:10px;border-radius:14px;transition:outline-color .2s}
-@media (max-width:640px){.anno{left:16px;right:16px;bottom:16px;width:auto}}
+.tour-block{position:fixed;inset:0;z-index:49}
+.tour-hole{position:fixed;z-index:50;border-radius:18px;box-shadow:0 0 0 200vmax rgba(24,18,28,.74);pointer-events:none;transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+.tour-hole::after{content:'';position:absolute;inset:-3px;border-radius:20px;border:2px solid #F3DCE5}
+.tour-tip{position:fixed;z-index:51;width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 44px -12px rgba(0,0,0,.45);font-size:15px;line-height:1.75}
+.tour-tip:focus{outline:none}
+.tour-tip .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px;color:var(--mute)}
+.tour-tip .row b{font-weight:500;color:#fff;background:var(--berry);border-radius:999px;padding:0 10px;line-height:1.9;font-size:12px;margin-right:8px}
+.tour-tip .x{border:0;background:none;font-size:22px;line-height:1;color:var(--mute);cursor:pointer;padding:2px 4px}
+.tour-tip p{margin:0 0 14px}
+.tour-tip .acts{display:flex;align-items:center;gap:8px}
+.tour-tip .skip{margin-right:auto;border:0;background:none;padding:6px 0;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tour-tip .tb{min-height:40px;padding:0 18px;border-radius:999px;border:0;font-size:14px;font-weight:500;cursor:pointer;background:var(--berry);color:#fff;white-space:nowrap}
+.tour-tip .tb.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.tour-tip .tb[hidden]{display:none}
 </style>
 </head>
 <body>
 
-<div class="demo">這是範例網站，Mira's Nail Studio 為虛構品牌，頁面上的地址與時段都是示範資料。設計與切版：<a href="services.html#web">Fifi Lee</a><button type="button" id="notesBtn" aria-pressed="false">看設計說明</button></div>
+<div class="demo">這是範例網站，Mira's Nail Studio 為虛構品牌，頁面上的地址與時段都是示範資料。設計與切版：<a href="services.html#web">Fifi Lee</a><button type="button" id="notesBtn">看設計說明</button></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -259,48 +266,82 @@ footer.made a{color:#fff}
 </footer>
 <script>
 (function () {
-  var b = document.getElementById('notesBtn'), on = false;
-  try { on = localStorage.getItem('mira-notes') === '1'; } catch (e) {}
-  if (/[?&]notes=1/.test(location.search)) on = true; // links from the services page open with notes on
-  function set(v) {
-    on = v; document.body.classList.toggle('notes-on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = on ? '關閉設計說明' : '看設計說明';
-    try { localStorage.setItem('mira-notes', on ? '1' : '0'); } catch (e) {}
-    if (window.miraNotesRefresh) window.miraNotesRefresh();
-  }
-  b.addEventListener('click', function () { set(!on); });
-  set(on);
-})();
-</script>
-<script>
-(function () {
-  // floating design-notes card: shows the note for whichever annotated block is in the middle of the screen
+  'use strict';
+  // design-notes tour: each annotated block gets a spotlight and a note, with next / previous / skip
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var notes = [].slice.call(document.querySelectorAll('.dnote')).map(function (n) {
     var t = n.cloneNode(true); t.removeChild(t.querySelector('b'));
     return { el: document.querySelector(n.getAttribute('data-for')), text: t.textContent.trim() };
   }).filter(function (x) { return x.el; });
-  var card = document.createElement('aside'); card.className = 'anno'; card.setAttribute('aria-live', 'polite');
-  card.innerHTML = '<div class="k"><b>設計說明</b><span></span></div><p></p>';
-  document.body.appendChild(card);
-  var cur = null, seen = new Set();
-  function show(x) {
-    if (cur === x) return;
-    if (cur) cur.el.classList.remove('anno-target');
-    cur = x;
-    if (!x || !document.body.classList.contains('notes-on')) { card.classList.remove('show'); return; }
-    x.el.classList.add('anno-target');
-    card.querySelector('span').textContent = (notes.indexOf(x) + 1) + ' / ' + notes.length;
-    card.querySelector('p').textContent = x.text;
-    card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+  var btn = document.getElementById('notesBtn');
+  var mode = false, seen = [], list = [], i = 0, active = false, lastFocus = null;
+  try { mode = localStorage.getItem('mira-notes') === '1'; } catch (e) {}
+  function setMode(v) { mode = v; try { localStorage.setItem('mira-notes', v ? '1' : '0'); } catch (e) {} }
+  if (/[?&]notes=1/.test(location.search)) setMode(true); // links from the services page open with the tour
+
+  var block = document.createElement('div'); block.className = 'tour-block'; block.hidden = true;
+  var hole = document.createElement('div'); hole.className = 'tour-hole'; hole.hidden = true;
+  var tip = document.createElement('div'); tip.className = 'tour-tip'; tip.hidden = true;
+  tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', '設計說明'); tip.tabIndex = -1;
+  tip.innerHTML = '<div class="row"><span><b>設計說明</b><span class="c"></span></span><button type="button" class="x" aria-label="結束設計說明">×</button></div><p></p>' +
+    '<div class="acts"><button type="button" class="skip">略過導覽</button><button type="button" class="tb ghost prev">上一則</button><button type="button" class="tb next">下一則</button></div>';
+  document.body.appendChild(block); document.body.appendChild(hole); document.body.appendChild(tip);
+  var q = function (s) { return tip.querySelector(s); };
+
+  function place() {
+    if (!active) return;
+    var r = list[i].el.getBoundingClientRect(), pad = 10, vw = window.innerWidth, vh = window.innerHeight;
+    var top = Math.max(r.top - pad, 8), bottom = Math.min(r.bottom + pad, vh - 8);
+    hole.style.left = (r.left - pad) + 'px'; hole.style.top = top + 'px';
+    hole.style.width = (r.width + pad * 2) + 'px'; hole.style.height = Math.max(bottom - top, 0) + 'px';
+    var w = tip.offsetWidth, h = tip.offsetHeight, y;
+    if (vh - bottom >= h + 24) y = bottom + 14;
+    else if (top >= h + 24) y = top - h - 14;
+    else y = vh - h - 16; // block taller than the screen: note sits at the bottom, over it
+    tip.style.top = y + 'px';
+    tip.style.left = Math.min(Math.max(r.left, 16), vw - w - 16) + 'px';
   }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var x = notes.filter(function (n) { return n.el === e.target; })[0]; if (e.isIntersecting) seen.add(x); else seen.delete(x); });
-    var vis = notes.filter(function (n) { return seen.has(n) && n.el.offsetParent !== null; });
-    show(vis[vis.length - 1] || null);
-  }, { rootMargin: '-30% 0px -40% 0px' });
-  notes.forEach(function (n) { io.observe(n.el); });
-  window.miraNotesRefresh = function () { var x = cur; cur = null; show(x && x.el.offsetParent !== null ? x : null); };
+  function render() {
+    var n = list[i]; if (seen.indexOf(n) < 0) seen.push(n);
+    q('.c').textContent = (i + 1) + ' / ' + list.length;
+    q('p').textContent = n.text;
+    q('.prev').hidden = i === 0;
+    q('.next').textContent = i === list.length - 1 ? '看完了' : '下一則';
+    var rect = n.el.getBoundingClientRect();
+    var fits = rect.height < window.innerHeight * 0.55;
+    n.el.scrollIntoView({ block: fits ? 'center' : 'start', behavior: reduce ? 'auto' : 'smooth' });
+    place(); setTimeout(place, reduce ? 0 : 420);
+    tip.focus({ preventScroll: true });
+  }
+  function start(all) {
+    if (active) return;
+    list = notes.filter(function (n) { return n.el.offsetParent !== null && (all || seen.indexOf(n) < 0); });
+    if (!list.length) return;
+    i = 0; active = true; lastFocus = document.activeElement;
+    block.hidden = hole.hidden = tip.hidden = false;
+    render();
+  }
+  function end(skip) {
+    active = false; block.hidden = hole.hidden = tip.hidden = true;
+    if (skip) setMode(false);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  q('.next').addEventListener('click', function () { if (i < list.length - 1) { i++; render(); } else end(false); });
+  q('.prev').addEventListener('click', function () { if (i > 0) { i--; render(); } });
+  q('.skip').addEventListener('click', function () { end(true); });
+  q('.x').addEventListener('click', function () { end(true); });
+  document.addEventListener('keydown', function (e) {
+    if (!active) return;
+    if (e.key === 'Escape') end(true);
+    else if (e.key === 'ArrowRight') q('.next').click();
+    else if (e.key === 'ArrowLeft' && i > 0) q('.prev').click();
+  });
+  window.addEventListener('scroll', function () { if (active) requestAnimationFrame(place); }, { passive: true });
+  window.addEventListener('resize', function () { if (active) requestAnimationFrame(place); });
+  btn.addEventListener('click', function () { setMode(true); start(true); });
+  // the booking page calls this when a new step opens, so that step's notes play once
+  window.miraTour = function () { if (mode && !active) setTimeout(function () { start(false); }, 350); };
+  if (mode) setTimeout(function () { start(false); }, 700);
 })();
 </script>
 </body>
