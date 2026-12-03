@@ -141,6 +141,17 @@ async function handleCheck(request, env, ctx) {
     const pick = !shot ? null : visualOnly ? shot : partial ? { ...(shot.tall || shot), partial: true } : null;
     advice = await askClaude(env, lang, target, page, speed, pick);
   } catch (e) {
+    if (e.busy === 'region') {
+      // refused even after a retry, but the key is fine: fail only this check (try given back), don't pause the site
+      ctx.waitUntil(Promise.all([
+        env.KV.put(ipKey, String(ipCount), { expirationTtl: 60 * 60 * 26 }),
+        env.KV.put(gKey, String(gCount), { expirationTtl: 60 * 60 * 26 }),
+      ]));
+      const cf = request.cf || {};
+      console.log('ai_region', e.code || '', e.detail || '', 'colo=' + (cf.colo || '?'), 'country=' + (cf.country || '?'));
+      ctx.waitUntil(alertRegion(env, e, cf));
+      return json({ error: 'ai_failed', code: 'ai_region' }, 502);
+    }
     if (e.busy) {
       // the API refused the call, so nothing was billed: give the visitor their try back.
       // (Other failures, such as a bad answer, did use tokens, so they still count. Otherwise a page
@@ -414,6 +425,27 @@ async function alertKeyProblem(env, e) {
     '— 同一個小時內只會寄一次這封信。',
   ].join('\n');
   await sendMail(env, { subject: `[健檢工具] API key 被拒絕（${e.code || 'ai_auth'}）`, text });
+}
+
+// Anthropic answered 403 "forbidden" twice: most likely the call left from a data centre it doesn't serve.
+// Only that check failed; the site keeps running. At most one email a day.
+async function alertRegion(env, e, cf) {
+  if (!env.EMAIL) return;
+  if (await env.KV.get('alert:region')) return;
+  await env.KV.put('alert:region', '1', { expirationTtl: 60 * 60 * 24 });
+  const text = [
+    `健檢工具呼叫 Anthropic 時被擋下（${e.code || 'ai_403'}），重試一次也一樣。`,
+    `Anthropic 回傳的原因：${e.detail || '（沒有說明）'}`,
+    `這次請求經過的 Cloudflare 機房：${cf.colo || '不明'}；訪客所在國家：${cf.country || '不明'}`,
+    '',
+    '這通常不是 API key 的問題，比較可能是請求從 Anthropic 不支援的地區發出。',
+    '網站沒有暫停，只有這一次健檢失敗，訪客看到「請稍後再試」，不扣次數。',
+    '',
+    '如果這封信常常出現，或你同時也收到「API key 被拒絕」的信，再檢查 Anthropic Console 的 key。',
+    '',
+    '— 一天最多寄一次這封信。',
+  ].join('\n');
+  await sendMail(env, { subject: `[健檢工具] Anthropic 擋下一次請求（疑似地區限制）`, text });
 }
 
 // reason: quota (the site's daily cap), credit (API balance or spend limit), overload (API busy or rate limited), auth (API key rejected)
@@ -906,7 +938,19 @@ async function askClaude(env, lang, target, page, speed, shot) {
   let r;
   for (let attempt = 0; attempt < 2; attempt++) {
     r = await callAnthropic(env, lang, payload, shot);
-    if (r.ok || attempt === 1 || ![429, 503, 529].includes(r.status)) break;
+    if (r.ok || attempt === 1) break;
+    if (r.status === 403) {
+      // 403 "forbidden: Request not allowed" (not permission_error) has come once with a working key,
+      // most likely the call left from a data centre Anthropic doesn't serve. Retry once; a real key
+      // problem fails again and is handled below
+      const body = await r.clone().text().catch(() => '');
+      if (!isRegionBlock(403, body)) break;
+      console.log('anthropic retry', 403, 'forbidden');
+      await r.text().catch(() => '');
+      await new Promise(res => setTimeout(res, 1000));
+      continue;
+    }
+    if (![429, 503, 529].includes(r.status)) break;
     const wait = Math.min(4000, Math.max(1000, (parseFloat(r.headers.get('retry-after')) || 2) * 1000));
     console.log('anthropic retry', r.status, wait);
     await r.text().catch(() => '');
@@ -939,6 +983,12 @@ function callAnthropic(env, lang, payload, shot) {
   });
 }
 
+// 403 with error type "forbidden" (as opposed to permission_error / authentication_error)
+function isRegionBlock(status, body) {
+  if (status !== 403) return false;
+  try { return JSON.parse(body).error.type === 'forbidden'; } catch { return false; }
+}
+
 async function handleAnthropic(r, bilingual, corpus) {
   if (!r.ok) {
     const err = new Error('ai ' + r.status);
@@ -947,6 +997,7 @@ async function handleAnthropic(r, bilingual, corpus) {
     try { const m = JSON.parse(body).error; err.detail = String(m.type + ': ' + m.message).replace(/[<>]/g, '').slice(0, 140); } catch { err.detail = body.replace(/<[^>]*>/g, '').trim().slice(0, 140); }
     console.log('anthropic error', r.status, body.slice(0, 300));
     if (/credit balance|billing|spend limit|usage limit/i.test(body)) err.busy = 'credit';
+    else if (isRegionBlock(r.status, body)) err.busy = 'region'; // see askClaude: one visitor's call, not the key
     else if (r.status === 401 || r.status === 403) err.busy = 'auth'; // the API key is wrong or not allowed: nothing billed, Fifi has to swap it
     else if (r.status === 429 || r.status === 529 || r.status === 503) err.busy = 'overload';
     throw err;

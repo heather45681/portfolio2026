@@ -661,6 +661,18 @@ a:hover .ar-r{transform:translateX(3px)}a:hover .ar-ne{transform:rotate(-12deg)}
   .L-en h2.sec,.L-en .c-text h2{font-size:34px}
 }
 @media (prefers-reduced-motion: reduce){.btn-s,.case a.btn{transition:none}.btn-s:hover,.case a.btn:hover{transform:none}}
+/* phones: the free-check form and its note fit on the first screen; the lead moves below the form (2026-12-03, Fifi tested in the Threads in-app browser) */
+@media (max-width:520px){
+  .hero{padding-top:16px;padding-bottom:48px}
+  .hero-main{gap:16px}
+  .hero .eyebrow{font-size:12px;padding:3px 12px}
+  .hero h1{font-size:30px;line-height:1.3}
+  .L-en .hero h1{font-size:32px;line-height:1.12}
+  .hero .qc{order:3;padding:20px 18px 18px}
+  .hero .qc-h{margin-bottom:2px}
+  .hero p.lead{order:4;font-size:15px;line-height:1.8}
+  .hero .qc-more{order:5}
+}
 </style>
 <script>
 /* language: ?lang= first, then the choice shared with the portfolio pages */
@@ -1459,7 +1471,10 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('form.qc').forEach(function(f){
     var en=!!f.querySelector('input[name=lang]'),u=f.elements.url;f.setAttribute('novalidate','');u.removeAttribute('required');
     var r=fieldCheck(u,f.querySelector('.qc-bar'),function(v){if(!v)return en?'Please paste a URL first.':'請先貼上網址';return /^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v)?'':(en?"That doesn't look like a URL. Try something like your-site.com.":'網址格式看起來不太對，請輸入像 your-site.com 這樣的網址');},true);
-    f.addEventListener('submit',function(ev){if(!r.check()){ev.preventDefault();u.focus();}});
+    /* Clarity: qc_focus (first tap on the URL box), qc_submit (valid, leaving for check.html), qc_error + tag qc_issue = empty | format */
+    var cl=function(n,k,v){try{if(window.clarity){if(k)window.clarity('set',k,v);window.clarity('event',n);}}catch(x){}};
+    var focused=false;u.addEventListener('focus',function(){if(!focused){focused=true;cl('qc_focus');}});
+    f.addEventListener('submit',function(ev){if(!r.check()){ev.preventDefault();cl('qc_error','qc_issue',u.value.trim()?'format':'empty');u.focus();}else{cl('qc_submit');}});
   });
 });
 /* inline field errors: shown under the field on blur, cleared as soon as the value is fixed */
