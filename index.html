@@ -125,7 +125,7 @@ img{max-width:100%}
 .stat{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:30px 26px;min-height:190px;color:var(--ink);background:#fff}
 .stat b{font-family:var(--disp);font-weight:800;font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .stat span{font-size:14px;font-weight:500}
-.stat em{display:block;font-style:normal;font-weight:400;color:var(--body);opacity:.8;font-size:13px}
+.stat em{display:block;font-style:normal;font-weight:500;font-size:13px}
 .stat-orange{background:var(--orange);color:#fff;border-radius:999px 999px 999px 32px}
 .stat-orange span,.stat-orange em{color:#fff}
 .stat-blue{background:var(--blue);color:#fff;border-radius:32px}
@@ -144,21 +144,21 @@ img{max-width:100%}
 .case-img:hover img{transform:scale(1.03)}
 .case-txt{display:flex;flex-direction:column;gap:16px;padding:12px 16px 12px 0}
 .case.rev .case-txt{padding:12px 0 12px 16px}
-.case-txt>p{margin:0}
+.case-txt>p{margin:0;color:#111;font-size:16.5px;font-weight:500;line-height:1.85}
 .date{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--disp);font-weight:700;font-size:14px;color:var(--ink)}
 .date .dot{width:12px;height:12px;border-radius:50%}
 .case-orange .dot{background:var(--orange)}.case-blue .dot{background:var(--blue)}.case-green .dot{background:var(--green)}
-.kicker{margin:-6px 0 0 !important;font-size:14px;color:var(--mute)}
+.kicker{margin:-6px 0 0 !important;font-size:14px;font-weight:700;color:#333}
 .case .chips li{background:#fff}
 .nums{list-style:none;margin:4px 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
 .nums li{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:22px;padding:14px 20px}
 .nums b{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1.05;color:var(--ink);letter-spacing:-.02em}
-.nums span{font-size:12px;color:var(--mute)}
+.nums span{font-size:13px;color:#333}
 .side{position:relative;margin-top:28px;display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:36px;align-items:center;padding:24px;border-radius:40px;background:var(--t-yellow)}
 .side-img{display:block;border-radius:24px;overflow:hidden}
 .side-img img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
 .side-txt{display:flex;flex-direction:column;gap:12px}
-.side-txt>p{margin:0}
+.side-txt>p{margin:0;color:#111;font-weight:500}
 .side .chips li{background:#fff}
 .badge{align-self:flex-start;margin:0 !important;padding:3px 12px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/1.6 var(--disp);letter-spacing:.04em}
 .side-star{position:absolute !important;width:58px !important;height:58px !important;top:-22px;right:36px;animation:spin 14s linear infinite}
@@ -599,7 +599,7 @@ super(props);
 var still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.localStorage.getItem('fifi-still') === '1'; } catch (e) {}
 this.state = { lang: 'zh', menu: false, zoom: null, still: still };
 try { if (window.localStorage.getItem('fifi-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
-try { window.addEventListener('storage', (ev) => { if (ev.key === 'fifi-lang') this.setState({ lang: ev.newValue === 'en' ? 'en' : 'zh', still: this.state.still, still: this.state.still }); }); } catch (e) {}
+try { window.addEventListener('storage', (ev) => { if (ev.key === 'fifi-lang') this.setState({ lang: ev.newValue === 'en' ? 'en' : 'zh', still: this.state.still, still: this.state.still, still: this.state.still }); }); } catch (e) {}
 }
 renderVals() {
 var isZh = this.state.lang === 'zh';
@@ -623,12 +623,12 @@ tz: isZh ? { zoom: '點一下放大', close: '關閉' } : { zoom: 'Click to enla
 zoomOpen: !!this.state.zoom,
 zoomSrc: this.state.zoom || '',
 zoomAlt: this.state.zoomAlt || '',
-openZoom: (ev) => { var el = ev && (ev.currentTarget || ev.target); var src = el && el.getAttribute ? el.getAttribute('src') : null; if (src) this.setState({ lang: this.state.lang, menu: false, zoom: src, zoomAlt: el.getAttribute('alt') || '', still: this.state.still, still: this.state.still }); },
-closeZoom: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ lang: this.state.lang, menu: this.state.menu, zoom: null, still: this.state.still, still: this.state.still }); },
-toggleMenu: () => { this.setState({ lang: this.state.lang, menu: !this.state.menu, still: this.state.still, still: this.state.still }); },
-closeMenu: () => { if (this.state.menu) this.setState({ lang: this.state.lang, menu: false, still: this.state.still, still: this.state.still }); },
-setZh: () => { try { window.localStorage.setItem('fifi-lang', 'zh'); } catch (e) {} this.setState({ lang: 'zh', menu: this.state.menu, still: this.state.still, still: this.state.still }); },
-setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e) {} this.setState({ lang: 'en', menu: this.state.menu, still: this.state.still, still: this.state.still }); }
+openZoom: (ev) => { var el = ev && (ev.currentTarget || ev.target); var src = el && el.getAttribute ? el.getAttribute('src') : null; if (src) this.setState({ lang: this.state.lang, menu: false, zoom: src, zoomAlt: el.getAttribute('alt') || '', still: this.state.still, still: this.state.still, still: this.state.still }); },
+closeZoom: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ lang: this.state.lang, menu: this.state.menu, zoom: null, still: this.state.still, still: this.state.still, still: this.state.still }); },
+toggleMenu: () => { this.setState({ lang: this.state.lang, menu: !this.state.menu, still: this.state.still, still: this.state.still, still: this.state.still }); },
+closeMenu: () => { if (this.state.menu) this.setState({ lang: this.state.lang, menu: false, still: this.state.still, still: this.state.still, still: this.state.still }); },
+setZh: () => { try { window.localStorage.setItem('fifi-lang', 'zh'); } catch (e) {} this.setState({ lang: 'zh', menu: this.state.menu, still: this.state.still, still: this.state.still, still: this.state.still }); },
+setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e) {} this.setState({ lang: 'en', menu: this.state.menu, still: this.state.still, still: this.state.still, still: this.state.still }); }
 };
 }
 }
