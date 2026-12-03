@@ -117,7 +117,7 @@ img{max-width:100%}
 .fl4{width:28px;height:28px;top:440px;left:47%;animation-delay:-2s}
 .fl5{width:40px;height:40px;bottom:120px;left:-10px;animation-delay:-7s;animation-duration:10s}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(8px,-14px) rotate(18deg)}}
-.stickers{list-style:none;margin:0;padding:0;position:absolute;z-index:2;right:max(28px,calc((100vw - 1240px)/2 + 28px));top:250px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.stickers{list-style:none;margin:0;padding:0;position:absolute;z-index:2;right:max(28px,calc((100vw - 1240px)/2 + 28px));top:168px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .stk{padding:8px 18px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);line-height:1.4}
 .stk1{background:var(--yellow);transform:rotate(-6deg)}
 .stk2{background:var(--pink);transform:rotate(4deg);margin-right:30px}
@@ -222,6 +222,7 @@ img{max-width:100%}
 .still *,.still *::before,.still *::after{animation-play-state:paused !important}
 
 /* ---------- responsive ---------- */
+@media (max-width:1360px){.fl2{display:none}}
 @media (max-width:1080px){.stickers{display:none}.hero-grid{grid-template-columns:1fr;gap:28px}}
 @media (max-width:900px){.case,.case.rev{grid-template-columns:1fr;gap:24px;padding:18px;border-radius:32px}.case.rev .case-img{order:0}.case-txt,.case.rev .case-txt{padding:4px 8px 12px}.side{grid-template-columns:1fr;padding:18px}.early{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:28px}.c-in{grid-template-columns:1fr}}
 @media (max-width:760px){
