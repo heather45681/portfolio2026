@@ -13,7 +13,7 @@ if (location.hostname === 'heather45681.github.io') {
 <title>Prototype — Sign-up &amp; Login rules</title>
 <meta name="description" content="Interactive prototype of the sign-up and login rules from Fifi Lee's onboarding case study.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F0E8;--paper:#FBF9F4;--beige:#E9E3D6;--ink:#1F2427;--soft:#3B4246;--mute:#6E716D;--line:#D6D0C3;--acc:#A8482F;--err:#B3261E;--ok:#2E7D5B;--dark:#2C3236}
 *{box-sizing:border-box;margin:0}
@@ -117,6 +117,36 @@ button{font-family:inherit}
 .panel>*{width:100%;max-width:440px}
 .panel h1{order:1}.panel .lede{order:2}.c-try{order:3}.phone{order:4;margin:6px 0;scroll-margin-top:12px}.c-log{order:5}.c-acct{order:6}.note{order:7}}
 @media (max-width:420px){.top{padding:16px 16px 0}.wrap{padding:16px 12px 48px}.phone{width:100%;max-width:375px}.panel>*{max-width:none}}
+
+/* ===== playful skin overrides (2026-12, page chrome only; phone mockup keeps the case's own colours) ===== */
+body{background:#fff;color:#000}
+.top,.panel{font-family:'Noto Sans TC',system-ui,sans-serif}
+:focus-visible{outline:3px solid #3E6BFF;outline-offset:3px}
+.back{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:#F5F4F0;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;color:#000}
+.back:hover{background:#000;color:#fff}
+.lang{border:0;background:#F5F4F0;padding:3px}
+.lang button{border-radius:999px;font-family:'Bricolage Grotesque','Noto Sans TC',sans-serif;font-weight:700;color:#6B6B6B}
+.lang button.on{background:#fff;color:#000}
+.phone{box-shadow:none;border-color:#000}
+.panel h1{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:28px;color:#000}
+html[lang="en"] .panel h1{font-family:'Bricolage Grotesque','Noto Sans TC',sans-serif;font-weight:800;letter-spacing:-.01em}
+.panel .lede{font-size:15px;line-height:1.8;color:#2B2B2B}
+.card{border:0;border-radius:32px;padding:22px 22px 20px;background:#F5F4F0}
+.c-try{background:#FFEDE3}
+.card h2{display:inline-block;padding:3px 12px;border-radius:999px;background:#fff;font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;color:#000;margin-bottom:12px}
+.c-try h2{background:#FF6B2C;color:#fff}
+.seg{background:#fff}
+.seg button{color:#2B2B2B;font-weight:700}
+.seg button.on{background:#000;color:#fff}
+.try{border-top:2px dotted rgba(0,0,0,.12);color:#000;border-radius:14px;padding:11px 8px}
+.try:hover{background:#fff}
+.try .ar{display:inline-grid;place-items:center;flex:none;min-width:30px;height:30px;padding:0 10px;border-radius:999px;background:#000;color:#fff;font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:700}
+.try:hover .ar{background:#FF6B2C}
+.try code,.note code,.acct code{background:#fff;font-size:12.5px}
+.log .it{color:#2B2B2B;border-left:3px solid #FF6B2C}
+.log .empty{color:#2B2B2B}
+.acct{color:#2B2B2B}
+.note{color:#4A4A4A}
 </style>
 <script>
 /* GoatCounter: only count visits on the live site, not previews */
@@ -153,7 +183,7 @@ var L='zh';try{if(new URLSearchParams(location.search).get('lang')==='en')L='en'
 
 /* ---------- panel copy ---------- */
 var T={
-zh:{back:'← 回到案例 01',h:'互動 prototype：註冊與登入的規則',
+zh:{back:'← 回到案例 01',h:'註冊登入規則 prototype',
 l:'依決策庫定案規則重建的註冊與登入。切換「註冊／登入」、點選情境即可重現，說明區會解釋剛才觸發的是哪條規則、為什麼這樣設計。',
 tt:'試試看',lt:'剛才發生了什麼',at:'示範帳號',empty:'在畫面上輸入、離開欄位或切換 tab 看看。',fill:'帶入',
 acct:'用戶名 <code>demouser</code>／密碼 <code>Demo@1234</code><br>demouser 的已驗證手機 <code>13812345678</code>／密碼 <code>Demo@1234</code><br>未驗證手機 <code>13766667777</code>／密碼 <code>Demo@1234</code><br>已有人註冊過的手機 <code>13955556666</code><br>已被使用的用戶名 <code>demouser</code>',
