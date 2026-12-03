@@ -25,7 +25,7 @@ if (location.hostname === 'heather45681.github.io') {
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
-:root{--bg:#FFFFFF;--paper:#F5F4F0;--ink:#000000;--ink2:#2B2B2B;--mute:#6B6B6B;--line:#E6E4DF;--accent:#000000;--accent-d:#FF6B2C;--accent-l:#FFC83A;--good:#2E7D4F;--mid:#B07A12;--bad:#B3261E}
+:root{--bg:#FFFFFF;--paper:#F5F4F0;--ink:#000000;--ink2:#2B2B2B;--mute:#6B6B6B;--line:#E6E4DF;--accent:#000000;--accent-d:#FF6B2C;--accent-l:#FFC83A;--good:#0E8A50;--mid:#000000;--bad:#D4470E}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',sans-serif;font-size:16px;line-height:1.9;letter-spacing:.04em}
 a{color:var(--ink)}a:hover{color:var(--accent)}
@@ -238,11 +238,24 @@ html[lang="en"] .good q{quotes:'\201C' '\201D'}
 
 .up-tag{background:#FFC83A !important;color:#000 !important}
 .scores{gap:10px !important;background:transparent !important;border:0 !important}
-.scores .sc{border-radius:22px;background:#F5F4F0}
+.scores .sc{border-radius:28px;background:#F5F4F0;padding:20px 22px;gap:4px}
+.scores .sc b{font-weight:800;letter-spacing:-.03em;color:#000}
+.scores .sc span{font-size:13px;font-weight:700;letter-spacing:.02em;color:#000}
+.scores .sc:has(b.g){background:#E1F5E9}.scores .sc b.g{color:#0E8A50}
+.scores .sc:has(b.m){background:#FFF4D4}
+.scores .sc:has(b.b){background:#FFEDE3}.scores .sc b.b{color:#D4470E}
+.scores .sc b::after{content:'';display:inline-block;width:.24em;height:.24em;margin-left:.08em;border-radius:50%;vertical-align:baseline}
+.scores .sc b.g::after{background:#16AE67}.scores .sc b.m::after{background:#FFC83A}.scores .sc b.b::after{background:#FF6B2C}
+.res .hint{font-size:14px;font-weight:700;color:#000}
 .radar{border:0 !important;border-radius:32px !important;background:#FFF4D4 !important}
 .btn.pri{background:#FFC83A !important;color:#000 !important;border-color:#FFC83A !important}
 .btn.pri:hover{background:#fff !important}
-.card{border:0;border-radius:36px;background:var(--paper)}
+.card{border:0;border-radius:40px;background:#FFF4D4}
+.card .hint{font-size:14px;font-weight:700;color:#000}
+.card .u-list li{font-size:14px;font-weight:500;color:#000}
+.card .u-pv{font-size:13px;font-weight:500;color:#000;text-decoration-color:rgba(0,0,0,.4)}
+.card .u-pv-txt{font-size:13px;color:#2B2B2B}
+.card .run-time,.card .stepper small,.card .stepper li{color:#2B2B2B}
 .go{background:#000;color:#fff;font-weight:700;letter-spacing:.03em}
 .go:hover{background:#FF6B2C}
 .go:disabled{background:#E6E4DF;color:#6B6B6B}
