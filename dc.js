@@ -20,6 +20,10 @@
         var el=ifs[0], v=el.getAttribute('value');
         if(v==='true'){while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);} el.remove();
       }
+      // links and images whose address comes from state are written as data-href / data-src in the template,
+      // so crawlers reading the raw <template> never see "{{...}}" as a URL (it showed up as a 404 in Search Console)
+      box.querySelectorAll('[data-href]').forEach(function(el){el.setAttribute('href',el.getAttribute('data-href'));el.removeAttribute('data-href');});
+      box.querySelectorAll('[data-src]').forEach(function(el){el.setAttribute('src',el.getAttribute('data-src'));el.removeAttribute('data-src');});
       box.querySelectorAll('[data-dcev]').forEach(function(el){var f=fns[el.getAttribute('data-dcev')];el.removeAttribute('data-dcev');if(typeof f.fn==='function')el.addEventListener(f.ev,f.fn);});
       app.replaceChildren.apply(app,Array.prototype.slice.call(box.childNodes));
       window.scrollTo(0,y);

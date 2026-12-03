@@ -316,7 +316,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <a href="#works" onClick="{{closeMenu}}">{{t.works}}</a>
 <a href="#process" onClick="{{closeMenu}}">{{t.process}}</a>
 <a href="#career" onClick="{{closeMenu}}">{{t.career}}</a>
-<a href="{{resumeUrl}}" target="_blank" rel="noopener" onClick="{{closeMenu}}">{{t.resume}} <span aria-hidden="true">↗</span></a>
+<a data-href="{{resumeUrl}}" target="_blank" rel="noopener" onClick="{{closeMenu}}">{{t.resume}} <span aria-hidden="true">↗</span></a>
 <a class="ct btn-mini" href="#contact" onClick="{{closeMenu}}">{{t.contact}}</a>
 </div>
 <div class="lg" role="group" aria-label="Language">
@@ -593,13 +593,13 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 </footer>
 <sc-if value="{{zoomOpen}}">
 <div class="zm" role="dialog" aria-modal="true" aria-label="{{tz.zoom}}" onClick="{{closeZoom}}">
-<img class="zm-img" src="{{zoomSrc}}" alt="{{zoomAlt}}">
+<img class="zm-img" data-src="{{zoomSrc}}" alt="{{zoomAlt}}">
 <button type="button" onClick="{{closeZoom}}" aria-label="{{tz.close}}">✕</button>
 </div>
 </sc-if>
 </div>
 </template>
-<script src="dc.js"></script>
+<script src="dc.js?v=2"></script>
 <script>
 
 class Component extends DCLogic {
