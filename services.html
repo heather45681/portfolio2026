@@ -547,6 +547,9 @@ a:hover .ar-r{transform:translateX(3px)}a:hover .ar-ne{transform:rotate(-12deg)}
 .note-c.ok b{background:var(--green);color:#fff}
 .note-c.ng::before{border-top:2px dashed #fff}
 .dv-desk,.dv-phone{border:0;box-shadow:none;background:#fff}
+.dv-phone{border:2px solid #000;border-radius:16px;aspect-ratio:9/19;padding-top:18px}  /* thin black outline + notch so the phone reads apart from the desktop behind it */
+.dv-phone::before{content:'';position:absolute;top:6px;left:50%;width:32%;height:5px;margin-left:-16%;border-radius:3px;background:#000}
+@media (min-width:761px){.dv-phone{top:50%;bottom:auto;margin-top:calc(min(19%,92px) * -19 / 18)}}  /* desktop: phone vertically centred on the desktop screen (half its 9:19 height) */
 .dv-hero{background:var(--yellow)}
 .dv-row i,.dv-line{background:var(--t-green)}
 .dv-desk .dv-bar{background:radial-gradient(circle,#D9D9D9 3px,transparent 3.5px) 0 0/10px 6px repeat-x}
