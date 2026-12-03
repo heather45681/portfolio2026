@@ -120,8 +120,15 @@ footer.made a{color:#fff}
   .sec-h p{text-align:left}
   section.block{padding:60px 0}
 }
+/* thin line icons beside the notes / visit headings (2026-12-04) */
+h3.ih{display:flex;align-items:center;gap:10px}
+.hic{flex:none;display:inline-flex}
+.hic svg{width:20px!important;height:20px!important;fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+/* menu note stays on one line (Fifi 2026-12-04) */
+#menu-t+p{max-width:none;white-space:nowrap}
 @media (max-width:520px){
   .wrap{padding:0 18px}
+  #menu-t+p{font-size:12.5px;letter-spacing:0}
   .mast-sub span:nth-child(2){display:none}
   .works{grid-template-columns:repeat(2,minmax(0,1fr))}
   .faq summary{font-size:17px}
@@ -220,7 +227,7 @@ footer.made a{color:#fff}
     <section class="block" aria-label="預約須知與地點">
       <div class="two">
         <div class="col" id="notes">
-          <h3>預約前先看</h3>
+          <h3 class="ih"><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L18 7v13.5H7z"/><path d="M14.5 3.5V7H18"/><path d="M9.5 11h6M9.5 14h6M9.5 17h3.5"/></svg></span>預約前先看</h3>
           <ul class="notes">
             <li><b>遲到 15 分鐘以上</b><span>後面還有客人，可能需要改成較簡單的款式，或改約其他時間。</span></li>
             <li><b>改期與取消</b><span>請在預約時間 24 小時前告訴我，24 小時內臨時取消，下次預約需先付訂金。</span></li>
@@ -229,7 +236,7 @@ footer.made a{color:#fff}
           </ul>
         </div>
         <div class="col info" id="visit">
-          <h3>地點與時間</h3>
+          <h3 class="ih"><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span>地點與時間</h3>
           <dl>
             <dt>Address</dt><dd>台北市大安區（範例地址），捷運站步行 5 分鐘，預約完成後會傳送詳細位置</dd>
             <dt>Open</dt><dd>週二至週六 12:00–21:00</dd>
