@@ -21,27 +21,232 @@ if (location.hostname === 'heather45681.github.io') {
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <style>
-.ar{display:inline-block;transition:transform .25s ease}
-a:hover .ar-r,a:focus-visible .ar-r{transform:translateX(5px)}
-a:hover .ar-l,a:focus-visible .ar-l{transform:translateX(-5px)}
-a:hover .ar-ne,a:focus-visible .ar-ne{transform:translate(3px,-3px)}
-a:hover .ar-d,a:focus-visible .ar-d{transform:translateY(3px)}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq-track{display:inline-flex;animation:mq 70s linear infinite}
-.mq-track:hover{animation-play-state:paused}
-@media (prefers-reduced-motion: reduce){.mq-track{animation:none}.ar{transition:none}}
+:root{--ink:#000;--body:#2B2B2B;--mute:#6B6B6B;--line:#E6E4DF;--soft:#F5F4F0;--orange:#FF6B2C;--blue:#3E6BFF;--green:#16AE67;--yellow:#FFC83A;--pink:#FF9CC5;--t-orange:#FFEDE3;--t-blue:#E8EEFF;--t-green:#E1F5E9;--t-yellow:#FFF4D4;--sans:'Noto Sans TC',system-ui,sans-serif;--disp:'Bricolage Grotesque','Noto Sans TC',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.pf{min-height:100vh;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.nowrap{white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 
-body{margin:0;background:#F3F0E8}
-a{color:#1F2427}a:hover{color:#A8482F}
-.ct,.ct-sp{background:#A8482F;border-color:#A8482F !important;color:#FBF9F4 !important;font-weight:500;transition:background .2s}.ct:hover,.ct-sp:hover{background:#8A3A25;border-color:#8A3A25 !important;color:#FBF9F4 !important}
-.vt{writing-mode:vertical-rl;text-orientation:upright}
-.vt-en{writing-mode:vertical-rl;text-orientation:mixed}
-@media (max-width:760px){.hd{display:grid !important;grid-template-columns:1fr auto auto;align-items:center;gap:0 10px !important}.hd>a:first-child{white-space:nowrap}.hb{display:flex !important}.nv{display:none !important;grid-column:1/-1}.nv.open{display:flex !important;flex-direction:column;align-items:flex-start !important;gap:24px !important;padding:16px 0 8px}.lk{flex-direction:column;align-items:stretch !important;gap:0 !important;width:100%}.lk a{padding:14px 0;border-bottom:1px solid #C9C3B4;font-size:14px}.lk a.ct{display:none !important}.ct-sp{display:inline-flex !important}.hide-sp{display:none !important}.hero-title{font-size:38px !important}.c-row{flex-wrap:wrap;gap:4px 12px !important}.c-lab{flex-basis:100% !important}.c-card{padding:64px 24px !important;border-radius:10px !important}.c-h{font-size:30px !important}.c-h-en{font-size:38px !important}}
-.st-x{display:none}
-@media (max-width:600px){.st{grid-template-columns:1fr 1fr !important}.st>div{padding:22px 20px !important;gap:8px !important}.st>div>span:first-child{font-size:48px !important}.st>div:last-child{grid-column:1/-1}.st>div:last-child>span:first-child{font-size:min(72px,19vw) !important;color:#A8482F}.st-x{display:inline}}
-.cimg{display:contents}.cimg img{cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}.cimg:hover img{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(0,0,0,.55)}@media (prefers-reduced-motion: reduce){.cimg img{transition:none}}
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-w{font-family:var(--disp);font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1}
+.logo-zh{font-size:12px;color:var(--mute);letter-spacing:.12em}
+.hd-r{display:flex;align-items:center;gap:14px}
+.nv{display:flex;align-items:center;gap:14px}
+.lk{display:flex;align-items:center;gap:4px}
+.lk a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--ink)}
+.lk a:hover{background:var(--soft)}
+.btn-mini{display:inline-flex;align-items:center;height:38px;padding:0 18px !important;border-radius:999px;background:var(--ink) !important;color:#fff !important;font-size:14px;font-weight:700;text-decoration:none}
+.btn-mini:hover{background:var(--orange) !important}
+.ct-sp{display:none}
+.lg{display:flex;padding:3px;border-radius:999px;background:var(--soft)}
+.lg button{border:0;background:transparent;border-radius:999px;min-height:32px;padding:0 12px;font:700 12px/1 var(--disp);letter-spacing:.04em;color:var(--mute);cursor:pointer}
+.lg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.motion{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;cursor:pointer;font:500 12px/1 var(--sans);color:var(--mute);padding:0}
+.m-ic{width:26px;height:26px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.m-ic svg{width:12px;height:12px;fill:#fff}
+.hb{display:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+
+/* ---------- shared ---------- */
+.sec{padding:120px 0}
+.h1{margin:0;font-family:var(--disp);font-weight:900;color:var(--ink);font-size:clamp(34px,4.4vw,56px);line-height:1.28;letter-spacing:.01em}
+.zh .h1,.zh .h2,.zh .h3,.zh .h4,.zh .c-h{font-family:var(--sans);font-weight:900}
+.h2{margin:0;font-family:var(--disp);font-weight:800;color:var(--ink);font-size:clamp(34px,4vw,52px);line-height:1.15;letter-spacing:-.01em}
+.h3{margin:0;font-family:var(--disp);font-weight:800;color:var(--ink);font-size:clamp(24px,2.4vw,32px);line-height:1.35}
+.h4{margin:0;font-family:var(--disp);font-weight:800;color:var(--ink);font-size:20px;line-height:1.45}
+.lead{margin:0;font-size:17px;line-height:1.95}
+.sec-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:48px}
+.note{margin:0;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(200px,1fr) 2.6fr;gap:48px}
+.col{display:flex;flex-direction:column;gap:48px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:13px;font-weight:500;padding:5px 14px;border-radius:999px;background:var(--soft);color:var(--ink);line-height:1.6}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:6px 6px 6px 24px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.03em;transition:transform .2s ease,background .2s ease}
+.btn .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;transition:transform .25s ease}
+.btn .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark .ic{background:#fff;color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-light .ic{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .ic{transform:rotate(-12deg) scale(1.06)}
+.btn-dark:hover{background:var(--orange)}
+
+/* shapes */
+.sh{display:block;width:100%;height:100%}
+.sh-orange{fill:var(--orange)}.sh-blue{fill:var(--blue)}.sh-green{fill:var(--green)}.sh-yellow{fill:var(--yellow)}.sh-pink{fill:var(--pink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:40px 0 96px}
+.hero-in{position:relative;z-index:1}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.stamp{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--soft);font-size:14px;line-height:1.3;color:var(--ink)}
+.stamp b{font-family:var(--disp);font-weight:800}
+.stamp-o{background:var(--t-green)}
+.live{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,174,103,.5);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(22,174,103,.45)}70%,100%{box-shadow:0 0 0 10px rgba(22,174,103,0)}}
+.giant{margin:0 0 0 -.04em;font-family:var(--disp);font-weight:800;color:var(--ink);font-size:clamp(96px,21.5vw,292px);line-height:.92;letter-spacing:-.055em;white-space:nowrap}
+.idot{position:relative;display:inline-block}
+.d{position:absolute;left:50%;top:.035em;width:.19em;height:.19em;margin-left:-.095em;border-radius:50%;animation:hop 3.2s cubic-bezier(.3,.6,.4,1) infinite}
+.d1{background:var(--orange)}
+.d2{background:var(--blue);animation-delay:.25s}
+.d3{position:relative;display:inline-block;left:auto;top:auto;margin:0 0 0 .05em;width:.17em;height:.17em;background:var(--green);vertical-align:baseline;animation-delay:.5s}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-.12em)}35%{transform:translateY(0) scale(1.08,.9)}}
+.logo-w .d{width:.2em;height:.2em;margin-left:-.1em;top:.06em;animation:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;margin-top:36px}
+.hero-side{display:flex;flex-direction:column;gap:26px;padding-top:6px}
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fl{position:absolute;display:block;animation:drift 9s ease-in-out infinite}
+.fl1{width:64px;height:64px;top:30px;right:9%;animation-duration:11s}
+.fl2{width:110px;height:110px;top:300px;right:-26px;animation-delay:-3s}
+.fl3{width:86px;height:86px;bottom:40px;left:44%;animation-delay:-5s;animation-duration:12s}
+.fl4{width:28px;height:28px;top:440px;left:47%;animation-delay:-2s}
+.fl5{width:40px;height:40px;bottom:120px;left:-10px;animation-delay:-7s;animation-duration:10s}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(8px,-14px) rotate(18deg)}}
+.stickers{list-style:none;margin:0;padding:0;position:absolute;z-index:2;right:max(28px,calc((100vw - 1240px)/2 + 28px));top:250px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.stk{padding:8px 18px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);line-height:1.4}
+.stk1{background:var(--yellow);transform:rotate(-6deg)}
+.stk2{background:var(--pink);transform:rotate(4deg);margin-right:30px}
+.stk3{background:var(--t-blue);transform:rotate(-3deg)}
+
+/* ---------- about ---------- */
+#about{background:var(--soft);border-radius:48px 48px 0 0}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stat{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:30px 26px;min-height:190px;color:var(--ink);background:#fff}
+.stat b{font-family:var(--disp);font-weight:800;font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.stat span{font-size:14px;font-weight:500}
+.stat em{display:block;font-style:normal;font-weight:400;color:var(--body);opacity:.8;font-size:13px}
+.stat-orange{background:var(--orange);color:#fff;border-radius:999px 999px 999px 32px}
+.stat-orange span,.stat-orange em{color:#fff}
+.stat-blue{background:var(--blue);color:#fff;border-radius:32px}
+.stat-blue span{color:#fff}
+.stat-green{background:var(--yellow);border-radius:32px 999px 999px 32px}
+
+/* ---------- works ---------- */
+.works{padding-top:120px}
+.cases{display:flex;flex-direction:column;gap:28px}
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;padding:28px;border-radius:40px}
+.case.rev{grid-template-columns:1fr 1.1fr}
+.case.rev .case-img{order:2}
+.case-orange{background:var(--t-orange)}.case-blue{background:var(--t-blue)}.case-green{background:var(--t-green)}
+.case-img{display:block;border-radius:28px;overflow:hidden;background:#fff}
+.case-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.case-img:hover img{transform:scale(1.03)}
+.case-txt{display:flex;flex-direction:column;gap:16px;padding:12px 16px 12px 0}
+.case.rev .case-txt{padding:12px 0 12px 16px}
+.case-txt>p{margin:0}
+.date{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--disp);font-weight:700;font-size:14px;color:var(--ink)}
+.date .dot{width:12px;height:12px;border-radius:50%}
+.case-orange .dot{background:var(--orange)}.case-blue .dot{background:var(--blue)}.case-green .dot{background:var(--green)}
+.kicker{margin:-6px 0 0 !important;font-size:14px;color:var(--mute)}
+.case .chips li{background:#fff}
+.nums{list-style:none;margin:4px 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.nums li{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:22px;padding:14px 20px}
+.nums b{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1.05;color:var(--ink);letter-spacing:-.02em}
+.nums span{font-size:12px;color:var(--mute)}
+.side{position:relative;margin-top:28px;display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:36px;align-items:center;padding:24px;border-radius:40px;background:var(--t-yellow)}
+.side-img{display:block;border-radius:24px;overflow:hidden}
+.side-img img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.side-txt{display:flex;flex-direction:column;gap:12px}
+.side-txt>p{margin:0}
+.side .chips li{background:#fff}
+.badge{align-self:flex-start;margin:0 !important;padding:3px 12px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/1.6 var(--disp);letter-spacing:.04em}
+.side-star{position:absolute !important;width:58px !important;height:58px !important;top:-22px;right:36px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- earlier ---------- */
+.early{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.early-card{display:flex;flex-direction:column;gap:12px}
+.early-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;display:block;cursor:zoom-in;background:var(--soft);transition:transform .3s ease}
+.early-card img:hover{transform:translateY(-4px) rotate(-.6deg)}
+.early-card .date{gap:8px;font-family:var(--sans);font-weight:500;color:var(--mute);margin-top:6px}
+.early-card .date b{font-family:var(--disp);font-weight:800;color:var(--ink);background:var(--yellow);border-radius:999px;padding:0 10px}
+.early-card>p:last-child{margin:0;font-size:14px}
+
+/* ---------- how ---------- */
+#process{background:var(--soft);border-radius:48px}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.how-card{background:#fff;border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.how-card .sh{width:48px;height:48px;margin-bottom:6px}
+.how-card p{margin:0;font-size:15px}
+
+/* ---------- career ---------- */
+.career{list-style:none;margin:0;padding:0}
+.career li{display:grid;grid-template-columns:190px 1fr;gap:6px 28px;padding:20px 0;border-bottom:2px dotted var(--line)}
+.career li:first-child{padding-top:4px}
+.yr{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.what b{display:block;font-weight:700;color:var(--ink)}
+.what .sub{display:block;margin-top:2px;font-size:14px;color:var(--mute);line-height:1.75}
+
+/* ---------- contact ---------- */
+.contact{padding:0 16px 16px}
+.c-card{position:relative;overflow:hidden;max-width:1420px;margin:0 auto;background:var(--ink);color:#fff;border-radius:48px;padding:110px 28px 130px}
+.c-in{position:relative;z-index:1;max-width:1184px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.c-h{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1.22;color:#fff}
+.c-txt p{margin:18px 0 0;color:#C9C9C9}
+.c-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.c-rows a{display:flex;align-items:center;gap:16px;padding:10px 10px 10px 22px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .2s ease,background .2s ease}
+.c-rows a:hover{transform:translateX(6px);background:var(--yellow)}
+.c-rows .lab{flex:0 0 76px;font:800 13px/1 var(--disp);color:var(--mute)}
+.c-rows .val{flex:1 1 auto;min-width:0;font-weight:700;overflow-wrap:anywhere;line-height:1.4}
+.c-rows .ic{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.c-rows .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-shapes{position:absolute;left:0;right:0;bottom:-34px;height:110px;display:flex;justify-content:center;gap:clamp(12px,4vw,48px);pointer-events:none}
+.c-shapes .sh{width:clamp(56px,9vw,120px);height:clamp(56px,9vw,120px);animation:bob 4s ease-in-out infinite}
+.c-shapes .sh:nth-child(2){animation-delay:-.8s}.c-shapes .sh:nth-child(3){animation-delay:-1.6s}.c-shapes .sh:nth-child(4){animation-delay:-2.4s}.c-shapes .sh:nth-child(5){animation-delay:-3.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* ---------- footer + zoom ---------- */
+.ft{max-width:1240px;margin:0 auto;padding:28px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.zm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);overflow:auto;display:flex;align-items:center;justify-content:center;padding:56px 24px 32px;cursor:zoom-out}
+.zm-img{display:block;width:100%;max-width:1600px;height:auto;border-radius:16px}
+.zm button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+
+/* ---------- motion off ---------- */
+.still *,.still *::before,.still *::after{animation-play-state:paused !important}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){.stickers{display:none}.hero-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:900px){.case,.case.rev{grid-template-columns:1fr;gap:24px;padding:18px;border-radius:32px}.case.rev .case-img{order:0}.case-txt,.case.rev .case-txt{padding:4px 8px 12px}.side{grid-template-columns:1fr;padding:18px}.early{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:28px}.c-in{grid-template-columns:1fr}}
+@media (max-width:760px){
+.hd{display:grid;grid-template-columns:1fr auto;padding:12px 18px}
+.hd-r{gap:10px}
+.motion .m-t{display:none}
+.hb{display:flex}.ct-sp{display:inline-flex;height:36px;padding:0 14px !important;font-size:13px}
+.nv{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 18px 20px;flex-direction:column;align-items:flex-start;gap:16px;box-shadow:0 16px 24px -20px rgba(0,0,0,.4)}
+.nv.open{display:flex}
+.lk{flex-direction:column;align-items:stretch;width:100%;gap:0}
+.lk a{padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line);font-size:15px}
+.lk a.ct{display:none}
+.wrap{padding:0 18px}
+.sec{padding:80px 0}
+.hero{padding:20px 0 64px}
+.giant{font-size:min(29vw,150px)}
+.lead{font-size:16px}
+.stats{grid-template-columns:1fr 1fr;gap:12px}
+.stat{min-height:150px;padding:22px 20px}
+.stat-green{grid-column:1/-1;min-height:130px}
+.how{grid-template-columns:1fr}
+.how-card{padding:26px 24px}
+.early{grid-template-columns:1fr}
+.career li{grid-template-columns:1fr;gap:2px}
+#about,#process{border-radius:32px}
+.c-card{border-radius:32px;padding:72px 22px 110px}
+.c-rows .lab{flex-basis:auto}
+.fl2{width:70px;height:70px;top:auto;bottom:-20px;right:10px}
+.fl3,.fl4{display:none}
+}
+
 </style>
 
 <script>
@@ -89,397 +294,298 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div style="min-height: 100vh; background: #F3F0E8; color: #1F2427; font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.9; letter-spacing: 0.04em">
-
-<header class="hd" style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<a href="#top" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; letter-spacing: 0.08em">Fifi Lee</span>
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">李芸澧</span>
-</a>
-<a class="ct-sp" href="#contact" onClick="{{closeMenu}}" style="font-family: 'DM Mono', monospace; text-decoration: none; display: none; align-items: center; box-sizing: border-box; height: 34px; padding: 0 16px; border: 1px solid #1F2427; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; line-height: 1">{{t.contactSp}}</a>
-<button type="button" class="hb" aria-label="{{t.menu}}" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="display: none; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid #1F2427; border-radius: 999px; background: transparent; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2427" stroke-width="1.6" stroke-linecap="round"><path d="{{menuIcon}}"/></svg></button>
-<nav class="{{navCls}}" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em">
-<div class="lk" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
-<a href="#about" onClick="{{closeMenu}}" style="text-decoration: none">{{t.about}}</a>
-<a href="#works" onClick="{{closeMenu}}" style="text-decoration: none">{{t.works}}</a>
-<a href="#process" onClick="{{closeMenu}}" style="text-decoration: none">{{t.process}}</a>
-<a href="#career" onClick="{{closeMenu}}" style="text-decoration: none">{{t.career}}</a>
-<a href="{{resumeUrl}}" target="_blank" rel="noopener" onClick="{{closeMenu}}" style="text-decoration: none; white-space: nowrap">{{t.resume}} <span aria-hidden="true">↗</span></a>
-<a class="ct" href="#contact" onClick="{{closeMenu}}" style="text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; height: 34px; padding: 0 16px; border: 1px solid #1F2427; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; line-height: 1">{{t.contact}}</a>
+<div class="{{rootCls}}">
+<header class="hd">
+<a href="#top" class="logo" onClick="{{closeMenu}}"><span class="logo-w" aria-label="Fifi Lee">F<span class="idot" aria-hidden="true">ı<i class="d d1"></i></span>f<span class="idot" aria-hidden="true">ı<i class="d d2"></i></span> Lee</span><span class="logo-zh">李芸澧</span></a>
+<div class="hd-r">
+<button type="button" class="motion" aria-pressed="{{stillPressed}}" onClick="{{toggleMotion}}"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="{{motionIcon}}"/></svg></span><span class="m-t">{{t.motion}}</span></button>
+<a class="ct-sp btn-mini" href="#contact" onClick="{{closeMenu}}">{{t.contactSp}}</a>
+<button type="button" class="hb" aria-label="{{t.menu}}" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="{{menuIcon}}"/></svg></button>
+<nav class="{{navCls}}" aria-label="Main">
+<div class="lk">
+<a href="#about" onClick="{{closeMenu}}">{{t.about}}</a>
+<a href="#works" onClick="{{closeMenu}}">{{t.works}}</a>
+<a href="#process" onClick="{{closeMenu}}">{{t.process}}</a>
+<a href="#career" onClick="{{closeMenu}}">{{t.career}}</a>
+<a href="{{resumeUrl}}" target="_blank" rel="noopener" onClick="{{closeMenu}}">{{t.resume}} <span aria-hidden="true">↗</span></a>
+<a class="ct btn-mini" href="#contact" onClick="{{closeMenu}}">{{t.contact}}</a>
 </div>
-<div class="lg" role="group" aria-label="Language" style="display: flex; border: 1px solid #1F2427; border-radius: 999px; overflow: hidden">
-<button type="button" aria-pressed="{{isZh}}" onClick="{{setZh}}" style="{{zhStyle}}">中文</button>
-<button type="button" aria-pressed="{{isEn}}" onClick="{{setEn}}" style="{{enStyle}}">EN</button>
+<div class="lg" role="group" aria-label="Language">
+<button type="button" aria-pressed="{{isZh}}" onClick="{{setZh}}">中文</button>
+<button type="button" aria-pressed="{{isEn}}" onClick="{{setEn}}">EN</button>
 </div>
 </nav>
+</div>
 </header>
 
 <sc-if value="{{isZh}}" hint-placeholder-val="{{ true }}">
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">PRODUCT DESIGNER｜台北｜<span style="white-space: nowrap">可遠端工作（GMT+8）</span></p>
-<h1 class="hero-title" style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 64px; line-height: 1.35; letter-spacing: 0.06em">從規則到畫面，<br>陪產品走上線。</h1>
-<p style="margin: 0; max-width: 560px; font-size: 17px; color: #3C403E">10 年設計經驗，其中 8 年專注 UI/UX，從流程設計、規格撰寫、Design System 到前端開發與上線驗收都親手做過。最近負責三個品牌、三個市場的註冊、登入與帳號找回，習慣在畫圖前先把例外情況想清楚，讓產品順利上線。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px">
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#Figma</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#App・Web</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#B2C・B2B</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#跨部門協作</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#AI 協作</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#中・英・日</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a href="https://drive.google.com/file/d/1tnToqKCTv_Ke2XTYoaLnVYg7BVWP9fC0/view?usp=drive_link" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 22px; background: #A8482F; color: #FFFFFF; border-radius: 999px; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">下載履歷 PDF <span aria-hidden="true" class="ar ar-ne">↗</span></a>
-<a href="#works" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 22px; border: 1px solid #1F2427; color: #1F2427; border-radius: 999px; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">看作品 <span aria-hidden="true">↓</span></a>
+<main>
+<section id="top" class="hero">
+<div class="wrap hero-in">
+<div class="hero-meta"><span class="stamp"><b>Product Designer</b><span>台北</span></span><span class="stamp stamp-o"><span class="live" aria-hidden="true"></span>可遠端（GMT+8）</span></div>
+<p class="giant" aria-hidden="true">F<span class="idot">ı<i class="d d1"></i></span>f<span class="idot">ı<i class="d d2"></i></span> <span class="nowrap">L<span class="e-sh">e</span>e<i class="d d3"></i></span></p>
+<div class="hero-grid">
+<h1 class="h1">從規則到畫面，<br>陪產品走上線。</h1>
+<div class="hero-side">
+<p class="lead">10 年設計經驗，其中 8 年專注 UI/UX，從流程設計、規格撰寫、Design System 到前端開發與上線驗收都親手做過。最近負責三個品牌、三個市場的註冊、登入與帳號找回，習慣在畫圖前先把例外情況想清楚，讓產品順利上線。</p>
+<ul class="chips"><li>Figma</li><li>App + Web</li><li>B2C + B2B</li><li>跨部門協作</li><li>AI 協作</li><li>中・英・日</li></ul>
+<div class="acts"><a class="btn btn-dark" href="https://drive.google.com/file/d/1tnToqKCTv_Ke2XTYoaLnVYg7BVWP9fC0/view?usp=drive_link" target="_blank" rel="noopener"><span>下載履歷 PDF</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a><a class="btn btn-light" href="#works"><span>看作品</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 5v10M6 11l4 4 4-4"/></svg></span></a></div>
 </div>
 </div>
-<div class="hide-sp" style="flex: 0 0 auto; display: flex; gap: 20px; align-items: flex-start; padding-top: 8px">
-<span class="vt" style="font-family: 'Noto Serif TC', serif; font-size: 22px; letter-spacing: 0.4em">例外情境</span>
-<span class="vt" style="font-family: 'Noto Serif TC', serif; font-size: 22px; letter-spacing: 0.4em; color: #A8482F; margin-top: 48px">跨市場規則</span>
-<span class="vt" style="font-family: 'Noto Serif TC', serif; font-size: 22px; letter-spacing: 0.4em; margin-top: 96px">上線把關</span>
 </div>
+<div class="floaters" aria-hidden="true">
+<span class="fl fl1"><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg></span><span class="fl fl2"><svg viewBox="0 0 40 40" class="sh sh-pink"><path d="M2 30a18 18 0 0 1 36 0z"/></svg></span><span class="fl fl3"><svg viewBox="0 0 40 40" class="sh sh-blue"><rect x="4" y="10" width="32" height="20" rx="10"/></svg></span><span class="fl fl4"><svg viewBox="0 0 40 40" class="sh sh-green"><circle cx="20" cy="20" r="18"/></svg></span><span class="fl fl5"><svg viewBox="0 0 40 40" class="sh sh-orange"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg></span>
+</div>
+<ul class="stickers" aria-hidden="true"><li class="stk stk1">例外情境</li><li class="stk stk2">跨市場規則</li><li class="stk stk3">上線把關</li></ul>
 </section>
 
-<div aria-hidden="true" style="border-top: 1px solid #1F2427; border-bottom: 1px solid #1F2427; padding: 14px 0; overflow: hidden; white-space: nowrap; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; letter-spacing: 0.08em"><div class="mq-track"><span style="padding-right: 0">Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — </span><span style="padding-right: 0">Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — </span></div></div>
-
-<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">About|</p>
-<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 34px; font-weight: 700">關於我</h2>
-</div>
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
-<p style="margin: 0; font-size: 17px">功能上線後沒出狀況、沒有人需要加班補救，是我覺得這份工作最有成就感的時候。2025 年底團隊改成 squad 編制後，我擔任 Onboarding squad 的主要 UI/UX 設計師，負責三個品牌、三個市場（三種語言）的註冊、登入與帳號找回流程：畫 mockup、審核驗收標準、主導 UAT 驗收；團隊還沒導入 AI 前，也先用 AI 實驗自己的規格檢查流程。</p>
-<div class="st" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #C9C3B4; border: 1px solid #C9C3B4">
-<div style="background: #F3F0E8; padding: 28px clamp(10px, 3vw, 20px); min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; white-space: nowrap">10</span><span style="font-size: 13px; color: #5E625F">年設計經驗</span></div>
-<div style="background: #F3F0E8; padding: 28px clamp(10px, 3vw, 20px); min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; white-space: nowrap">3×3</span><span style="font-size: 13px; color: #5E625F">三品牌・三市場</span></div>
-<div style="background: #F3F0E8; padding: 28px clamp(10px, 3vw, 20px); min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; white-space: nowrap">+18.6%</span><span style="font-size: 13px; color: #5E625F">註冊送出日均成長<span class="st-x">（對照品牌 +11.8%）</span></span></div>
+<section id="about" class="sec">
+<div class="wrap two">
+<h2 class="h2">關於我</h2>
+<div class="col">
+<p class="lead">功能上線後沒出狀況、沒有人需要加班補救，是我覺得這份工作最有成就感的時候。2025 年底團隊改成 squad 編制後，我擔任 Onboarding squad 的主要 UI/UX 設計師，負責三個品牌、三個市場（三種語言）的註冊、登入與帳號找回流程：畫 mockup、審核驗收標準、主導 UAT 驗收；團隊還沒導入 AI 前，也先用 AI 實驗自己的規格檢查流程。</p>
+<ul class="stats"><li class="stat stat-orange stat-circle"><b>10</b><span>年設計經驗</span></li><li class="stat stat-blue stat-squircle"><b>3×3</b><span>三品牌、三市場</span></li><li class="stat stat-green stat-pill"><b>+18.6%</b><span>註冊送出日均成長<em>對照品牌 +11.8%</em></span></li></ul>
 </div>
 </div>
 </section>
 
-<section id="works" style="background: #1F2427; color: #F3F0E8; padding: 112px 0">
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 64px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #E59A7F">Works|</p>
-<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 34px; font-weight: 700">作品</h2>
+<section id="works" class="sec works">
+<div class="wrap">
+<div class="sec-hd"><h2 class="h2">作品</h2><p class="note">所有畫面皆已去識別化</p></div>
+<div class="cases"><article class="case case-orange">
+<a class="case-img" href="work01.html" tabindex="-1"><img src="img/5a12622855edc63d02846815d123024b.png" alt="註冊頁改版前後對比：改版前一頁填完所有欄位，改版後分成帳號與手機號兩種註冊方式" loading="eager"></a>
+<div class="case-txt">
+<p class="date"><span class="dot" aria-hidden="true"></span>2025.12 – 2026.09</p>
+<p class="kicker">跨三品牌 Onboarding 優化</p>
+<h3 class="h3">三個品牌、三種規則，收斂成一套</h3>
+<p>需求只有一句「新增手機號碼註冊」，最後卻改寫了三個品牌整套的註冊與登入流程。</p>
+<ul class="nums"><li><b>+18.6%</b><span>註冊送出日均（對照品牌 +11.8%）</span></li><li><b>−19%</b><span>每人重複送出（對照品牌 +9%）</span></li></ul>
+<ul class="chips"><li>註冊・登入</li><li>帳號找回</li><li>多語系介面</li><li>UAT</li></ul>
+<div class="acts"><a class="btn btn-dark" href="work01.html"><span>看註冊流程案例</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a><a class="btn btn-light" href="https://fifilee-design.com/prototype.html?lang=zh" target="_blank" rel="noopener"><span>試玩 prototype</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></div>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: calc(34px * 1.9); color: #B9BDB8">所有畫面皆已去識別化</p>
-</div>
+</article><article class="case case-blue rev">
+<a class="case-img" href="work02.html" tabindex="-1"><img src="img/95342b3393697c6834d4032bd18d7de5.png" alt="同一套採購系統套用三種品牌主題，以及 Figma 元件庫的按鈕、勾選、開關、Modal 與狀態標籤" loading="lazy"></a>
+<div class="case-txt">
+<p class="date"><span class="dot" aria-hidden="true"></span>2021.06 – 2024.02</p>
+<p class="kicker">企業採購系統與 Design System</p>
+<h3 class="h3">一套系統、三家公司，各用自己的品牌</h3>
+<p>原本只給一家公司用的系統，要擴增給三家共用。我建立可換膚的 Design System 與對應程式碼的元件庫，也接手前端開發。</p>
 
-<article style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; border-top: 1px solid #4A504D; padding-top: 48px">
-<a class="cimg" href="work01.html" tabindex="-1"><img src="img/5a12622855edc63d02846815d123024b.png" alt="註冊頁改版前後對比：改版前一頁填完所有欄位，改版後分成帳號與手機號兩種註冊方式" style="flex: 1 1 480px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block"></a>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; gap: 20px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #E59A7F">01</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #B9BDB8">2025.12 – 2026.09</span></div>
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 26px; line-height: 1.5">三個品牌、三種規則，收斂成一套</h3>
-<p style="margin: -4px 0 0; font-family: 'Noto Sans TC', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #B9BDB8">跨三品牌 Onboarding 優化</p>
-<p style="margin: 0; color: #D6D3CA">需求只有一句「新增手機號碼註冊」，最後卻改寫了三個品牌整套的註冊與登入流程。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; padding: 20px 0; border-top: 1px solid #4A504D; border-bottom: 1px solid #4A504D">
-<div style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1">+18.6%</span><span style="font-size: 12px; color: #B9BDB8">註冊送出日均（對照品牌 +11.8%）</span></div>
-<div style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1">−19%</span><span style="font-size: 12px; color: #B9BDB8">每人重複送出（對照品牌 +9%）</span></div>
+<ul class="chips"><li>Design System</li><li>B2B 內部系統</li><li>前端開發</li></ul>
+<div class="acts"><a class="btn btn-dark" href="work02.html"><span>看 Design System 案例</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a></div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#註冊・登入　#帳號找回　#多語系介面　#UAT</p>
-<div style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 12px"><a href="work01.html" style="color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">看註冊流程案例 <span class="ar ar-r">→</span></a><a href="https://fifilee-design.com/prototype.html?lang=zh" target="_blank" rel="noopener" style="color: #1F2427; background: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">試玩 prototype <span class="ar ar-ne">↗</span></a></div>
-</div>
-</article>
+</article><article class="case case-green">
+<a class="case-img" href="work03.html" tabindex="-1"><img src="img/ae63ed4d86440ceaf4572afe22014b19.png" alt="UIUX 決策庫的資料表畫面，標註品牌、市場、平台、模組與狀態（去識別化重繪）" loading="lazy"></a>
+<div class="case-txt">
+<p class="date"><span class="dot" aria-hidden="true"></span>2026.07 – 2026.09</p>
+<p class="kicker">AI 輔助的 UIUX 決策庫</p>
+<h3 class="h3">讓 AI 在上線前，先抓出規格裡的矛盾</h3>
+<p>同一條規則被問了一次又一次，我乾脆替自己建了一個會回答問題的決策庫。</p>
 
-<article style="display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center; border-top: 1px solid #4A504D; padding-top: 48px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #E59A7F">02</span>
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 26px; line-height: 1.5">一套系統、三家公司，各用自己的品牌</h3>
-<p style="margin: -4px 0 0; font-family: 'Noto Sans TC', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #B9BDB8">企業採購系統與 Design System｜2021.06 – 2024.02</p>
-<p style="margin: 0; color: #D6D3CA">原本只給一家公司用的系統，要擴增給三家共用。我建立可換膚的 Design System 與對應程式碼的元件庫，也接手前端開發。</p>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#Design System　#B2B 內部系統　#前端開發</p>
-<a href="work02.html" style="align-self: flex-start; color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">看 Design System 案例 <span class="ar ar-r">→</span></a>
+<ul class="chips"><li>流程系統建置</li><li>AI 協作</li><li>規格管理</li></ul>
+<div class="acts"><a class="btn btn-dark" href="work03.html"><span>看 AI 決策庫案例</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a></div>
 </div>
-<a class="cimg" href="work02.html" tabindex="-1"><img src="img/95342b3393697c6834d4032bd18d7de5.png" alt="同一套採購系統套用三種品牌主題，以及 Figma 元件庫的按鈕、勾選、開關、Modal 與狀態標籤" style="flex: 1 1 480px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block"></a>
+</article></div>
+<article class="side">
+<a class="side-img" href="side-project.html?lang=zh" tabindex="-1"><img src="img/og-check.png" alt="網站 UX 健檢工具示意圖：網址輸入列、PageSpeed 分數與一條建議" width="1200" height="630" loading="lazy"></a>
+<div class="side-txt">
+<p class="badge">Side Project</p>
+<h3 class="h3">網站 UX 健檢工具</h3>
+<p>輸入網址，一分鐘看出速度、無障礙、文案與表單問題</p>
+<ul class="chips"><li>獨立開發</li><li>AI 協作</li><li>已上線</li></ul>
+<div class="acts"><a class="btn btn-dark" href="side-project.html?lang=zh"><span>看說明</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a><a class="btn btn-light" href="check.html?lang=zh&amp;from=portfolio" target="_blank" rel="noopener"><span>試用工具</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></div>
+</div>
+<svg viewBox="0 0 40 40" class="side-star sh sh-orange"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg>
 </article>
-
-<article style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; border-top: 1px solid #4A504D; padding-top: 48px">
-<a class="cimg" href="work03.html" tabindex="-1"><img src="img/ae63ed4d86440ceaf4572afe22014b19.png" alt="UIUX 決策庫的資料表畫面，標註品牌、市場、平台、模組與狀態（去識別化重繪）" style="flex: 1 1 480px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block"></a>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #E59A7F">03</span>
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 26px; line-height: 1.5">讓 AI 在上線前，先抓出規格裡的矛盾</h3>
-<p style="margin: -4px 0 0; font-family: 'Noto Sans TC', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #B9BDB8">AI 輔助的 UIUX 決策庫｜2026.07 – 2026.09</p>
-<p style="margin: 0; color: #D6D3CA">同一條規則被問了一次又一次，我乾脆替自己建了一個會回答問題的決策庫。</p>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#流程系統建置　#AI 協作　#規格管理</p>
-<a href="work03.html" style="align-self: flex-start; color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">看 AI 決策庫案例 <span class="ar ar-r">→</span></a>
-</div>
-</article>
-<div style="margin-top: 8px; border-top: 1px solid #4A504D; padding-top: 56px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #E59A7F">Side Project|</p>
-<article style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; background: #2A3033; border: 1px solid #4A504D; border-radius: 12px; padding: 24px">
-<a class="cimg" href="side-project.html?lang=zh" tabindex="-1"><img src="img/og-check.png" alt="網站 UX 健檢工具示意圖：網址輸入列、PageSpeed 分數與一條建議" width="1200" height="630" loading="lazy" style="flex: 0 1 300px; min-width: 0; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 8px; display: block"></a>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; line-height: 1.45">網站 UX 健檢工具｜Side Project</h3>
-<p style="margin: 0; font-size: 15px; color: #D6D3CA">輸入網址，一分鐘看出速度、無障礙、文案與表單問題</p>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#獨立開發　#AI 協作　#已上線</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
-<a href="side-project.html?lang=zh" style="color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; padding: 8px 18px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">看說明 <span class="ar ar-r">→</span></a>
-<a href="check.html?lang=zh&amp;from=portfolio" target="_blank" rel="noopener" style="color: #1F2427; background: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; padding: 8px 18px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">試用工具 <span class="ar ar-ne">↗</span></a>
-</div>
-</div>
-</article>
-</div>
 </div>
 </section>
 
-<div style="background: #FBF9F4"><section id="earlier" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">Earlier works|</p>
-<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 34px; font-weight: 700">早期作品</h2>
-<p style="margin: 0; font-size: 14px; color: #5E625F">2018 – 2019｜設計公司的客戶專案</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 32px">
-<article style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/403a1b5a878fa37ce48402b13b3dc2fe.png" alt="國語小舖網站在電腦、平板、手機上的畫面" onClick="{{openZoom}}" title="{{tz.zoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; background: #FBF9F4">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #A8482F">2019｜RWD 網站・會員系統</span>
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 20px; line-height: 1.5">國語日報・國語小舖 訂閱網站</h3>
-<p style="margin: 0; font-size: 14px; color: #3C403E">刊物讀者是學生，實際下單的是老師和家長，所以元件以易用為先：大輸入框、醒目按鈕。也從這個專案開始建立元件化的設計方式。</p>
-</article>
-<article style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/1e5379076a3847fceb613e754d7bac29.png" alt="台灣網際網路協會官網主視覺" onClick="{{openZoom}}" title="{{tz.zoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #A8482F">2019｜RWD 網站改版</span>
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 20px; line-height: 1.5">台灣網際網路協會 官網改版</h3>
-<p style="margin: 0; font-size: 14px; color: #3C403E">內容以條文、法規等長篇文字為主，設計重點放在閱讀性，以深藍為主色，建立沉穩、有公信力的協會形象。</p>
-</article>
-<article style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="勝博殿餐飲 App 改版主視覺" onClick="{{openZoom}}" title="{{tz.zoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left center; border-radius: 4px; display: block">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #A8482F">2018｜APP 設計</span>
-<h3 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 20px; line-height: 1.5">勝博殿 Saboten 餐飲 App 改版</h3>
-<p style="margin: 0; font-size: 14px; color: #3C403E">與品牌、行銷公司、App 廠商四方協作，設計集點、贈品兌換等會員功能。第一次做 App 從零自學，之後也為公司導入新的設計軟體與流程。</p>
-</article>
-</div>
-</section></div>
-
-<section id="process" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; align-self: flex-start">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">Approach|</p>
-<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 34px; font-weight: 700">我怎麼設計</h2>
-</div>
-<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 48px"><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">01</span><h3 style="margin: 8px 0 0; font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700">先把所有情境攤開</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">畫新的 mockup 前，我會先在 production 走一遍，把主流程和例外都列出來，像是手機號重複、尚未驗證、帳號被鎖。這些情況都先想好，後面才不容易需要整個重改。</p></li><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">02</span><h3 style="margin: 8px 0 0; font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700">依用戶在這一頁的目標決定行為</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">在註冊和登入都有「手機／帳號」兩個 tab，但切換規則我刻意做得不一樣：註冊是想盡快完成，因此共用的欄位切換時會連動；登入是兩組不同的憑證，所以必須各自記住、不互相影響。</p></li><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">03</span><h3 style="margin: 8px 0 0; font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700">好用和安全一起想</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">錯誤訊息要寫到用戶看得懂，但不能讓人從訊息判斷帳號存不存在。帳號找回流程裡，沒註冊的手機一樣會進到 OTP 頁，但是不會寄出驗證碼；一般用戶察覺不到差別，想試探的人也問不出結果。</p></li><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">04</span><h3 style="margin: 8px 0 0; font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700">規則先統一，差異再標清楚</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">三個品牌、三個市場先訂出共用的規則，各品牌特有的再另外標。mockup 上我會用「新增」「修改」標出和 production 不同的地方，工程師知道要改哪裡，QA 也知道要如何測試。</p></li></ol>
-</section>
-
-<div style="background: #FBF9F4"><section id="career" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">Career|</p>
-<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 34px; font-weight: 700">經歷</h2>
-</div>
-<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid #C9C3B4">
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2024.03 – 2026.09</span><span style="flex: 1 1 300px">Product Designer｜彼爾科技有限公司<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">B2C 線上平台，三品牌、三市場；Onboarding squad 主要 UI/UX 設計師，負責註冊、登入與帳號找回；2026.09 因公司解散離職</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2021.06 – 2024.02</span><span style="flex: 1 1 300px">UI/UX Designer｜堯晉科技有限公司<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">B2B 內部系統：集團三家公司共用的採購、收貨與請款系統；負責 UI/UX、Design System 與前端開發</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2020.05 – 2021.05</span><span style="flex: 1 1 300px">網頁設計工程師｜追日潤股份有限公司<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">以 React 與 Chakra UI 開發內部工具介面</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2019.06 – 2020.03</span><span style="flex: 1 1 300px">日本大阪・日語進修（JLPT N2）</span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2017.02 – 2019.06</span><span style="flex: 1 1 300px">UI/UX 網頁設計師｜傑立資訊事業有限公司<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">設計 30 個以上 RWD 網站、3 個以上 App 與 5 個以上網站改版</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2016.08 – 2016.12</span><span style="flex: 1 1 300px">UI/UX 設計培訓｜資策會</span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2015.02 – 2016.05</span><span style="flex: 1 1 300px">行銷美編助理｜立展資訊科技股份有限公司（Apple Premium Reseller）</span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2010 – 2014</span><span style="flex: 1 1 300px">輔仁大學 景觀設計系</span></li>
-</ol>
-</section></div>
-
-<section id="contact" style="background: #FBF9F4; padding: 0 24px 24px">
-<div class="c-card" style="max-width: 1392px; margin: 0 auto; background: #1F2427; color: #F3F0E8; border-radius: 12px; padding: 104px 72px">
-<div style="max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-end">
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #E59A7F">Contact|</p>
-<h2 class="c-h" style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 40px; font-weight: 700; line-height: 1.5; color: #F3F0E8">一起讓下一個產品<br>順利上線吧。</h2>
-<p style="margin: 0; font-size: 15px; color: #B9BDB8"><span style="display: inline-block">正在尋找產品設計相關職缺，</span><span style="display: inline-block">歡迎來信聊聊。</span></p>
-</div>
-<ul style="flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid #4A504D"><li style="border-bottom: 1px solid #4A504D"><a class="c-row" href="mailto:heather45681@gmail.com" style="display: flex; align-items: center; gap: 24px; padding: 22px 0; color: #F3F0E8; text-decoration: none"><span class="c-lab" style="flex: 0 0 120px; display: inline-flex; align-items: center; gap: 10px; line-height: 1; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #E59A7F"><svg aria-hidden="true" width="18" height="18" style="display: block; flex: 0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg><span style="display: block; line-height: 1; padding-top: 1px">EMAIL</span></span><span style="flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere">heather45681@gmail.com</span><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'DM Mono', monospace; font-size: 16px" class="ar ar-r">→</span></a></li><li style="border-bottom: 1px solid #4A504D"><a class="c-row" href="https://www.linkedin.com/in/heather45681/" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 24px; padding: 22px 0; color: #F3F0E8; text-decoration: none"><span class="c-lab" style="flex: 0 0 120px; display: inline-flex; align-items: center; gap: 10px; line-height: 1; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #E59A7F"><svg aria-hidden="true" width="18" height="18" style="display: block; flex: 0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 10.5V17"></path><path d="M8 7.25v.01"></path><path d="M12 17v-6.5"></path><path d="M12 13.5c0-1.7 1.2-3 2.75-3S17 11.6 17 13.3V17"></path></svg><span style="display: block; line-height: 1; padding-top: 1px">LINKEDIN</span></span><span style="flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere">linkedin.com/in/heather45681</span><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'DM Mono', monospace; font-size: 16px" class="ar ar-ne">↗</span></a></li><li style="border-bottom: 1px solid #4A504D"><a class="c-row" href="https://drive.google.com/file/d/1tnToqKCTv_Ke2XTYoaLnVYg7BVWP9fC0/view?usp=drive_link" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 24px; padding: 22px 0; color: #F3F0E8; text-decoration: none"><span class="c-lab" style="flex: 0 0 120px; display: inline-flex; align-items: center; gap: 10px; line-height: 1; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #E59A7F"><svg aria-hidden="true" width="18" height="18" style="display: block; flex: 0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg><span style="display: block; line-height: 1; padding-top: 1px">RÉSUMÉ</span></span><span style="flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere">下載履歷 PDF</span><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'DM Mono', monospace; font-size: 16px" class="ar ar-ne">↗</span></a></li></ul>
-</div>
+<section id="earlier" class="sec">
+<div class="wrap">
+<div class="sec-hd"><h2 class="h2">早期作品</h2><p class="note">2018 – 2019，設計公司的客戶專案</p></div>
+<div class="early"><article class="early-card">
+<img src="img/403a1b5a878fa37ce48402b13b3dc2fe.png" alt="國語小舖網站在電腦、平板、手機上的畫面" onClick="{{openZoom}}" title="{{tz.zoom}}" loading="lazy">
+<p class="date"><b>2019</b>RWD 網站・會員系統</p>
+<h3 class="h4">國語日報・國語小舖 訂閱網站</h3>
+<p>刊物讀者是學生，實際下單的是老師和家長，所以元件以易用為先：大輸入框、醒目按鈕。也從這個專案開始建立元件化的設計方式。</p>
+</article><article class="early-card">
+<img src="img/1e5379076a3847fceb613e754d7bac29.png" alt="台灣網際網路協會官網主視覺" onClick="{{openZoom}}" title="{{tz.zoom}}" loading="lazy">
+<p class="date"><b>2019</b>RWD 網站改版</p>
+<h3 class="h4">台灣網際網路協會 官網改版</h3>
+<p>內容以條文、法規等長篇文字為主，設計重點放在閱讀性，以深藍為主色，建立沉穩、有公信力的協會形象。</p>
+</article><article class="early-card">
+<img src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="勝博殿餐飲 App 改版主視覺" onClick="{{openZoom}}" title="{{tz.zoom}}" loading="lazy" style="object-position: left center">
+<p class="date"><b>2018</b>App 設計</p>
+<h3 class="h4">勝博殿 Saboten 餐飲 App 改版</h3>
+<p>與品牌、行銷公司、App 廠商四方協作，設計集點、贈品兌換等會員功能。第一次做 App 從零自學，之後也為公司導入新的設計軟體與流程。</p>
+</article></div>
 </div>
 </section>
+
+<section id="process" class="sec">
+<div class="wrap">
+<div class="sec-hd"><h2 class="h2">我怎麼設計</h2></div>
+<ul class="how"><li class="how-card how-orange"><svg viewBox="0 0 40 40" class="sh sh-orange"><circle cx="20" cy="20" r="18"/></svg><h3 class="h4">先把所有情境攤開</h3><p>畫新的 mockup 前，我會先在 production 走一遍，把主流程和例外都列出來，像是手機號重複、尚未驗證、帳號被鎖。這些情況都先想好，後面才不容易需要整個重改。</p></li><li class="how-card how-blue"><svg viewBox="0 0 40 40" class="sh sh-blue"><path d="M2 30a18 18 0 0 1 36 0z"/></svg><h3 class="h4">依用戶在這一頁的目標決定行為</h3><p>在註冊和登入都有「手機／帳號」兩個 tab，但切換規則我刻意做得不一樣：註冊是想盡快完成，因此共用的欄位切換時會連動；登入是兩組不同的憑證，所以必須各自記住、不互相影響。</p></li><li class="how-card how-yellow"><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg><h3 class="h4">好用和安全一起想</h3><p>錯誤訊息要寫到用戶看得懂，但不能讓人從訊息判斷帳號存不存在。帳號找回流程裡，沒註冊的手機一樣會進到 OTP 頁，但是不會寄出驗證碼；一般用戶察覺不到差別，想試探的人也問不出結果。</p></li><li class="how-card how-green"><svg viewBox="0 0 40 40" class="sh sh-green"><rect x="4" y="10" width="32" height="20" rx="10"/></svg><h3 class="h4">規則先統一，差異再標清楚</h3><p>三個品牌、三個市場先訂出共用的規則，各品牌特有的再另外標。mockup 上我會用「新增」「修改」標出和 production 不同的地方，工程師知道要改哪裡，QA 也知道要如何測試。</p></li></ul>
+</div>
+</section>
+
+<section id="career" class="sec">
+<div class="wrap two">
+<h2 class="h2">經歷</h2>
+<ol class="career"><li><span class="yr">2024.03 – 2026.09</span><span class="what"><b>Product Designer｜彼爾科技有限公司</b><span class="sub">B2C 線上平台，三品牌、三市場；Onboarding squad 主要 UI/UX 設計師，負責註冊、登入與帳號找回；2026.09 因公司解散離職</span></span></li><li><span class="yr">2021.06 – 2024.02</span><span class="what"><b>UI/UX Designer｜堯晉科技有限公司</b><span class="sub">B2B 內部系統：集團三家公司共用的採購、收貨與請款系統；負責 UI/UX、Design System 與前端開發</span></span></li><li><span class="yr">2020.05 – 2021.05</span><span class="what"><b>網頁設計工程師｜追日潤股份有限公司</b><span class="sub">以 React 與 Chakra UI 開發內部工具介面</span></span></li><li><span class="yr">2019.06 – 2020.03</span><span class="what"><b>日本大阪・日語進修（JLPT N2）</b></span></li><li><span class="yr">2017.02 – 2019.06</span><span class="what"><b>UI/UX 網頁設計師｜傑立資訊事業有限公司</b><span class="sub">設計 30 個以上 RWD 網站、3 個以上 App 與 5 個以上網站改版</span></span></li><li><span class="yr">2016.08 – 2016.12</span><span class="what"><b>UI/UX 設計培訓｜資策會</b></span></li><li><span class="yr">2015.02 – 2016.05</span><span class="what"><b>行銷美編助理｜立展資訊科技股份有限公司（Apple Premium Reseller）</b></span></li><li><span class="yr">2010 – 2014</span><span class="what"><b>輔仁大學 景觀設計系</b></span></li></ol>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="c-card">
+<div class="c-in">
+<div class="c-txt"><h2 class="c-h">一起讓下一個產品<br>順利上線吧。</h2><p>正在尋找產品設計相關職缺，歡迎來信聊聊。</p></div>
+<ul class="c-rows"><li><a href="mailto:heather45681@gmail.com"><span class="lab">Email</span><span class="val">heather45681@gmail.com</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a></li><li><a href="https://www.linkedin.com/in/heather45681/" target="_blank" rel="noopener"><span class="lab">LinkedIn</span><span class="val">linkedin.com/in/heather45681</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></li><li><a href="https://drive.google.com/file/d/1tnToqKCTv_Ke2XTYoaLnVYg7BVWP9fC0/view?usp=drive_link" target="_blank" rel="noopener"><span class="lab">PDF</span><span class="val">下載履歷 PDF</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></li></ul>
+</div>
+<div class="c-shapes" aria-hidden="true"><svg viewBox="0 0 40 40" class="sh sh-orange"><circle cx="20" cy="20" r="18"/></svg><svg viewBox="0 0 40 40" class="sh sh-blue"><path d="M2 30a18 18 0 0 1 36 0z"/></svg><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg><svg viewBox="0 0 40 40" class="sh sh-green"><rect x="4" y="10" width="32" height="20" rx="10"/></svg><svg viewBox="0 0 40 40" class="sh sh-pink"><circle cx="20" cy="20" r="18"/></svg></div>
+</div>
+</section>
+</main>
 </sc-if>
 
 <sc-if value="{{isEn}}" hint-placeholder-val="{{ false }}">
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">PRODUCT DESIGNER — TAIPEI · <span style="white-space: nowrap">OPEN TO REMOTE (GMT+8)</span></p>
-<h1 class="hero-title" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 68px; line-height: 1.15; letter-spacing: 0.01em">From rules to screens,<br>I see products through to launch.</h1>
-<p style="margin: 0; max-width: 560px; font-size: 17px; color: #3C403E">Ten years in design, eight of them focused on UI/UX, with hands-on work across user flows, specs, Design Systems, front-end development and UAT. Most recently I led sign-up, login and account recovery for three brands in three markets. I think through the exceptions before I draw, so the product launches smoothly.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px">
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#Figma</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#App &amp; Web</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#B2C &amp; B2B</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#Cross-functional</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#AI workflows</span>
-<span style="padding: 4px 14px; border: 1px solid #C9C3B4; border-radius: 999px">#ZH・EN・JA</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a href="https://drive.google.com/file/d/148EFTsk6rUbsjEoALWY6wrKdYOMi_BtY/view?usp=drive_link" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 22px; background: #A8482F; color: #FFFFFF; border-radius: 999px; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Download résumé (PDF) <span aria-hidden="true" class="ar ar-ne">↗</span></a>
-<a href="#works" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 22px; border: 1px solid #1F2427; color: #1F2427; border-radius: 999px; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">See the work <span aria-hidden="true">↓</span></a>
+<main>
+<section id="top" class="hero">
+<div class="wrap hero-in">
+<div class="hero-meta"><span class="stamp"><b>Product Designer</b><span>Taipei</span></span><span class="stamp stamp-o"><span class="live" aria-hidden="true"></span>Open to remote (GMT+8)</span></div>
+<p class="giant" aria-hidden="true">F<span class="idot">ı<i class="d d1"></i></span>f<span class="idot">ı<i class="d d2"></i></span> <span class="nowrap">L<span class="e-sh">e</span>e<i class="d d3"></i></span></p>
+<div class="hero-grid">
+<h1 class="h1">From rules to screens,<br>I see products through to launch.</h1>
+<div class="hero-side">
+<p class="lead">Ten years in design, eight of them focused on UI/UX, with hands-on work across user flows, specs, Design Systems, front-end development and UAT. Most recently I led sign-up, login and account recovery for three brands in three markets. I think through the exceptions before I draw, so the product launches smoothly.</p>
+<ul class="chips"><li>Figma</li><li>App + Web</li><li>B2C + B2B</li><li>Cross-functional</li><li>AI workflows</li><li>ZH・EN・JA</li></ul>
+<div class="acts"><a class="btn btn-dark" href="https://drive.google.com/file/d/148EFTsk6rUbsjEoALWY6wrKdYOMi_BtY/view?usp=drive_link" target="_blank" rel="noopener"><span>Download résumé (PDF)</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a><a class="btn btn-light" href="#works"><span>See the work</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 5v10M6 11l4 4 4-4"/></svg></span></a></div>
 </div>
 </div>
-<div class="hide-sp" style="flex: 0 0 auto; display: flex; gap: 24px; align-items: flex-start; padding-top: 8px">
-<span class="vt-en" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; letter-spacing: 0.2em">Edge cases</span>
-<span class="vt-en" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; letter-spacing: 0.2em; color: #A8482F; margin-top: 48px">Multi-market rules</span>
-<span class="vt-en" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; letter-spacing: 0.2em; margin-top: 96px">Launch quality</span>
 </div>
+<div class="floaters" aria-hidden="true">
+<span class="fl fl1"><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg></span><span class="fl fl2"><svg viewBox="0 0 40 40" class="sh sh-pink"><path d="M2 30a18 18 0 0 1 36 0z"/></svg></span><span class="fl fl3"><svg viewBox="0 0 40 40" class="sh sh-blue"><rect x="4" y="10" width="32" height="20" rx="10"/></svg></span><span class="fl fl4"><svg viewBox="0 0 40 40" class="sh sh-green"><circle cx="20" cy="20" r="18"/></svg></span><span class="fl fl5"><svg viewBox="0 0 40 40" class="sh sh-orange"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg></span>
+</div>
+<ul class="stickers" aria-hidden="true"><li class="stk stk1">Edge cases</li><li class="stk stk2">Multi-market rules</li><li class="stk stk3">Launch quality</li></ul>
 </section>
 
-<div aria-hidden="true" style="border-top: 1px solid #1F2427; border-bottom: 1px solid #1F2427; padding: 14px 0; overflow: hidden; white-space: nowrap; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; letter-spacing: 0.08em"><div class="mq-track"><span style="padding-right: 0">Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — </span><span style="padding-right: 0">Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — Bridging design, engineering &amp; markets — 設計 × 工程 × 市場 — From rules to screens to launch — 規則 × 畫面 × 上線 — </span></div></div>
-
-<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">About|</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500">About me</h2>
-</div>
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
-<p style="margin: 0; font-size: 17px">What I find most rewarding is a launch that goes smoothly, with no one staying late to fix it. After the team reorganized into squads in late 2025, I became the lead UI/UX designer on the onboarding squad, owning sign-up, login and account recovery for three brands across three markets and three languages: mockups, reviewing acceptance criteria, leading UI/UX checks in UAT. Before my team adopted AI, I was already testing an AI-assisted spec review workflow on my own.</p>
-<div class="st" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #C9C3B4; border: 1px solid #C9C3B4">
-<div style="background: #F3F0E8; padding: 28px clamp(10px, 3vw, 20px); min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; white-space: nowrap">10</span><span style="font-size: 13px; color: #5E625F">years in design</span></div>
-<div style="background: #F3F0E8; padding: 28px clamp(10px, 3vw, 20px); min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; white-space: nowrap">3×3</span><span style="font-size: 13px; color: #5E625F">brands × markets</span></div>
-<div style="background: #F3F0E8; padding: 28px clamp(10px, 3vw, 20px); min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; white-space: nowrap">+18.6%</span><span style="font-size: 13px; color: #5E625F">daily sign-up submits<span class="st-x"> (control +11.8%)</span></span></div>
+<section id="about" class="sec">
+<div class="wrap two">
+<h2 class="h2">About me</h2>
+<div class="col">
+<p class="lead">What I find most rewarding is a launch that goes smoothly, with no one staying late to fix it. After the team reorganized into squads in late 2025, I became the lead UI/UX designer on the onboarding squad, owning sign-up, login and account recovery for three brands across three markets and three languages: mockups, reviewing acceptance criteria, leading UI/UX checks in UAT. Before my team adopted AI, I was already testing an AI-assisted spec review workflow on my own.</p>
+<ul class="stats"><li class="stat stat-orange stat-circle"><b>10</b><span>years in design</span></li><li class="stat stat-blue stat-squircle"><b>3×3</b><span>brands × markets</span></li><li class="stat stat-green stat-pill"><b>+18.6%</b><span>daily sign-up submits<em>control +11.8%</em></span></li></ul>
 </div>
 </div>
 </section>
 
-<section id="works" style="background: #1F2427; color: #F3F0E8; padding: 112px 0">
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 64px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #E59A7F">Works|</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500">Selected work</h2>
+<section id="works" class="sec works">
+<div class="wrap">
+<div class="sec-hd"><h2 class="h2">Selected work</h2><p class="note">All screens anonymized</p></div>
+<div class="cases"><article class="case case-orange">
+<a class="case-img" href="work01.html" tabindex="-1"><img src="img/5a12622855edc63d02846815d123024b.png" alt="Sign-up before and after: one long form before, separate username and mobile sign-up after" loading="eager"></a>
+<div class="case-txt">
+<p class="date"><span class="dot" aria-hidden="true"></span>2025.12 – 2026.09</p>
+<p class="kicker">Onboarding redesign across three brands</p>
+<h3 class="h3">Three brands, three rule sets, one standard</h3>
+<p>The brief was one line: "add mobile sign-up." It ended up reshaping sign-up and login across three brands.</p>
+<ul class="nums"><li><b>+18.6%</b><span>daily sign-up submits (control +11.8%)</span></li><li><b>−19%</b><span>repeat submits per user (control +9%)</span></li></ul>
+<ul class="chips"><li>Sign-up &amp; login</li><li>Account recovery</li><li>Multi-language UI</li><li>UAT</li></ul>
+<div class="acts"><a class="btn btn-dark" href="work01.html"><span>See the sign-up case</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a><a class="btn btn-light" href="https://fifilee-design.com/prototype.html?lang=en" target="_blank" rel="noopener"><span>Try the prototype</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></div>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: calc(40px * 1.9); color: #B9BDB8">All screens anonymized</p>
-</div>
+</article><article class="case case-blue rev">
+<a class="case-img" href="work02.html" tabindex="-1"><img src="img/95342b3393697c6834d4032bd18d7de5.png" alt="The same procurement system in three brand themes, with Figma library buttons, checkboxes, switches, a modal and status badges" loading="lazy"></a>
+<div class="case-txt">
+<p class="date"><span class="dot" aria-hidden="true"></span>2021.06 – 2024.02</p>
+<p class="kicker">Procurement system &amp; Design System</p>
+<h3 class="h3">One system, three companies, each in its own brand</h3>
+<p>A system built for one company had to serve three. I built a themable Design System with a component library that maps to code, and took over front-end development.</p>
 
-<article style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; border-top: 1px solid #4A504D; padding-top: 48px">
-<a class="cimg" href="work01.html" tabindex="-1"><img src="img/5a12622855edc63d02846815d123024b.png" alt="Sign-up before and after: one long form before, separate username and mobile sign-up after" style="flex: 1 1 480px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block"></a>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; gap: 20px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #E59A7F">01</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #B9BDB8">2025.12 – 2026.09</span></div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; line-height: 1.3">Three brands, three rule sets, one standard</h3>
-<p style="margin: -4px 0 0; font-family: 'Noto Sans TC', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #B9BDB8">Onboarding redesign across three brands</p>
-<p style="margin: 0; color: #D6D3CA">The brief was one line: "add mobile sign-up." It ended up reshaping sign-up and login across three brands.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; padding: 20px 0; border-top: 1px solid #4A504D; border-bottom: 1px solid #4A504D">
-<div style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1">+18.6%</span><span style="font-size: 12px; color: #B9BDB8">daily sign-up submits (control +11.8%)</span></div>
-<div style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1">−19%</span><span style="font-size: 12px; color: #B9BDB8">repeat submits per user (control +9%)</span></div>
+<ul class="chips"><li>Design System</li><li>B2B internal tool</li><li>Front-end</li></ul>
+<div class="acts"><a class="btn btn-dark" href="work02.html"><span>See the Design System case</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a></div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#Sign-up &amp; login　#Account recovery　#Multi-language UI　#UAT</p>
-<div style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 12px"><a href="work01.html" style="color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">See the sign-up case <span class="ar ar-r">→</span></a><a href="https://fifilee-design.com/prototype.html?lang=en" target="_blank" rel="noopener" style="color: #1F2427; background: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">TRY THE PROTOTYPE <span class="ar ar-ne">↗</span></a></div>
-</div>
-</article>
+</article><article class="case case-green">
+<a class="case-img" href="work03.html" tabindex="-1"><img src="img/ae63ed4d86440ceaf4572afe22014b19.png" alt="Decision library table tagged by brand, market, platform, module and status, redrawn without company data" loading="lazy"></a>
+<div class="case-txt">
+<p class="date"><span class="dot" aria-hidden="true"></span>2026.07 – 2026.09</p>
+<p class="kicker">An AI-assisted design decision library</p>
+<h3 class="h3">Letting AI catch contradictions in specs before launch</h3>
+<p>After answering the same rule questions again and again, I built myself a decision library that answers them.</p>
 
-<article style="display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center; border-top: 1px solid #4A504D; padding-top: 48px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #E59A7F">02</span>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; line-height: 1.3">One system, three companies, each in its own brand</h3>
-<p style="margin: -4px 0 0; font-family: 'Noto Sans TC', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #B9BDB8">Procurement system &amp; Design System | 2021.06 – 2024.02</p>
-<p style="margin: 0; color: #D6D3CA">A system built for one company had to serve three. I built a themable Design System with a component library that maps to code, and took over front-end development.</p>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#Design System　#B2B internal tool　#Front-end</p>
-<a href="work02.html" style="align-self: flex-start; color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">See the Design System case <span class="ar ar-r">→</span></a>
+<ul class="chips"><li>Workflow systems</li><li>AI workflows</li><li>Spec management</li></ul>
+<div class="acts"><a class="btn btn-dark" href="work03.html"><span>See the AI library case</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a></div>
 </div>
-<a class="cimg" href="work02.html" tabindex="-1"><img src="img/95342b3393697c6834d4032bd18d7de5.png" alt="The same procurement system in three brand themes, with Figma library buttons, checkboxes, switches, a modal and status badges" style="flex: 1 1 480px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block"></a>
+</article></div>
+<article class="side">
+<a class="side-img" href="side-project.html?lang=en" tabindex="-1"><img src="img/og-check.png" alt="Website UX Health Check: a URL bar, PageSpeed scores and one finding" width="1200" height="630" loading="lazy"></a>
+<div class="side-txt">
+<p class="badge">Side Project</p>
+<h3 class="h3">Website UX Health Check</h3>
+<p>Paste a URL and get a one-minute check on speed, accessibility, copy and forms</p>
+<ul class="chips"><li>Solo project</li><li>AI-assisted</li><li>Live</li></ul>
+<div class="acts"><a class="btn btn-dark" href="side-project.html?lang=en"><span>Read more</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a><a class="btn btn-light" href="check.html?lang=en&amp;from=portfolio" target="_blank" rel="noopener"><span>Try the tool</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></div>
+</div>
+<svg viewBox="0 0 40 40" class="side-star sh sh-orange"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg>
 </article>
-
-<article style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; border-top: 1px solid #4A504D; padding-top: 48px">
-<a class="cimg" href="work03.html" tabindex="-1"><img src="img/ae63ed4d86440ceaf4572afe22014b19.png" alt="Decision library table tagged by brand, market, platform, module and status, redrawn without company data" style="flex: 1 1 480px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block"></a>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #E59A7F">03</span>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; line-height: 1.3">Letting AI catch contradictions in specs before launch</h3>
-<p style="margin: -4px 0 0; font-family: 'Noto Sans TC', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: #B9BDB8">An AI-assisted design decision library | 2026.07 – 2026.09</p>
-<p style="margin: 0; color: #D6D3CA">After answering the same rule questions again and again, I built myself a decision library that answers them.</p>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#Workflow systems　#AI workflows　#Spec management</p>
-<a href="work03.html" style="align-self: flex-start; color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.12em; padding: 10px 22px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">See the AI library case <span class="ar ar-r">→</span></a>
-</div>
-</article>
-<div style="margin-top: 8px; border-top: 1px solid #4A504D; padding-top: 56px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #E59A7F">Side Project|</p>
-<article style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; background: #2A3033; border: 1px solid #4A504D; border-radius: 12px; padding: 24px">
-<a class="cimg" href="side-project.html?lang=en" tabindex="-1"><img src="img/og-check.png" alt="Website UX Health Check: a URL bar, PageSpeed scores and one finding" width="1200" height="630" loading="lazy" style="flex: 0 1 300px; min-width: 0; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 8px; display: block"></a>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; line-height: 1.45">Website UX Health Check｜Side Project</h3>
-<p style="margin: 0; font-size: 15px; color: #D6D3CA">Paste a URL and get a one-minute check on speed, accessibility, copy and forms</p>
-<p style="margin: 0; font-size: 13px; color: #B9BDB8">#Solo project　#AI-assisted　#Live</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
-<a href="side-project.html?lang=en" style="color: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; padding: 8px 18px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">Read more <span class="ar ar-r">→</span></a>
-<a href="check.html?lang=en&amp;from=portfolio" target="_blank" rel="noopener" style="color: #1F2427; background: #F3F0E8; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; padding: 8px 18px; border: 1px solid #F3F0E8; border-radius: 999px; text-decoration: none">Try the tool <span class="ar ar-ne">↗</span></a>
-</div>
-</div>
-</article>
-</div>
 </div>
 </section>
 
-<div style="background: #FBF9F4"><section id="earlier" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">Earlier works|</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500">Earlier work</h2>
-<p style="margin: 0; font-size: 14px; color: #5E625F">2018 – 2019, agency client projects</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 32px">
-<article style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/403a1b5a878fa37ce48402b13b3dc2fe.png" alt="Mandarin Daily News shop on desktop, tablet and phone" onClick="{{openZoom}}" title="{{tz.zoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; background: #FBF9F4">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #A8482F">2019｜RWD SITE・MEMBERSHIP</span>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; line-height: 1.3">Mandarin Daily News subscription shop</h3>
-<p style="margin: 0; font-size: 14px; color: #3C403E">Readers are children, but buyers are teachers and parents, so every component put ease of use first: large inputs, clear buttons. It was also where I started designing with reusable components.</p>
-</article>
-<article style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/1e5379076a3847fceb613e754d7bac29.png" alt="Taiwan Internet Association website key visual" onClick="{{openZoom}}" title="{{tz.zoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #A8482F">2019｜WEBSITE REDESIGN</span>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; line-height: 1.3">Taiwan Internet Association website</h3>
-<p style="margin: 0; font-size: 14px; color: #3C403E">Mostly long regulatory text, so readability led the design, with a deep-blue palette for a calm, credible identity.</p>
-</article>
-<article style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="Saboten restaurant app redesign key visual" onClick="{{openZoom}}" title="{{tz.zoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left center; border-radius: 4px; display: block">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #A8482F">2018｜APP DESIGN</span>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; line-height: 1.3">Saboten restaurant app redesign</h3>
-<p style="margin: 0; font-size: 14px; color: #3C403E">Worked across four parties (the brand, a marketing agency, the app vendor and our studio) on loyalty points and reward redemption. My first app, self-taught from scratch; it later led me to bring new design tools and workflow into the studio.</p>
-</article>
-</div>
-</section></div>
-
-<section id="process" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; align-self: flex-start">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">Approach|</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500">How I design</h2>
-</div>
-<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 48px"><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">01</span><h3 style="margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500">Lay out every scenario first</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">Before drawing a new mockup, I walk through production and list the main path and the exceptions, such as a mobile number already in use, an unverified account or a locked account. Working these out early means fewer full redesigns later.</p></li><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">02</span><h3 style="margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500">Let the user's goal on the page decide the behavior</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">Sign-up and login both have Mobile and Username tabs, but I deliberately gave them different switching rules. Sign-up is about finishing fast, so shared fields carry over when you switch; login holds two different sets of credentials, so each tab remembers its own and they don't interfere.</p></li><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">03</span><h3 style="margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500">Design for ease and security together</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">Error messages should make sense to users without letting anyone tell whether an account exists. In account recovery, an unregistered number still reaches the OTP page, but no code is sent. Real users don't notice a difference, and anyone probing learns nothing.</p></li><li style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #C9C3B4"><span style="width: 44px; height: 44px; border: 1px solid #C9C3B4; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">04</span><h3 style="margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500">Unify the rules, then mark the differences</h3><p style="margin: 0; font-size: 14px; line-height: 1.9; color: #3C403E">Across three brands and three markets, we first set the shared rules, then marked what's brand-specific. On mockups I tag what's new and what's changed against production, so engineers know what to change and QA knows how to test it.</p></li></ol>
-</section>
-
-<div style="background: #FBF9F4"><section id="career" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #A8482F">Career|</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500">Experience</h2>
-</div>
-<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid #C9C3B4">
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2024.03 – 2026.09</span><span style="flex: 1 1 300px">Product Designer, CXC STUDIO<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">B2C online platform, three brands in three markets. Lead UI/UX designer on the onboarding squad: sign-up, login and account recovery. Left in 2026.09 when the company closed.</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2021.06 – 2024.02</span><span style="flex: 1 1 300px">UI/UX Designer, YJ Tech<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">B2B internal tool: one purchasing, receiving and claims system shared by three companies. Owned UI/UX, the Design System and the front-end build.</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2020.05 – 2021.05</span><span style="flex: 1 1 300px">Web Design Engineer, SL LINK CO., LTD.<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">Built internal tool UI with React and Chakra UI.</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2019.06 – 2020.03</span><span style="flex: 1 1 300px">Japanese studies in Osaka (JLPT N2)</span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2017.02 – 2019.06</span><span style="flex: 1 1 300px">UI/UX Web Designer, Julyinfo<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.7; color: #5E625F">Designed 30+ responsive websites, 3+ apps and 5+ site redesigns.</span></span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2016.08 – 2016.12</span><span style="flex: 1 1 300px">UI/UX design training, III (Institute for Information Industry)</span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2015.02 – 2016.05</span><span style="flex: 1 1 300px">Marketing Design Assistant, iStore (Apple Premium Reseller)</span></li>
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid #C9C3B4"><span style="flex: 0 0 170px; font-family: 'DM Mono', monospace; font-size: 13px; color: #5E625F">2010 – 2014</span><span style="flex: 1 1 300px">B.A. Landscape Architecture, Fu Jen Catholic University</span></li>
-</ol>
-</section></div>
-
-<section id="contact" style="background: #FBF9F4; padding: 0 24px 24px">
-<div class="c-card" style="max-width: 1392px; margin: 0 auto; background: #1F2427; color: #F3F0E8; border-radius: 12px; padding: 104px 72px">
-<div style="max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-end">
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #E59A7F">Contact|</p>
-<h2 class="c-h-en" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 500; line-height: 1.2; color: #F3F0E8">Let's ship the next one<br>together.</h2>
-<p style="margin: 0; font-size: 15px; color: #B9BDB8">Open to product design roles. I would love to hear from you.</p>
-</div>
-<ul style="flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid #4A504D"><li style="border-bottom: 1px solid #4A504D"><a class="c-row" href="mailto:heather45681@gmail.com" style="display: flex; align-items: center; gap: 24px; padding: 22px 0; color: #F3F0E8; text-decoration: none"><span class="c-lab" style="flex: 0 0 120px; display: inline-flex; align-items: center; gap: 10px; line-height: 1; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #E59A7F"><svg aria-hidden="true" width="18" height="18" style="display: block; flex: 0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg><span style="display: block; line-height: 1; padding-top: 1px">EMAIL</span></span><span style="flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere">heather45681@gmail.com</span><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'DM Mono', monospace; font-size: 16px" class="ar ar-r">→</span></a></li><li style="border-bottom: 1px solid #4A504D"><a class="c-row" href="https://www.linkedin.com/in/heather45681/" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 24px; padding: 22px 0; color: #F3F0E8; text-decoration: none"><span class="c-lab" style="flex: 0 0 120px; display: inline-flex; align-items: center; gap: 10px; line-height: 1; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #E59A7F"><svg aria-hidden="true" width="18" height="18" style="display: block; flex: 0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 10.5V17"></path><path d="M8 7.25v.01"></path><path d="M12 17v-6.5"></path><path d="M12 13.5c0-1.7 1.2-3 2.75-3S17 11.6 17 13.3V17"></path></svg><span style="display: block; line-height: 1; padding-top: 1px">LINKEDIN</span></span><span style="flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere">linkedin.com/in/heather45681</span><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'DM Mono', monospace; font-size: 16px" class="ar ar-ne">↗</span></a></li><li style="border-bottom: 1px solid #4A504D"><a class="c-row" href="https://drive.google.com/file/d/148EFTsk6rUbsjEoALWY6wrKdYOMi_BtY/view?usp=drive_link" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 24px; padding: 22px 0; color: #F3F0E8; text-decoration: none"><span class="c-lab" style="flex: 0 0 120px; display: inline-flex; align-items: center; gap: 10px; line-height: 1; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #E59A7F"><svg aria-hidden="true" width="18" height="18" style="display: block; flex: 0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg><span style="display: block; line-height: 1; padding-top: 1px">RÉSUMÉ</span></span><span style="flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere">Download résumé (PDF)</span><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'DM Mono', monospace; font-size: 16px" class="ar ar-ne">↗</span></a></li></ul>
-</div>
+<section id="earlier" class="sec">
+<div class="wrap">
+<div class="sec-hd"><h2 class="h2">Earlier work</h2><p class="note">2018 – 2019, agency client projects</p></div>
+<div class="early"><article class="early-card">
+<img src="img/403a1b5a878fa37ce48402b13b3dc2fe.png" alt="Mandarin Daily News shop on desktop, tablet and phone" onClick="{{openZoom}}" title="{{tz.zoom}}" loading="lazy">
+<p class="date"><b>2019</b>Responsive site, membership</p>
+<h3 class="h4">Mandarin Daily News subscription shop</h3>
+<p>Readers are children, but buyers are teachers and parents, so every component put ease of use first: large inputs, clear buttons. It was also where I started designing with reusable components.</p>
+</article><article class="early-card">
+<img src="img/1e5379076a3847fceb613e754d7bac29.png" alt="Taiwan Internet Association website key visual" onClick="{{openZoom}}" title="{{tz.zoom}}" loading="lazy">
+<p class="date"><b>2019</b>Website redesign</p>
+<h3 class="h4">Taiwan Internet Association website</h3>
+<p>Mostly long regulatory text, so readability led the design, with a deep-blue palette for a calm, credible identity.</p>
+</article><article class="early-card">
+<img src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="Saboten restaurant app redesign key visual" onClick="{{openZoom}}" title="{{tz.zoom}}" loading="lazy" style="object-position: left center">
+<p class="date"><b>2018</b>App design</p>
+<h3 class="h4">Saboten restaurant app redesign</h3>
+<p>Worked across four parties (the brand, a marketing agency, the app vendor and our studio) on loyalty points and reward redemption. My first app, self-taught from scratch; it later led me to bring new design tools and workflow into the studio.</p>
+</article></div>
 </div>
 </section>
+
+<section id="process" class="sec">
+<div class="wrap">
+<div class="sec-hd"><h2 class="h2">How I design</h2></div>
+<ul class="how"><li class="how-card how-orange"><svg viewBox="0 0 40 40" class="sh sh-orange"><circle cx="20" cy="20" r="18"/></svg><h3 class="h4">Lay out every scenario first</h3><p>Before drawing a new mockup, I walk through production and list the main path and the exceptions, such as a mobile number already in use, an unverified account or a locked account. Working these out early means fewer full redesigns later.</p></li><li class="how-card how-blue"><svg viewBox="0 0 40 40" class="sh sh-blue"><path d="M2 30a18 18 0 0 1 36 0z"/></svg><h3 class="h4">Let the user's goal on the page decide the behavior</h3><p>Sign-up and login both have Mobile and Username tabs, but I deliberately gave them different switching rules. Sign-up is about finishing fast, so shared fields carry over when you switch; login holds two different sets of credentials, so each tab remembers its own and they don't interfere.</p></li><li class="how-card how-yellow"><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg><h3 class="h4">Design for ease and security together</h3><p>Error messages should make sense to users without letting anyone tell whether an account exists. In account recovery, an unregistered number still reaches the OTP page, but no code is sent. Real users don't notice a difference, and anyone probing learns nothing.</p></li><li class="how-card how-green"><svg viewBox="0 0 40 40" class="sh sh-green"><rect x="4" y="10" width="32" height="20" rx="10"/></svg><h3 class="h4">Unify the rules, then mark the differences</h3><p>Across three brands and three markets, we first set the shared rules, then marked what's brand-specific. On mockups I tag what's new and what's changed against production, so engineers know what to change and QA knows how to test it.</p></li></ul>
+</div>
+</section>
+
+<section id="career" class="sec">
+<div class="wrap two">
+<h2 class="h2">Experience</h2>
+<ol class="career"><li><span class="yr">2024.03 – 2026.09</span><span class="what"><b>Product Designer, CXC STUDIO</b><span class="sub">B2C online platform, three brands in three markets. Lead UI/UX designer on the onboarding squad: sign-up, login and account recovery. Left in 2026.09 when the company closed.</span></span></li><li><span class="yr">2021.06 – 2024.02</span><span class="what"><b>UI/UX Designer, YJ Tech</b><span class="sub">B2B internal tool: one purchasing, receiving and claims system shared by three companies. Owned UI/UX, the Design System and the front-end build.</span></span></li><li><span class="yr">2020.05 – 2021.05</span><span class="what"><b>Web Design Engineer, SL LINK CO., LTD.</b><span class="sub">Built internal tool UI with React and Chakra UI.</span></span></li><li><span class="yr">2019.06 – 2020.03</span><span class="what"><b>Japanese studies in Osaka (JLPT N2)</b></span></li><li><span class="yr">2017.02 – 2019.06</span><span class="what"><b>UI/UX Web Designer, Julyinfo</b><span class="sub">Designed 30+ responsive websites, 3+ apps and 5+ site redesigns.</span></span></li><li><span class="yr">2016.08 – 2016.12</span><span class="what"><b>UI/UX design training, III (Institute for Information Industry)</b></span></li><li><span class="yr">2015.02 – 2016.05</span><span class="what"><b>Marketing Design Assistant, iStore (Apple Premium Reseller)</b></span></li><li><span class="yr">2010 – 2014</span><span class="what"><b>B.A. Landscape Architecture, Fu Jen Catholic University</b></span></li></ol>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="c-card">
+<div class="c-in">
+<div class="c-txt"><h2 class="c-h">Let's ship the next one<br>together.</h2><p>Open to product design roles. I would love to hear from you.</p></div>
+<ul class="c-rows"><li><a href="mailto:heather45681@gmail.com"><span class="lab">Email</span><span class="val">heather45681@gmail.com</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4"/></svg></span></a></li><li><a href="https://www.linkedin.com/in/heather45681/" target="_blank" rel="noopener"><span class="lab">LinkedIn</span><span class="val">linkedin.com/in/heather45681</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></li><li><a href="https://drive.google.com/file/d/148EFTsk6rUbsjEoALWY6wrKdYOMi_BtY/view?usp=drive_link" target="_blank" rel="noopener"><span class="lab">PDF</span><span class="val">Download résumé (PDF)</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M8 6h6v6"/></svg></span></a></li></ul>
+</div>
+<div class="c-shapes" aria-hidden="true"><svg viewBox="0 0 40 40" class="sh sh-orange"><circle cx="20" cy="20" r="18"/></svg><svg viewBox="0 0 40 40" class="sh sh-blue"><path d="M2 30a18 18 0 0 1 36 0z"/></svg><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg><svg viewBox="0 0 40 40" class="sh sh-green"><rect x="4" y="10" width="32" height="20" rx="10"/></svg><svg viewBox="0 0 40 40" class="sh sh-pink"><circle cx="20" cy="20" r="18"/></svg></div>
+</div>
+</section>
+</main>
 </sc-if>
 
-<div style="background: #FBF9F4"><footer style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'DM Mono', monospace; font-size: 12px; color: #5E625F">
+<footer class="ft">
 <span>© 2026 Fifi Lee</span>
-<a href="#top" style="color: #5E625F">{{t.top}}</a>
-</footer></div>
+<a href="#top">{{t.top}}</a>
+</footer>
 <sc-if value="{{zoomOpen}}">
-<div class="zm" role="dialog" aria-modal="true" aria-label="{{tz.zoom}}" onClick="{{closeZoom}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(31,36,39,.94); overflow: auto; display: flex; align-items: center; justify-content: center; padding: 56px 24px 32px; cursor: zoom-out">
-<img class="zm-img" src="{{zoomSrc}}" alt="{{zoomAlt}}" style="display: block; width: 100%; max-width: 1600px; height: auto; border-radius: 4px">
-<button type="button" onClick="{{closeZoom}}" aria-label="{{tz.close}}" style="position: fixed; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid #F3F0E8; background: rgba(31,36,39,.6); color: #F3F0E8; font-size: 18px; cursor: pointer">✕</button>
+<div class="zm" role="dialog" aria-modal="true" aria-label="{{tz.zoom}}" onClick="{{closeZoom}}">
+<img class="zm-img" src="{{zoomSrc}}" alt="{{zoomAlt}}">
+<button type="button" onClick="{{closeZoom}}" aria-label="{{tz.close}}">✕</button>
 </div>
 </sc-if>
 </div>
@@ -490,25 +596,26 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { lang: 'zh', menu: false, zoom: null };
-try { if (window.localStorage.getItem('fifi-lang') === 'en') this.state = { lang: 'en', menu: false, zoom: null }; } catch (e) {}
-try { window.addEventListener('storage', (ev) => { if (ev.key === 'fifi-lang') this.setState({ lang: ev.newValue === 'en' ? 'en' : 'zh' }); }); } catch (e) {}
+var still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.localStorage.getItem('fifi-still') === '1'; } catch (e) {}
+this.state = { lang: 'zh', menu: false, zoom: null, still: still };
+try { if (window.localStorage.getItem('fifi-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
+try { window.addEventListener('storage', (ev) => { if (ev.key === 'fifi-lang') this.setState({ lang: ev.newValue === 'en' ? 'en' : 'zh', still: this.state.still }); }); } catch (e) {}
 }
 renderVals() {
 var isZh = this.state.lang === 'zh';
-var base = 'min-height: 32px; padding: 4px 14px; border: 0; cursor: pointer; font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: 0.08em; ';
-var on = base + 'background: #1F2427; color: #F3F0E8;';
-var off = base + 'background: transparent; color: #1F2427;';
 var t = isZh
-? { about: '關於', works: '作品', process: '設計方式', career: '經歷', resume: '履歷 PDF', contact: '與我聯繫', contactSp: '與我聯繫', menu: '選單', top: '回到頂部 ↑' }
-: { about: 'About', works: 'Works', process: 'Approach', career: 'Career', resume: 'Résumé PDF', contact: 'Get in touch', contactSp: 'Contact', menu: 'Menu', top: 'Page Top ↑' };
+? { about: '關於', works: '作品', process: '設計方式', career: '經歷', resume: '履歷 PDF', contact: '與我聯繫', contactSp: '與我聯繫', menu: '選單', top: '回到頂部 ↑', motion: '動態' }
+: { about: 'About', works: 'Works', process: 'Approach', career: 'Career', resume: 'Résumé PDF', contact: 'Get in touch', contactSp: 'Contact', menu: 'Menu', top: 'Page Top ↑', motion: 'Motion' };
+var self = this;
 return {
+rootCls: 'pf' + (this.state.still ? ' still' : '') + (isZh ? ' zh' : ' en'),
+stillPressed: this.state.still ? 'false' : 'true',
+motionIcon: this.state.still ? 'M7 5l8 5-8 5z' : 'M6 5h3v10H6zM11 5h3v10h-3z',
+toggleMotion: () => { var s = !self.state.still; try { window.localStorage.setItem('fifi-still', s ? '1' : '0'); } catch (e) {} self.setState(Object.assign({}, self.state, { still: s })); },
 t: t,
 isZh: isZh,
 isEn: !isZh,
 resumeUrl: isZh ? 'https://drive.google.com/file/d/1tnToqKCTv_Ke2XTYoaLnVYg7BVWP9fC0/view?usp=drive_link' : 'https://drive.google.com/file/d/148EFTsk6rUbsjEoALWY6wrKdYOMi_BtY/view?usp=drive_link',
-zhStyle: isZh ? on : off,
-enStyle: isZh ? off : on,
 menuOpen: this.state.menu ? 'true' : 'false',
 navCls: this.state.menu ? 'nv open' : 'nv',
 menuIcon: this.state.menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
@@ -516,12 +623,12 @@ tz: isZh ? { zoom: '點一下放大', close: '關閉' } : { zoom: 'Click to enla
 zoomOpen: !!this.state.zoom,
 zoomSrc: this.state.zoom || '',
 zoomAlt: this.state.zoomAlt || '',
-openZoom: (ev) => { var el = ev && (ev.currentTarget || ev.target); var src = el && el.getAttribute ? el.getAttribute('src') : null; if (src) this.setState({ lang: this.state.lang, menu: false, zoom: src, zoomAlt: el.getAttribute('alt') || '' }); },
-closeZoom: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ lang: this.state.lang, menu: this.state.menu, zoom: null }); },
-toggleMenu: () => { this.setState({ lang: this.state.lang, menu: !this.state.menu }); },
-closeMenu: () => { if (this.state.menu) this.setState({ lang: this.state.lang, menu: false }); },
-setZh: () => { try { window.localStorage.setItem('fifi-lang', 'zh'); } catch (e) {} this.setState({ lang: 'zh', menu: this.state.menu }); },
-setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e) {} this.setState({ lang: 'en', menu: this.state.menu }); }
+openZoom: (ev) => { var el = ev && (ev.currentTarget || ev.target); var src = el && el.getAttribute ? el.getAttribute('src') : null; if (src) this.setState({ lang: this.state.lang, menu: false, zoom: src, zoomAlt: el.getAttribute('alt') || '', still: this.state.still }); },
+closeZoom: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ lang: this.state.lang, menu: this.state.menu, zoom: null, still: this.state.still }); },
+toggleMenu: () => { this.setState({ lang: this.state.lang, menu: !this.state.menu, still: this.state.still }); },
+closeMenu: () => { if (this.state.menu) this.setState({ lang: this.state.lang, menu: false, still: this.state.still }); },
+setZh: () => { try { window.localStorage.setItem('fifi-lang', 'zh'); } catch (e) {} this.setState({ lang: 'zh', menu: this.state.menu, still: this.state.still }); },
+setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e) {} this.setState({ lang: 'en', menu: this.state.menu, still: this.state.still }); }
 };
 }
 }
