@@ -223,7 +223,7 @@ img{max-width:100%}
 .hd-r{gap:10px}
 .motion .m-t{display:none}
 .hb{display:flex}.ct-sp{display:inline-flex;height:36px;padding:0 14px !important;font-size:13px}
-.nv{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 18px 20px;flex-direction:column;align-items:flex-start;gap:16px;box-shadow:0 16px 24px -20px rgba(0,0,0,.4)}
+.nv{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 18px 20px;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}
 .nv.open{display:flex}
 .lk{flex-direction:column;align-items:stretch;width:100%;gap:0}
 .lk a{padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line);font-size:15px}
@@ -599,7 +599,7 @@ super(props);
 var still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.localStorage.getItem('fifi-still') === '1'; } catch (e) {}
 this.state = { lang: 'zh', menu: false, zoom: null, still: still };
 try { if (window.localStorage.getItem('fifi-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
-try { window.addEventListener('storage', (ev) => { if (ev.key === 'fifi-lang') this.setState({ lang: ev.newValue === 'en' ? 'en' : 'zh', still: this.state.still }); }); } catch (e) {}
+try { window.addEventListener('storage', (ev) => { if (ev.key === 'fifi-lang') this.setState({ lang: ev.newValue === 'en' ? 'en' : 'zh', still: this.state.still, still: this.state.still }); }); } catch (e) {}
 }
 renderVals() {
 var isZh = this.state.lang === 'zh';
@@ -623,12 +623,12 @@ tz: isZh ? { zoom: '點一下放大', close: '關閉' } : { zoom: 'Click to enla
 zoomOpen: !!this.state.zoom,
 zoomSrc: this.state.zoom || '',
 zoomAlt: this.state.zoomAlt || '',
-openZoom: (ev) => { var el = ev && (ev.currentTarget || ev.target); var src = el && el.getAttribute ? el.getAttribute('src') : null; if (src) this.setState({ lang: this.state.lang, menu: false, zoom: src, zoomAlt: el.getAttribute('alt') || '', still: this.state.still }); },
-closeZoom: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ lang: this.state.lang, menu: this.state.menu, zoom: null, still: this.state.still }); },
-toggleMenu: () => { this.setState({ lang: this.state.lang, menu: !this.state.menu, still: this.state.still }); },
-closeMenu: () => { if (this.state.menu) this.setState({ lang: this.state.lang, menu: false, still: this.state.still }); },
-setZh: () => { try { window.localStorage.setItem('fifi-lang', 'zh'); } catch (e) {} this.setState({ lang: 'zh', menu: this.state.menu, still: this.state.still }); },
-setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e) {} this.setState({ lang: 'en', menu: this.state.menu, still: this.state.still }); }
+openZoom: (ev) => { var el = ev && (ev.currentTarget || ev.target); var src = el && el.getAttribute ? el.getAttribute('src') : null; if (src) this.setState({ lang: this.state.lang, menu: false, zoom: src, zoomAlt: el.getAttribute('alt') || '', still: this.state.still, still: this.state.still }); },
+closeZoom: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ lang: this.state.lang, menu: this.state.menu, zoom: null, still: this.state.still, still: this.state.still }); },
+toggleMenu: () => { this.setState({ lang: this.state.lang, menu: !this.state.menu, still: this.state.still, still: this.state.still }); },
+closeMenu: () => { if (this.state.menu) this.setState({ lang: this.state.lang, menu: false, still: this.state.still, still: this.state.still }); },
+setZh: () => { try { window.localStorage.setItem('fifi-lang', 'zh'); } catch (e) {} this.setState({ lang: 'zh', menu: this.state.menu, still: this.state.still, still: this.state.still }); },
+setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e) {} this.setState({ lang: 'en', menu: this.state.menu, still: this.state.still, still: this.state.still }); }
 };
 }
 }
