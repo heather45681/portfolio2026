@@ -113,7 +113,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <a class="proto" href="https://fifilee-design.com/prototype.html?lang=zh" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 28px; border-radius: 32px; background: #000000; color: #FFFFFF; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.03em; color: #FF8A57; font-weight: 700">INTERACTIVE PROTOTYPE</span><span style="font-size: 18px; font-weight: 500">實際操作下面的規則</span><span style="font-size: 14px; color: #BDBDBD; line-height: 1.6">驗證時機、tab 切換、登入錯誤訊息的順序、記住我，都可以點點看。</span></span><span style="flex: 0 0 auto; font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 13px; letter-spacing: 0.03em; padding: 10px 22px; border: 1px solid #FFFFFF; border-radius: 999px; font-weight: 700">試玩 prototype <span class="ar ar-ne">↗</span></span></a>
 
 <article style="display: flex; flex-wrap: wrap; gap: 32px 48px; border-top: 1px solid #E6E4DF; padding-top: 32px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">1</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 900">移除 Email：先列出所有受影響的畫面</h3></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">1</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 700">移除 Email：先列出所有受影響的畫面</h3></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0">拿掉一個欄位看似簡單，但帳戶資訊、安全等級、推薦好友、優惠申請、重新驗證等功能都依賴 Email。我在 production 上逐頁檢查所有會用到 Email 的地方，再和工程師從前端與後端兩個方向交叉確認，並設計統一的補救機制：用戶進入這些功能卻沒填過 Email 時，彈出 bottom sheet 補填並完成 OTP 驗證。</p>
 <img src="img/9bb146914baf8891f67193afe948bf07.png" alt="受影響的五個功能入口，沒有 Email 時彈出補填 Email 與 OTP 驗證的 bottom sheet" onClick="{{openZoom}}" style="cursor: zoom-in; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 20px; display: block">
@@ -121,7 +121,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 </article>
 
 <article style="display: flex; flex-wrap: wrap; gap: 32px 48px; border-top: 1px solid #E6E4DF; padding-top: 32px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">2</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 900">「沿用原本規則」不是規格</h3></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">2</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 700">「沿用原本規則」不是規格</h3></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0">第一個品牌的驗證規則只寫了「沿用原本規則」，到 QA 和 UAT 才發現幾乎每個欄位在不同市場或平台的行為都不同，QA 無從測起。之後我做了兩個改變：</p>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
@@ -133,7 +133,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 </article>
 
 <article style="display: flex; flex-wrap: wrap; gap: 32px 48px; border-top: 1px solid #E6E4DF; padding-top: 32px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">3</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 900">同一個 tab 元件，兩套切換邏輯</h3></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">3</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 700">同一個 tab 元件，兩套切換邏輯</h3></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0">註冊和登入都有「手機／帳號」兩個 tab，但規則刻意不同，因為用戶在這兩頁的目標不一樣。這些切換的邊界情境是在品牌 C 開發時由 PDM 提出，再由我們設計師定案：</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
@@ -145,7 +145,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 </article>
 
 <article style="display: flex; flex-wrap: wrap; gap: 32px 48px; border-top: 1px solid #E6E4DF; padding-top: 32px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">4</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 900">登入驗證順序：清楚，但不洩漏資訊</h3></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">4</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 700">登入驗證順序：清楚，但不洩漏資訊</h3></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0">加入手機號碼登入時，後端直接把手機驗證接在原本的登入 API 後面，再請團隊確認。我檢視後提出這套驗證順序和統一的錯誤訊息，讓用戶看得懂，也不讓有心人從中得到資訊：</p>
 <ol aria-label="驗證順序" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px">
@@ -166,7 +166,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 </article>
 
 <article style="display: flex; flex-wrap: wrap; gap: 32px 48px; border-top: 1px solid #E6E4DF; padding-top: 32px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">5</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 900">帳號找回：卡住時都有下一步，但不洩漏誰註冊過</h3></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">5</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 700">帳號找回：卡住時都有下一步，但不洩漏誰註冊過</h3></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0">註冊移除 Email 後，新用戶很可能根本沒有 Email，舊的「收信點連結」找回方式對他們完全走不通。我負責品牌 A 找回流程的設計與上線，三個市場、App 與 Web 同步上線：</p>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
@@ -180,7 +180,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 
 
 <article style="display: flex; flex-wrap: wrap; gap: 32px 48px; border-top: 1px solid #E6E4DF; padding-top: 32px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">6</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 900">三個品牌，一路收斂</h3></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 44px; line-height: 1; color: #D4470E; font-weight: 800">6</span><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; line-height: 1.5; font-weight: 700">三個品牌，一路收斂</h3></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-left: 1px solid #000000">
 <li style="padding: 0 0 20px 24px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 12px; color: #6B6B6B; font-weight: 700">品牌 A｜2025.12 – 2026.04</span><span style="font-size: 15px">最先上線手機註冊與移除 Email，欄位驗證問題在這一輪浮現。</span></li>
@@ -223,9 +223,9 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 30px; font-weight: 900">反思</h2></div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 900">設計交付完整，不代表上線時會同步到位</h3><p style="margin: 0; color: #2B2B2B">移除 Email 的周邊畫面都畫好了，卻沒有和主要功能一起上線，第一次發版後 rollback。之後我會逐張確認 AC 和 mockup 一致，並在每次 sprint 開始前的 planning 會議，主動提出功能之間的開發相依性。</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 900">「沿用原本規則」只是把問題往後延</h3><p style="margin: 0; color: #2B2B2B">寫起來省事，但各市場、各平台的差異最後還是要有人處理，通常就落到 QA 身上。</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 900">如果重來一次</h3><p style="margin: 0; color: #2B2B2B">畫 mockup 前我一直會先操作 production，但當時看的是流程，沒有逐一比對各市場、各平台的欄位驗證規則。重來一次，我會在專案一開始就把這些規則整理成對照表，再開始設計。</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 700">設計交付完整，不代表上線時會同步到位</h3><p style="margin: 0; color: #2B2B2B">移除 Email 的周邊畫面都畫好了，卻沒有和主要功能一起上線，第一次發版後 rollback。之後我會逐張確認 AC 和 mockup 一致，並在每次 sprint 開始前的 planning 會議，主動提出功能之間的開發相依性。</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 700">「沿用原本規則」只是把問題往後延</h3><p style="margin: 0; color: #2B2B2B">寫起來省事，但各市場、各平台的差異最後還是要有人處理，通常就落到 QA 身上。</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 700">如果重來一次</h3><p style="margin: 0; color: #2B2B2B">畫 mockup 前我一直會先操作 production，但當時看的是流程，沒有逐一比對各市場、各平台的欄位驗證規則。重來一次，我會在專案一開始就把這些規則整理成對照表，再開始設計。</p></div>
 </div>
 </section>
 </sc-if>
@@ -401,8 +401,8 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 </div>
 </section>
 <nav aria-label="More work" style="border-top: 1px solid #000000; max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
-<a href="index.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid #E6E4DF; border-radius: 32px; background: #F5F4F0"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.03em; color: #D4470E; font-weight: 700"><span class="ar ar-l">←</span> {{t.pl}}</span><span style="font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 900">{{t.pt}}</span></a>
-<a href="work02.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid #E6E4DF; border-radius: 32px; background: #F5F4F0; align-items: flex-end; text-align: right"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.03em; color: #D4470E; font-weight: 700">{{t.nl}} <span class="ar ar-r">→</span></span><span style="font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 900">{{t.nt}}</span></a>
+<a href="index.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid #E6E4DF; border-radius: 32px; background: #F5F4F0"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.03em; color: #D4470E; font-weight: 700"><span class="ar ar-l">←</span> {{t.pl}}</span><span style="font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 700">{{t.pt}}</span></a>
+<a href="work02.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid #E6E4DF; border-radius: 32px; background: #F5F4F0; align-items: flex-end; text-align: right"><span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 12px; letter-spacing: 0.03em; color: #D4470E; font-weight: 700">{{t.nl}} <span class="ar ar-r">→</span></span><span style="font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 700">{{t.nt}}</span></a>
 </nav>
 <sc-if value="{{zoomOpen}}">
 <div class="zm" role="dialog" aria-modal="true" aria-label="{{t.zoom}}" onClick="{{closeZoom}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.94); overflow: auto; display: flex; align-items: center; justify-content: center; padding: 56px 24px 32px; cursor: zoom-out">
