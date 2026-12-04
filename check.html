@@ -268,6 +268,16 @@ h1{font-weight:900}
 .lang{border:0;background:#F5F4F0;padding:3px}
 .lang button{border-radius:999px;font-weight:700}
 .lang button[aria-pressed="true"]{background:#fff;color:#000}
+
+/* share card (Referral, 2026-12-04) */
+.share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:24px 28px;border-radius:32px;background:#F5F4F0}
+.share p{margin:0;line-height:1.6}
+.share-h{font-weight:700;font-size:17px;color:#000}
+.share-p{margin-top:4px;font-size:14px;color:#2B2B2B}
+.share-b{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:5px 5px 5px 22px;border:0;border-radius:999px;background:#000;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.share-b:hover{background:#FF6B2C}
+.share-ic{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.share-ok{flex-basis:100%;font-size:14px;font-weight:700;color:#0E8A50}
 </style>
 <script>
 /* GoatCounter: only count visits on the live site, not previews */
@@ -387,6 +397,11 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     </div>
     <p class="fb-done" id="fbDone" role="status" hidden></p>
   </form>
+  <div class="share" id="share">
+    <div><p class="share-h" data-t="shareH"></p><p class="share-p" data-t="shareP"></p></div>
+    <button type="button" class="share-b" id="shareBtn"><span data-t="shareBtn"></span><span class="share-ic" aria-hidden="true">↗</span></button>
+    <p class="share-ok" id="shareOk" role="status" hidden></p>
+  </div>
   <div class="close">
     <p class="eyebrow" style="color:var(--accent-l)" data-t="closeEyebrow"></p>
     <p id="closing"></p>
@@ -424,7 +439,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       resEyebrow: '健檢結果', psTitle: 'Google PageSpeed 分數（手機版）', noScores: '這次沒拿到 Google 的分數（Google 那邊忙碌或逾時），下面的建議不受影響。',
       perf: '效能', a11y: '無障礙', bp: '最佳做法', seo: 'SEO', lcp: '最大內容繪製',
       why: '為什麼', fix: '建議', cur: '現況', exp: '預期', sev: { high: '嚴重度 高', medium: '嚴重度 中', low: '嚴重度 低' }, journeyT: '新訪客路徑', tellsNone: '這次沒有發現模板網站常見的破綻：Icon、按鈕圓角、連結和範例文字都沒有明顯問題。', tellsT: '模板與快速生成網站的常見破綻', tellsS: '用模板或 AI 工具做的網站很方便，但這幾個地方最容易露餡。', evid: '線索', goodT: '做得好的地方', visNote: '這個網頁的內容是 JavaScript 載入後才畫出來的，這次是看瀏覽器畫好的畫面截圖來分析，連結網址、圖片 Alt 這類看不到的細節不在範圍內',radarT: '細節雷達', radarS: '不影響使用，但我就是會注意到的小地方。',
-      fbQ: '這份健檢準嗎？', fbUp: '準', fbDown: '不太準', fbTagsL: '哪裡不準？（可複選）', fbCL: '想補充什麼？哪一條不對、漏了什麼都可以寫（選填）', fbSend: '送出回饋',
+      shareH: '覺得有用？分享給需要的人', shareP: '傳給正在做網站的朋友或同事，他們也能免費測一次。', shareBtn: '分享健檢工具', shareOk: '已複製連結，可以貼給朋友了', shareText: '我剛用這個免費工具健檢了網站 UX，大約 1 分鐘就有具體建議，推薦給你：', fbQ: '這份健檢準嗎？', fbUp: '準', fbDown: '不太準', fbTagsL: '哪裡不準？（可複選）', fbCL: '想補充什麼？哪一條不對、漏了什麼都可以寫（選填）', fbSend: '送出回饋',
       fbTags: { false_alarm: '誤判：說有問題其實沒有', missed: '漏掉明顯的問題', vague: '建議不夠具體', wrong_fact: '描述跟網站不符', tone: '語氣不對', other: '其他' },
       fbDone: '謝謝你，我會拿這些回饋來調整健檢。', fbErr: '沒送出去，請稍後再試', fbQuota: '今天的回饋次數已達上限，謝謝你',
       closeEyebrow: '想看得更完整？', ctaContact: '直接聊聊', ctaSvc: '看實測方案 →', ctaSample: '看範例報告', upH: 'AI 看得到頁面，看不到流程卡在哪', upP: '流程實測是我親自把註冊、結帳、預約這類流程從頭走到尾，連付款失敗、驗證碼過期這些例外也一起測。每個問題附實機截圖，最後給你依影響排序的修正清單。', upTag: '早鳥', upPrice: '入門方案 NT$1,200（原價 NT$1,800），前 3 位限定；之後升級標準方案可全額折抵', retry: '再試一次',
@@ -443,7 +458,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       resEyebrow: 'RESULTS', psTitle: 'Google PageSpeed scores (mobile)', noScores: "Google's scores didn't come back this time (busy or timed out). The suggestions below aren't affected.",
       perf: 'Performance', a11y: 'Accessibility', bp: 'Best practices', seo: 'SEO', lcp: 'Largest paint',
       why: 'WHY', fix: 'FIX', cur: 'NOW', exp: 'EXPECTED', sev: { high: 'HIGH', medium: 'MEDIUM', low: 'LOW' }, goodT: 'WHAT WORKS', visNote: 'This page draws its content with JavaScript, so this check is based on a screenshot of the page as a browser drew it. Details a screenshot can\'t show, such as link targets and image alt text, aren\'t covered.',journeyT: 'FIRST-VISIT PATH', tellsNone: 'No common template slips found this time: icons, button corners, links and sample text all look fine.', tellsT: 'Common slips in template-built sites', tellsS: 'Templates and AI builders are fast, but these are the spots that usually give them away.', evid: 'CLUE', radarT: 'Detail radar', radarS: "Small things that don't break anything. I just can't not notice them.",
-      fbQ: 'Was this check accurate?', fbUp: 'Yes', fbDown: 'Not really', fbTagsL: 'What was off? (pick any)', fbCL: 'Anything to add? Which point was wrong, or what it missed (optional)', fbSend: 'Send feedback',
+      shareH: 'Found it useful? Pass it on', shareP: 'Send it to a friend or teammate working on a website. They get a free check too.', shareBtn: 'Share this tool', shareOk: 'Link copied. Paste it anywhere.', shareText: 'I just ran a free website UX check. Specific suggestions in about a minute:', fbQ: 'Was this check accurate?', fbUp: 'Yes', fbDown: 'Not really', fbTagsL: 'What was off? (pick any)', fbCL: 'Anything to add? Which point was wrong, or what it missed (optional)', fbSend: 'Send feedback',
       fbTags: { false_alarm: 'Flagged something that isn\'t a problem', missed: 'Missed an obvious problem', vague: 'Suggestions too vague', wrong_fact: 'Described the site wrongly', tone: 'Tone felt off', other: 'Other' },
       fbDone: "Thanks. I'll use this to tune the check.", fbErr: "That didn't go through. Please try again later.", fbQuota: "You've hit today's feedback limit. Thank you!",
       closeEyebrow: 'WANT THE FULL PICTURE?', ctaContact: 'Talk to me', ctaSvc: 'See testing plans →', ctaSample: 'Sample report', upH: 'AI sees the page, not where the flow gets stuck', upP: 'In a flow test I go through sign-up, checkout or booking myself, end to end, including edge cases like failed payments and expired codes. Every issue comes with a real-device screenshot, and you get a fix list ranked by impact.', upTag: 'EARLY BIRD', upPrice: 'Starter NT$1,200 (normally NT$1,800) for the first 3 clients, fully credited if you upgrade to Standard', retry: 'Try again',
@@ -542,6 +557,21 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   /* Retention (2026-12-04): this browser's finished checks, kept in localStorage (time + host only, last 20).
      Clarity: tag check_n = 1 | 2 | 3+; event check_repeat_7d when an earlier check finished within 7 days;
      event check_same_site_7d when the same site was checked within 7 days (came back after fixing it) */
+  /* Referral (2026-12-04): share the tool, not this result. Link carries ?ref=share.
+     Clarity: event share_click + tag share_method = native | copy | fail */
+  (function () {
+    var b = document.getElementById('shareBtn'); if (!b) return;
+    b.addEventListener('click', function () {
+      var link = 'https://fifilee-design.com/check?ref=share' + (L === 'en' ? '&lang=en' : '');
+      var text = T[L].shareText;
+      var ok = document.getElementById('shareOk');
+      function done(m) { track('share_click', 'share_method', m); if (m === 'copy') { ok.textContent = T[L].shareOk; ok.hidden = false; } }
+      if (navigator.share) { navigator.share({ title: document.title, text: text, url: link }).then(function () { done('native'); }).catch(function () {}); return; }
+      var full = text + ' ' + link;
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(full).then(function () { done('copy'); }, function () { done('fail'); prompt('', full); }); }
+      else { done('fail'); prompt('', full); }
+    });
+  })();
   function trackRepeat(url) {
     try {
       var host = ''; try { host = new URL(/^https?:\/\//i.test(url) ? url : 'https://' + url).hostname.replace(/^www\./, ''); } catch (x) {}
