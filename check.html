@@ -539,6 +539,23 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     }
   }
   function track(n, k, v) { try { if (window.clarity) { if (k) window.clarity('set', k, String(v)); window.clarity('event', n); } } catch (x) {} }
+  /* Retention (2026-12-04): this browser's finished checks, kept in localStorage (time + host only, last 20).
+     Clarity: tag check_n = 1 | 2 | 3+; event check_repeat_7d when an earlier check finished within 7 days;
+     event check_same_site_7d when the same site was checked within 7 days (came back after fixing it) */
+  function trackRepeat(url) {
+    try {
+      var host = ''; try { host = new URL(/^https?:\/\//i.test(url) ? url : 'https://' + url).hostname.replace(/^www\./, ''); } catch (x) {}
+      var now = Date.now(), wk = 7 * 864e5, hist = [];
+      try { hist = JSON.parse(localStorage.getItem('fifi-checks') || '[]'); if (!Array.isArray(hist)) hist = []; } catch (x) { hist = []; }
+      var recent = hist.filter(function (h) { return h && now - h.t < wk; });
+      var n = hist.length + 1;
+      if (window.clarity) window.clarity('set', 'check_n', n >= 3 ? '3+' : String(n));
+      if (recent.length) track('check_repeat_7d');
+      if (host && recent.some(function (h) { return h.h === host; })) track('check_same_site_7d');
+      hist.push({ t: now, h: host });
+      localStorage.setItem('fifi-checks', JSON.stringify(hist.slice(-20)));
+    } catch (x) {}
+  }
   var timers = [];
   var clock = null;
   function steps(on) {
@@ -569,7 +586,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       .then(function (d) {
         steps(false);
         if (d.error) { track('check_failed', 'check_error', d.code || (d.reason ? d.error + '_' + d.reason : d.error)); showErr(d.error, d); return; }
-        last = d; render(d); track('check_done');
+        last = d; render(d); track('check_done'); trackRepeat(url);
         $('res').hidden = false; $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
       })
       .catch(function () { steps(false); track('check_failed', 'check_error', 'net'); showErr('net'); })
