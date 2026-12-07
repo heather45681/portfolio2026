@@ -40,7 +40,7 @@ export default {
 // ---------- SEO ----------
 const SITE = 'https://fifilee-design.com';
 const SITEMAP_PATHS = ['/', '/services', '/check', '/side-project', '/work01', '/work02', '/work03'];
-const SITEMAP_LASTMOD = '2026-11-27'; // update when pages change meaningfully
+const SITEMAP_LASTMOD = '2026-12-07'; // update when pages change meaningfully
 const ROBOTS_TXT = `User-agent: *
 Allow: /
 Disallow: /api/
