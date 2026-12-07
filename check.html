@@ -285,6 +285,17 @@ h1{font-weight:900}
 .close .up{border-top:0;padding-top:0}
 .close #closing:not(:empty)+.up{border-top:1px solid rgba(255,255,255,.16);padding-top:18px}
 .up-tag{background:none !important;color:#FFC83A !important;border:1.5px solid #FFC83A;padding:1px 9px !important}
+/* faq (2026-12-07): same look as the services page FAQ */
+.faq{padding-top:24px;padding-bottom:72px;display:flex;flex-direction:column;gap:20px}
+.faq-h{margin:0;font-size:24px;font-weight:700}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--paper);border-radius:28px;padding:18px 24px}
+.faq details[open]{background:#FFF4D4}
+.faq summary{cursor:pointer;font-size:17px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin:12px 0 0;font-size:15px;color:var(--ink2)}
 </style>
 <script>
 /* GoatCounter: only count visits on the live site, not previews */
@@ -299,6 +310,46 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 }
 </script>
 <link rel="canonical" href="https://fifilee-design.com/check">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "這個健檢會檢查哪些項目？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "兩部分。一是 Google PageSpeed 的手機版分數：效能、無障礙、最佳做法、SEO。二是看頁面內容：文案、按鈕、表單、新訪客第一眼的路徑，以及用模板或 AI 工具做的網站常見的破綻。最後整理成幾點具體建議，標出嚴重度。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "真的免費嗎？需要登入嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "免費，也不需要登入，每人每天可以測 3 次。同一個網址 24 小時內再測，會直接顯示當時的結果，不扣次數。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "跟直接用 Google PageSpeed 有什麼不同？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PageSpeed 給的是分數和技術項目。這個健檢會附上 PageSpeed 的分數，再加上分數看不出來的部分，例如文案清不清楚、按鈕好不好找、表單會不會讓人卡住，並用白話寫成建議。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "什麼網站測不了？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "需要登入才看得到的頁面，以及擋掉自動讀取的網站，都讀不到；讀不到時不扣次數。內容是用 JavaScript 載入的網站，會改用畫面截圖分析，所以連結網址、圖片替代文字這類截圖看不到的細節不在範圍內。"
+   }
+  }
+ ]
+}
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -327,23 +378,23 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     <span style="font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif;font-size:12px;color:var(--mute); font-weight: 700">李芸澧</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a class="hide-sp" href="index.html" data-t="navWork" data-href-lang></a>
-    <a href="services.html" id="navSvc" data-t="navSvc" data-href-lang></a>
+    <a class="hide-sp" href="index.html" data-t="navWork" data-href-lang>作品集</a>
+    <a href="services.html" id="navSvc" data-t="navSvc" data-href-lang>接案服務</a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button></span>
   </nav>
 </header>
 
 <main>
 <section class="wrap hero">
-  <p class="eyebrow" data-t="eyebrow"></p>
-  <h1 data-t="h1"></h1>
-  <p class="lead" data-t="lead"></p>
+  <p class="eyebrow" data-t="eyebrow">網站快速健檢｜免費</p>
+  <h1 data-t="h1">貼上網址，看看你的網站哪裡可以更好</h1>
+  <p class="lead" data-t="lead">我把自己看網站時會先檢查的重點，做成這個自動健檢：速度、無障礙、行動版，以及文案、按鈕、表單這些第一眼就會影響使用者的地方。大約 1 分鐘，結果會用我的口吻整理成幾點具體建議。</p>
   <div class="card">
     <form id="f" novalidate>
-      <label for="u" class="hint" data-t="label"></label>
+      <label for="u" class="hint" data-t="label">要健檢的網址</label>
       <div class="row">
         <input id="u" data-clarity-mask="true" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="example.com" aria-describedby="uErr">
-        <button class="go" id="go" type="submit" data-t="go"></button>
+        <button class="go" id="go" type="submit" data-t="go">開始健檢</button>
       </div>
       <p class="f-err" id="uErr" hidden></p>
       <div id="ts"></div>
@@ -351,19 +402,19 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       <p class="err" id="err" role="alert" hidden></p>
       <div class="usage">
         <ul class="u-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-t="u1"></span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg><span data-t="u2"></span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-t="u3"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-t="u1">每人每天 3 次</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg><span data-t="u2">只讀公開頁面</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-t="u3">不需登入</span></li>
         </ul>
-        <button type="button" class="u-pv" id="pvBtn" aria-expanded="false" aria-controls="pvTxt"><span data-t="pvSum"></span></button>
-        <p class="u-pv-txt" id="pvTxt" hidden data-t="limitB"></p>
+        <button type="button" class="u-pv" id="pvBtn" aria-expanded="false" aria-controls="pvTxt"><span data-t="pvSum">資料怎麼使用</span></button>
+        <p class="u-pv-txt" id="pvTxt" hidden data-t="limitB">網址和結果保留 90 天，用來改善建議品質，不會記錄你是誰。網站使用 GoatCounter 與 Microsoft Clarity 了解使用情況。</p>
       </div>
     </form>
     <div class="run" id="steps" hidden aria-live="polite">
       <ol class="stepper">
-        <li><span class="dot" aria-hidden="true">1</span><span class="s-t" data-t="s1"></span></li>
-        <li><span class="dot" aria-hidden="true">2</span><span class="s-t"><span data-t="s2"></span><small data-t="s2sub"></small></span></li>
-        <li><span class="dot" aria-hidden="true">3</span><span class="s-t" data-t="s3"></span></li>
+        <li><span class="dot" aria-hidden="true">1</span><span class="s-t" data-t="s1">讀取網頁</span></li>
+        <li><span class="dot" aria-hidden="true">2</span><span class="s-t"><span data-t="s2">速度與無障礙</span><small data-t="s2sub">Google PageSpeed</small></span></li>
+        <li><span class="dot" aria-hidden="true">3</span><span class="s-t" data-t="s3">整理建議</span></li>
       </ol>
       <p class="run-time" id="runTime"></p>
     </div>
@@ -372,12 +423,12 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 
 <section class="wrap res" id="res" hidden aria-live="polite">
   <div style="display:flex;flex-direction:column;gap:6px">
-    <p class="eyebrow" data-t="resEyebrow"></p>
+    <p class="eyebrow" data-t="resEyebrow">健檢結果</p>
     <h2 id="resUrl"></h2>
     <p class="meta" id="resMeta"></p>
   </div>
   <div>
-    <p class="hint" style="margin-bottom:10px" data-t="psTitle"></p>
+    <p class="hint" style="margin-bottom:10px" data-t="psTitle">Google PageSpeed 分數（手機版）</p>
     <div class="scores" id="scores"></div>
   </div>
   <p class="vis-note" id="visNote" hidden></p>
@@ -389,41 +440,51 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   <div class="radar" id="radar" hidden><h3 id="radarT"></h3><p class="sub" id="radarS"></p><ul id="radarL"></ul></div>
   <form class="fb" id="fb" hidden novalidate data-clarity-mask="true">
     <div class="fb-q">
-      <p class="fb-t" id="fbQ" data-t="fbQ"></p>
+      <p class="fb-t" id="fbQ" data-t="fbQ">這份健檢準嗎？</p>
       <div class="fb-r" role="group" aria-labelledby="fbQ">
-        <button type="button" class="fb-b" data-r="up" aria-pressed="false"><span aria-hidden="true">👍</span> <span data-t="fbUp"></span></button>
-        <button type="button" class="fb-b" data-r="down" aria-pressed="false"><span aria-hidden="true">👎</span> <span data-t="fbDown"></span></button>
+        <button type="button" class="fb-b" data-r="up" aria-pressed="false"><span aria-hidden="true">👍</span> <span data-t="fbUp">準</span></button>
+        <button type="button" class="fb-b" data-r="down" aria-pressed="false"><span aria-hidden="true">👎</span> <span data-t="fbDown">不太準</span></button>
       </div>
     </div>
     <div class="fb-more" id="fbMore" hidden>
-      <fieldset class="fb-tags" id="fbTags" hidden><legend data-t="fbTagsL"></legend></fieldset>
-      <label class="fb-l" for="fbC" data-t="fbCL"></label>
+      <fieldset class="fb-tags" id="fbTags" hidden><legend data-t="fbTagsL">哪裡不準？（可複選）</legend></fieldset>
+      <label class="fb-l" for="fbC" data-t="fbCL">想補充什麼？哪一條不對、漏了什麼都可以寫（選填）</label>
       <textarea id="fbC" rows="3" maxlength="1000"></textarea>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="fb-a"><button type="submit" class="fb-send" id="fbSend" data-t="fbSend"></button><span class="fb-err" id="fbErr" role="alert" hidden></span></div>
+      <div class="fb-a"><button type="submit" class="fb-send" id="fbSend" data-t="fbSend">送出回饋</button><span class="fb-err" id="fbErr" role="alert" hidden></span></div>
     </div>
     <p class="fb-done" id="fbDone" role="status" hidden></p>
   </form>
   <div class="share" id="share">
-    <div><p class="share-h" data-t="shareH"></p><p class="share-p" data-t="shareP"></p></div>
-    <button type="button" class="share-b" id="shareBtn"><span data-t="shareBtn"></span><span class="share-ic" aria-hidden="true">↗</span></button>
+    <div><p class="share-h" data-t="shareH">覺得有用？分享給需要的人</p><p class="share-p" data-t="shareP">傳給正在做網站的朋友或同事，他們也能免費測一次。</p></div>
+    <button type="button" class="share-b" id="shareBtn"><span data-t="shareBtn">分享健檢工具</span><span class="share-ic" aria-hidden="true">↗</span></button>
     <p class="share-ok" id="shareOk" role="status" hidden></p>
   </div>
   <div class="close">
-    <p class="eyebrow" style="color:var(--accent-l)" data-t="closeEyebrow"></p>
+    <p class="eyebrow" style="color:var(--accent-l)" data-t="closeEyebrow">想看得更完整？</p>
     <p id="closing"></p>
     <div class="up" id="up">
-      <p class="up-h" data-t="upH"></p>
-      <p class="up-p" data-t="upP"></p>
-      <p class="up-price"><span class="up-tag" data-t="upTag"></span><span data-t="upPrice"></span></p>
+      <p class="up-h" data-t="upH">AI 看得到頁面，看不到流程卡在哪</p>
+      <p class="up-p" data-t="upP">流程實測是我親自把註冊、結帳、預約這類流程從頭走到尾，連付款失敗、驗證碼過期這些例外也一起測。每個問題附實機截圖，最後給你依影響排序的修正清單。</p>
+      <p class="up-price"><span class="up-tag" data-t="upTag">早鳥</span><span data-t="upPrice">入門方案 NT$1,200（原價 NT$1,800），前 3 位限定；之後升級標準方案可全額折抵</span></p>
     </div>
     <div class="btns">
-      <a class="btn pri" id="ctaSvc" href="services.html#product" data-t="ctaSvc"></a>
-      <a class="btn" id="ctaSample" href="img/sample-test-report-zh.pdf" target="_blank" rel="noopener" data-t="ctaSample"></a>
-      <a class="btn" id="ctaContact" href="services.html#contact" data-t="ctaContact"></a>
+      <a class="btn pri" id="ctaSvc" href="services.html#product" data-t="ctaSvc">看實測方案 →</a>
+      <a class="btn" id="ctaSample" href="img/sample-test-report-zh.pdf" target="_blank" rel="noopener" data-t="ctaSample">看範例報告</a>
+      <a class="btn" id="ctaContact" href="services.html#contact" data-t="ctaContact">直接聊聊</a>
     </div>
   </div>
-  <p class="meta" data-t="disclaimer"></p>
+  <p class="meta" data-t="disclaimer">這份結果由 AI 根據公開頁面內容自動產生，僅供參考，不代表完整的專業評估。</p>
+</section>
+
+<section class="wrap faq" id="faq">
+  <h2 class="faq-h" data-t="faqH">常見問題</h2>
+  <div class="faq-list">
+    <details><summary data-t="faqQ1">這個健檢會檢查哪些項目？</summary><p data-t="faqA1">兩部分。一是 Google PageSpeed 的手機版分數：效能、無障礙、最佳做法、SEO。二是看頁面內容：文案、按鈕、表單、新訪客第一眼的路徑，以及用模板或 AI 工具做的網站常見的破綻。最後整理成幾點具體建議，標出嚴重度。</p></details>
+    <details><summary data-t="faqQ2">真的免費嗎？需要登入嗎？</summary><p data-t="faqA2">免費，也不需要登入，每人每天可以測 3 次。同一個網址 24 小時內再測，會直接顯示當時的結果，不扣次數。</p></details>
+    <details><summary data-t="faqQ3">跟直接用 Google PageSpeed 有什麼不同？</summary><p data-t="faqA3">PageSpeed 給的是分數和技術項目。這個健檢會附上 PageSpeed 的分數，再加上分數看不出來的部分，例如文案清不清楚、按鈕好不好找、表單會不會讓人卡住，並用白話寫成建議。</p></details>
+    <details><summary data-t="faqQ4">什麼網站測不了？</summary><p data-t="faqA4">需要登入才看得到的頁面，以及擋掉自動讀取的網站，都讀不到；讀不到時不扣次數。內容是用 JavaScript 載入的網站，會改用畫面截圖分析，所以連結網址、圖片替代文字這類截圖看不到的細節不在範圍內。</p></details>
+  </div>
 </section>
 </main>
 
@@ -450,6 +511,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       fbTags: { false_alarm: '誤判：說有問題其實沒有', missed: '漏掉明顯的問題', vague: '建議不夠具體', wrong_fact: '描述跟網站不符', tone: '語氣不對', other: '其他' },
       fbDone: '謝謝你，我會拿這些回饋來調整健檢。', fbErr: '沒送出去，請稍後再試', fbQuota: '今天的回饋次數已達上限，謝謝你',
       closeEyebrow: '想看得更完整？', ctaContact: '直接聊聊', ctaSvc: '看實測方案 →', ctaSample: '看範例報告', upH: 'AI 看得到頁面，看不到流程卡在哪', upP: '流程實測是我親自把註冊、結帳、預約這類流程從頭走到尾，連付款失敗、驗證碼過期這些例外也一起測。每個問題附實機截圖，最後給你依影響排序的修正清單。', upTag: '早鳥', upPrice: '入門方案 NT$1,200（原價 NT$1,800），前 3 位限定；之後升級標準方案可全額折抵', retry: '再試一次',
+      faqH: '常見問題', faqQ1: '這個健檢會檢查哪些項目？', faqA1: '兩部分。一是 Google PageSpeed 的手機版分數：效能、無障礙、最佳做法、SEO。二是看頁面內容：文案、按鈕、表單、新訪客第一眼的路徑，以及用模板或 AI 工具做的網站常見的破綻。最後整理成幾點具體建議，標出嚴重度。', faqQ2: '真的免費嗎？需要登入嗎？', faqA2: '免費，也不需要登入，每人每天可以測 3 次。同一個網址 24 小時內再測，會直接顯示當時的結果，不扣次數。', faqQ3: '跟直接用 Google PageSpeed 有什麼不同？', faqA3: 'PageSpeed 給的是分數和技術項目。這個健檢會附上 PageSpeed 的分數，再加上分數看不出來的部分，例如文案清不清楚、按鈕好不好找、表單會不會讓人卡住，並用白話寫成建議。', faqQ4: '什麼網站測不了？', faqA4: '需要登入才看得到的頁面，以及擋掉自動讀取的網站，都讀不到；讀不到時不扣次數。內容是用 JavaScript 載入的網站，會改用畫面截圖分析，所以連結網址、圖片替代文字這類截圖看不到的細節不在範圍內。',
       disclaimer: '這份結果由 AI 根據公開頁面內容自動產生，僅供參考，不代表完整的專業評估。',
       cached: '這個網址 24 小時內檢查過，以下是當時的結果。', checked: '檢查時間：',
       e: { bad_url: '網址格式看起來不太對，請輸入像 example.com 這樣的網址', turnstile: '人機驗證沒有通過，請重新整理頁面再試一次', quota_ip: '今天的 3 次已經用完了，明天再來試試', busy: '目前服務人數過多！請在 {t}後再來試試', busy_auth: '健檢工具暫時維護中，請在 {t}後再試，這次不會扣你的次數', fetch_failed: '讀不到這個網址的內容，可能網站擋掉了自動讀取，或網址需要登入', empty_page: '這個網頁的內容是載入後才用 JavaScript 畫出來的，自動健檢讀不到。這次不算次數，可以換一個網址再試', ai_failed: '整理建議時出了點問題，請稍後再試', origin: '請從 fifilee-design.com 使用這個工具', net: '連線失敗，請稍後再試', empty: '請先輸入網址', wait: '請先完成人機驗證' }
@@ -469,6 +531,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       fbTags: { false_alarm: 'Flagged something that isn\'t a problem', missed: 'Missed an obvious problem', vague: 'Suggestions too vague', wrong_fact: 'Described the site wrongly', tone: 'Tone felt off', other: 'Other' },
       fbDone: "Thanks. I'll use this to tune the check.", fbErr: "That didn't go through. Please try again later.", fbQuota: "You've hit today's feedback limit. Thank you!",
       closeEyebrow: 'WANT THE FULL PICTURE?', ctaContact: 'Talk to me', ctaSvc: 'See testing plans →', ctaSample: 'Sample report', upH: 'AI sees the page, not where the flow gets stuck', upP: 'In a flow test I go through sign-up, checkout or booking myself, end to end, including edge cases like failed payments and expired codes. Every issue comes with a real-device screenshot, and you get a fix list ranked by impact.', upTag: 'EARLY BIRD', upPrice: 'Starter NT$1,200 (normally NT$1,800) for the first 3 clients, fully credited if you upgrade to Standard', retry: 'Try again',
+      faqH: 'FAQ', faqQ1: 'What does the check look at?', faqA1: 'Two things. Google PageSpeed scores for mobile (performance, accessibility, best practices, SEO), and the page itself: copy, buttons, forms, what a first-time visitor sees, and the slips that usually give away template-built or AI-built sites. You get a few concrete suggestions ranked by severity.', faqQ2: 'Is it really free? Do I need to log in?', faqA2: 'Free, no login, 3 checks a day. Checking the same URL again within 24 hours shows the earlier result and doesn\'t use a check.', faqQ3: 'How is this different from Google PageSpeed?', faqA3: 'PageSpeed gives scores and technical items. This check includes those scores, then covers what scores can\'t show, such as whether the copy is clear, the buttons are easy to find, or a form makes people stall, and explains it in plain words.', faqQ4: 'Which sites can\'t be checked?', faqA4: 'Pages behind a login, and sites that block automated reading. If a page can\'t be read, the try doesn\'t count. For sites that draw their content with JavaScript, the check works from a screenshot, so details a screenshot can\'t show, such as link targets and image alt text, aren\'t covered.',
       disclaimer: 'These results are generated automatically by AI from the public page. They are a starting point, not a full professional review.',
       cached: 'This URL was checked in the last 24 hours; here is that result.', checked: 'Checked: ',
       e: { bad_url: "That doesn't look like a valid URL. Try something like example.com.", turnstile: "The human check didn't pass. Please reload the page and try again.", quota_ip: "You've used today's 3 checks. Please try again tomorrow.", busy: 'Too many people are using this right now! Please come back in {t}.', busy_auth: "The check is down for maintenance. Please try again in {t}; this try doesn't count toward your limit.", fetch_failed: "I couldn't read that page. The site may block automated visits, or it needs a login.", empty_page: "This page draws its content with JavaScript after it loads, so the automatic check can't read it. This try doesn't count; try another URL.", ai_failed: 'Something went wrong while writing the suggestions. Please try again later.', origin: 'Please use this tool on fifilee-design.com.', net: 'Connection failed. Please try again later.', empty: 'Please enter a URL first.', wait: 'Please finish the human check first.' }
