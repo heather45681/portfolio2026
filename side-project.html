@@ -127,7 +127,23 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 }
 </script>
 <link rel="canonical" href="https://fifilee-design.com/side-project">
-<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}</style>
+<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}
+/* 2026-12-10: new-style pass (no hairlines, dot bullets, big rounded cards) */
+.intro{border-bottom:0;padding-bottom:40px}
+.intro img{border-radius:32px}
+.sec{border-bottom:0;padding:48px 0}
+.sec h2{font-size:32px;font-weight:900;line-height:1.3}
+.L-en .sec h2{font-size:36px}
+.sec li{padding-left:20px}
+.sec li::before{left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:#FFC83A}
+.sec .sub-h{letter-spacing:0;font-size:14px}
+.eyebrow{letter-spacing:0;font-weight:700}
+.cbox{border-radius:32px}
+.cbox .bt a{letter-spacing:0;font-weight:700}
+.more{border-top:0;padding-top:16px}
+.more a{border:0}
+@media (max-width:760px){.sec{padding:32px 0}.sec h2,.L-en .sec h2{font-size:26px}}
+</style>
 </head>
 <body>
 
