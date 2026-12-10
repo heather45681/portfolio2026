@@ -143,6 +143,9 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 .more{border-top:0;padding-top:16px}
 .more a{border:0}
 @media (max-width:760px){.sec{padding:32px 0}.sec h2,.L-en .sec h2{font-size:26px}}
+
+/* 2026-12-10: non-clickable tags use a 6px corner so they don't read as buttons (pills = clickable only) */
+.badge{border-radius:6px!important;cursor:default}
 </style>
 </head>
 <body>

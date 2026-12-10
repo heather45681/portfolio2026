@@ -483,9 +483,9 @@ body{background:#fff;color:var(--ink2);letter-spacing:.02em;-webkit-font-smoothi
 /* type */
 .eyebrow{display:inline-block;align-self:flex-start;padding:4px 14px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.04em;line-height:1.6}
 .hero .eyebrow,.routes-h .eyebrow{align-self:center}
-#product .eyebrow,#product-en .eyebrow{background:var(--blue);color:#fff}
-.cases .eyebrow{background:var(--orange);color:#fff}
-.web-wrap .eyebrow{background:var(--green);color:#fff}
+#product .eyebrow,#product-en .eyebrow{background:#2F5BEA;color:#fff}
+.cases .eyebrow{background:#C2410C;color:#fff}
+.web-wrap .eyebrow{background:#0B7A47;color:#fff}
 .web-wrap .demo-ft .eyebrow{background:var(--pink);color:var(--ink)}
 .contact .eyebrow{background:var(--yellow);color:var(--ink)}
 .process .eyebrow{background:var(--yellow);color:var(--ink)}
@@ -571,7 +571,7 @@ a:hover .ar-r{transform:translateX(3px)}a:hover .ar-ne{transform:rotate(-12deg)}
 .tier-foot{border-top:2px dotted rgba(0,0,0,.14)}
 .tier-foot>div+div{border-left:2px dotted rgba(0,0,0,.14)}
 .tier-foot dt{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--mute)}
-.early-tag{background:var(--orange);color:#fff;font-weight:700}
+.early-tag{background:#C2410C;color:#fff;font-weight:700}
 .tier-early b{color:#C2410C}
 .tier-note{background:#fff;border-radius:16px;color:var(--ink2)}
 .addons{border-top:2px dotted var(--line)}
@@ -740,7 +740,10 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
  }
 }
 </script>
-<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}</style>
+<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}
+/* 2026-12-10: non-clickable tags use a 6px corner so they don't read as buttons (pills = clickable only) */
+.tags span,.tier-chips li,.tier-badge,.early-tag,.eyebrow,.route-tag,.addons .lab,.sample .lab,.note-c b{border-radius:6px!important;cursor:default}
+</style>
 </head>
 <body>
 

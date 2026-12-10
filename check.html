@@ -369,7 +369,10 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
  }
 }
 </script>
-<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}</style>
+<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}
+/* 2026-12-10: non-clickable tags use a 6px corner so they don't read as buttons (pills = clickable only) */
+.up-tag,.radar q,.good h3,.journey b,.eyebrow{border-radius:6px!important;cursor:default}
+</style>
 </head>
 <body>
 <header class="wrap hd">
