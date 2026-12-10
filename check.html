@@ -566,6 +566,18 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   });
 
   var waiting = false, tsTimer = null, tsGaveUp = false;
+  // 2026-12-10: on a Turnstile error/timeout, quietly re-run the check once before asking the visitor to act
+  var tsRetried = false, tsRetrying = false;
+  function tsSoftFail(why) {
+    if (!tsRetried && window.turnstile && widget !== null) {
+      tsRetried = true; tsRetrying = true;
+      track('ts_retry', 'ts_issue', why);
+      setTimeout(function () { try { window.turnstile.reset(widget); } catch (e) { tsRetrying = false; tsProblem('tsFail', why); } }, 800);
+      return;
+    }
+    tsRetrying = false;
+    tsProblem('tsFail', why);
+  }
   // a URL handed over from the services page: fill it in and run once the human check passes
   var autoRun = false;
   try { var pre = new URLSearchParams(location.search).get('url'); if (pre) { $('u').value = pre.slice(0, 300); autoRun = true; } } catch (e) {}
@@ -591,7 +603,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     if (!window.turnstile) { setTimeout(mountTurnstile, 200); return; }
     widget = window.turnstile.render('#ts', {
       sitekey: SITE_KEY, action: 'check', theme: 'light', language: L === 'en' ? 'en' : 'zh-tw',
-      callback: function (t) { token = t; clearTimeout(tsTimer); waiting = false; if (autoRun) { autoRun = false; $('f').requestSubmit(); } }, 'expired-callback': function () { token = ''; }, 'error-callback': function (c) { token = ''; tsProblem('tsFail', 'err_' + String(c || '').slice(0, 12)); }, 'timeout-callback': function () { token = ''; tsProblem('tsFail', 'timeout'); }, 'unsupported-callback': function () { tsProblem('tsFail', 'unsupported'); }
+      callback: function (t) { token = t; if (tsRetrying) { tsRetrying = false; track('ts_recovered'); } clearTimeout(tsTimer); waiting = false; if (autoRun) { autoRun = false; $('f').requestSubmit(); } }, 'expired-callback': function () { token = ''; }, 'error-callback': function (c) { token = ''; tsSoftFail('err_' + String(c || '').slice(0, 12)); return true; }, 'timeout-callback': function () { token = ''; tsSoftFail('timeout'); }, 'unsupported-callback': function () { tsProblem('tsFail', 'unsupported'); }
     });
   }
   mountTurnstile();
