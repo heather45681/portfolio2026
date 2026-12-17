@@ -743,6 +743,19 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */body{font-weight:500;-webkit-font-smoothing:auto}
 /* 2026-12-10: non-clickable tags use a 6px corner so they don't read as buttons (pills = clickable only) */
 .tags span,.tier-chips li,.tier-badge,.early-tag,.eyebrow,.route-tag,.addons .lab,.sample .lab,.note-c b{border-radius:6px!important;cursor:default}
+/* 12/17: case 01 image links to the full case; older client images open enlarged (dead-click fix) */
+.case>a.case-pic{grid-column:1;grid-row:1 / span 6;display:block;border-radius:32px;overflow:hidden}
+.case:nth-child(even)>a.case-pic{grid-column:2}
+.case-pic img{display:block;transition:transform .35s ease}
+.case-pic:hover img{transform:scale(1.03)}
+.e-zoom{cursor:zoom-in}
+@media (max-width:900px){.case>a.case-pic,.case:nth-child(even)>a.case-pic{grid-column:1;grid-row:auto}}
+@media (prefers-reduced-motion: reduce){.case-pic img{transition:none}.case-pic:hover img{transform:none}}
+.zm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;cursor:zoom-out}
+.zm[hidden]{display:none}
+.zm img{max-width:min(1600px,100%);max-height:100%;width:auto;height:auto;border-radius:16px;background:#fff}
+.zm button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#000;font-size:22px;line-height:1;cursor:pointer}
+.zm p{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;color:#D9D9D9;font-size:14px}
 </style>
 </head>
 <body>
@@ -916,7 +929,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     </div>
     <div class="case-grid">
       <article class="case">
-        <img src="img/5a12622855edc63d02846815d123024b.png" alt="註冊頁改版前後對比：改版前一頁填完所有欄位，改版後分成帳號與手機號兩種註冊方式">
+        <a class="case-pic" href="work01.html" aria-label="閱讀完整案例：註冊・登入流程改版"><img src="img/5a12622855edc63d02846815d123024b.png" alt="註冊頁改版前後對比：改版前一頁填完所有欄位，改版後分成帳號與手機號兩種註冊方式"></a>
         <div class="top"><span>01</span><span>註冊・登入流程改版</span></div>
         <h3>三個品牌、三種規則，收斂成一套</h3>
         <p class="out">註冊送出日均 +18.6%，每人重複送出 −19%。</p>
@@ -1007,13 +1020,13 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
         <a class="e-link" href="https://www.twia.org.tw/" target="_blank" rel="noopener">看網站 <span class="ar ar-r">↗</span></a>
       </div>
       <div class="e-item">
-        <img src="img/client-shifang-2019.jpg" alt="十方苑日月蛋糕活動網站主視覺" loading="lazy">
+        <img class="e-zoom" tabindex="0" role="button" src="img/client-shifang-2019.jpg" alt="十方苑日月蛋糕活動網站主視覺" loading="lazy">
         <span>2019｜一頁式活動網站</span>
         <p>十方苑 日月蛋糕 好禮二重送</p>
         <p class="e-role">負責：風格設計、切版（活動已結束）</p>
       </div>
       <div class="e-item">
-        <img src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="勝博殿餐飲 App 改版主視覺" loading="lazy" style="object-position:left center">
+        <img class="e-zoom" tabindex="0" role="button" src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="勝博殿餐飲 App 改版主視覺" loading="lazy" style="object-position:left center">
         <span>2018｜App 設計</span>
         <p>勝博殿 Saboten 餐飲 App 改版</p>
         <p class="e-role">負責：架構流程規劃、整體 UI 設計</p>
@@ -1260,7 +1273,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     </div>
     <div class="case-grid">
       <article class="case">
-        <img src="img/5a12622855edc63d02846815d123024b.png" alt="Sign-up page before and after: one long form before, separate username and phone sign-up after">
+        <a class="case-pic" href="work01.html?lang=en" aria-label="Read the full case: sign-up &amp; login redesign"><img src="img/5a12622855edc63d02846815d123024b.png" alt="Sign-up page before and after: one long form before, separate username and phone sign-up after"></a>
         <div class="top"><span>01</span><span>Sign-up &amp; login redesign</span></div>
         <h3>Three brands, three rule sets, converged into one</h3>
         <p class="out">Daily sign-up submits +18.6%, repeat submits per user −19%.</p>
@@ -1351,13 +1364,13 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
         <a class="e-link" href="https://www.twia.org.tw/" target="_blank" rel="noopener">Visit site <span class="ar ar-r">↗</span></a>
       </div>
       <div class="e-item">
-        <img src="img/client-shifang-2019.jpg" alt="Shifang cake campaign site key visual" loading="lazy">
+        <img class="e-zoom" tabindex="0" role="button" src="img/client-shifang-2019.jpg" alt="Shifang cake campaign site key visual" loading="lazy">
         <span>2019｜ONE-PAGE CAMPAIGN SITE</span>
         <p>Shifang mooncake campaign</p>
         <p class="e-role">My part: visual design, front-end build (campaign has ended)</p>
       </div>
       <div class="e-item">
-        <img src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="Saboten restaurant app redesign key visual" loading="lazy" style="object-position:left center">
+        <img class="e-zoom" tabindex="0" role="button" src="img/7f4288e47ab0e008b83c12693bea046e.png" alt="Saboten restaurant app redesign key visual" loading="lazy" style="object-position:left center">
         <span>2018｜APP DESIGN</span>
         <p>Saboten restaurant app redesign</p>
         <p class="e-role">My part: structure and flows, full UI design</p>
@@ -1476,11 +1489,11 @@ mark();})();
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('form.qc').forEach(function(f){
     var en=!!f.querySelector('input[name=lang]'),u=f.elements.url;f.setAttribute('novalidate','');u.removeAttribute('required');
-    var r=fieldCheck(u,f.querySelector('.qc-bar'),function(v){if(!v)return en?'Please paste a URL first.':'請先貼上網址';return /^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v)?'':(en?"That doesn't look like a URL. Try something like your-site.com.":'網址格式看起來不太對，請輸入像 your-site.com 這樣的網址');},true);
+    var r=fieldCheck(u,f.querySelector('.qc-bar'),function(v){if(!v)return en?'Please paste a URL first.':'請先貼上網址';if(/^(https?:\/\/)?(\[|localhost\b|[\d.]+(:\d+)?(\/|$)|[^\s\/]+:(?!(80|443)(\/|$))\d+)/i.test(v))return en?'I can only check public websites. Enter a domain like your-site.com, not an IP address or port.':'只能檢查公開的網站，請輸入網域（例如 your-site.com），不要用 IP 或埠號';return /^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v)?'':(en?"That doesn't look like a URL. Try something like your-site.com.":'網址格式看起來不太對，請輸入像 your-site.com 這樣的網址');},true);
     /* Clarity: qc_focus (first tap on the URL box), qc_submit (valid, leaving for check.html), qc_error + tag qc_issue = empty | format */
     var cl=function(n,k,v){try{if(window.clarity){if(k)window.clarity('set',k,v);window.clarity('event',n);}}catch(x){}};
     var focused=false;u.addEventListener('focus',function(){if(!focused){focused=true;cl('qc_focus');}});
-    f.addEventListener('submit',function(ev){if(!r.check()){ev.preventDefault();cl('qc_error','qc_issue',u.value.trim()?'format':'empty');u.focus();}else{cl('qc_submit');}});
+    f.addEventListener('submit',function(ev){if(!r.check()){ev.preventDefault();cl('qc_error','qc_issue',!u.value.trim()?'empty':/^(https?:\/\/)?(\[|localhost\b|[\d.]+(:\d+)?(\/|$)|[^\s\/]+:(?!(80|443)(\/|$))\d+)/i.test(u.value.trim())?'not_public':'format');u.focus();}else{cl('qc_submit');}});
   });
 });
 /* inline field errors: shown under the field on blur, cleared as soon as the value is fixed */
@@ -1528,6 +1541,22 @@ window.fieldCheck=function(input,anchor,rule,lazyRequired){
     });
   });
   document.querySelectorAll('.qc-more a').forEach(function(a){a.addEventListener('click',function(){try{window.clarity&&window.clarity('event','teaser_product_click');}catch(x){}});});
+})();
+</script>
+<div class="zm" id="zm" role="dialog" aria-modal="true" hidden><button type="button" id="zm-x"></button><img id="zm-img" alt=""><p id="zm-tip"></p></div>
+<script>
+/* tap-to-enlarge for client images that have no live site (Clarity: zoom_open) */
+(function(){
+  var zm=document.getElementById('zm'),im=document.getElementById('zm-img'),x=document.getElementById('zm-x'),tip=document.getElementById('zm-tip'),last=null;
+  function en(){return document.documentElement.lang&&document.documentElement.lang.indexOf('en')===0||/[?&]lang=en/.test(location.search);}
+  function open(img){last=img;im.src=img.currentSrc||img.src;im.alt=img.alt;var e=img.closest('.L-en')||en();zm.setAttribute('aria-label',e?'Enlarged image':'放大檢視');x.setAttribute('aria-label',e?'Close':'關閉');x.textContent='\u00d7';tip.textContent=e?'Tap anywhere to close':'點任意處關閉';zm.hidden=false;document.body.style.overflow='hidden';x.focus();try{window.clarity&&window.clarity('event','zoom_open');}catch(_){}}
+  function close(){zm.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('img.e-zoom').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open(img);}});
+  });
+  zm.addEventListener('click',close);
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!zm.hidden)close();});
 })();
 </script>
 </body>

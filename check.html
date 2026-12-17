@@ -517,7 +517,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       faqH: '常見問題', faqQ1: '這個健檢會檢查哪些項目？', faqA1: '兩部分。一是 Google PageSpeed 的手機版分數：效能、無障礙、最佳做法、SEO。二是看頁面內容：文案、按鈕、表單、新訪客第一眼的路徑，以及用模板或 AI 工具做的網站常見的破綻。最後整理成幾點具體建議，標出嚴重度。', faqQ2: '真的免費嗎？需要登入嗎？', faqA2: '免費，也不需要登入，每人每天可以測 3 次。同一個網址 24 小時內再測，會直接顯示當時的結果，不扣次數。', faqQ3: '跟直接用 Google PageSpeed 有什麼不同？', faqA3: 'PageSpeed 給的是分數和技術項目。這個健檢會附上 PageSpeed 的分數，再加上分數看不出來的部分，例如文案清不清楚、按鈕好不好找、表單會不會讓人卡住，並用白話寫成建議。', faqQ4: '什麼網站測不了？', faqA4: '需要登入才看得到的頁面，以及擋掉自動讀取的網站，都讀不到；讀不到時不扣次數。內容是用 JavaScript 載入的網站，會改用畫面截圖分析，所以連結網址、圖片替代文字這類截圖看不到的細節不在範圍內。',
       disclaimer: '這份結果由 AI 根據公開頁面內容自動產生，僅供參考，不代表完整的專業評估。',
       cached: '這個網址 24 小時內檢查過，以下是當時的結果。', checked: '檢查時間：',
-      e: { bad_url: '網址格式看起來不太對，請輸入像 example.com 這樣的網址', turnstile: '人機驗證沒有通過，請重新整理頁面再試一次', quota_ip: '今天的 3 次已經用完了，明天再來試試', busy: '目前服務人數過多！請在 {t}後再來試試', busy_auth: '健檢工具暫時維護中，請在 {t}後再試，這次不會扣你的次數', fetch_failed: '讀不到這個網址的內容，可能網站擋掉了自動讀取，或網址需要登入', empty_page: '這個網頁的內容是載入後才用 JavaScript 畫出來的，自動健檢讀不到。這次不算次數，可以換一個網址再試', ai_failed: '整理建議時出了點問題，請稍後再試', origin: '請從 fifilee-design.com 使用這個工具', net: '連線失敗，請稍後再試', empty: '請先輸入網址', wait: '請先完成人機驗證' }
+      e: { bad_url: '網址格式看起來不太對，請輸入像 example.com 這樣的網址', not_public: '只能檢查公開的網站，請輸入網域（例如 example.com），不要用 IP 或埠號', turnstile: '人機驗證沒有通過，請重新整理頁面再試一次', quota_ip: '今天的 3 次已經用完了，明天再來試試', busy: '目前服務人數過多！請在 {t}後再來試試', busy_auth: '健檢工具暫時維護中，請在 {t}後再試，這次不會扣你的次數', fetch_failed: '讀不到這個網址的內容，可能網站擋掉了自動讀取，或網址需要登入', empty_page: '這個網頁的內容是載入後才用 JavaScript 畫出來的，自動健檢讀不到。這次不算次數，可以換一個網址再試', ai_failed: '整理建議時出了點問題，請稍後再試', origin: '請從 fifilee-design.com 使用這個工具', net: '連線失敗，請稍後再試', empty: '請先輸入網址', wait: '請先完成人機驗證' }
     },
     en: {
       title: 'Free website UX check in one minute | Fifi Lee', navWork: 'Portfolio', navSvc: 'Services',
@@ -537,7 +537,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
       faqH: 'FAQ', faqQ1: 'What does the check look at?', faqA1: 'Two things. Google PageSpeed scores for mobile (performance, accessibility, best practices, SEO), and the page itself: copy, buttons, forms, what a first-time visitor sees, and the slips that usually give away template-built or AI-built sites. You get a few concrete suggestions ranked by severity.', faqQ2: 'Is it really free? Do I need to log in?', faqA2: 'Free, no login, 3 checks a day. Checking the same URL again within 24 hours shows the earlier result and doesn\'t use a check.', faqQ3: 'How is this different from Google PageSpeed?', faqA3: 'PageSpeed gives scores and technical items. This check includes those scores, then covers what scores can\'t show, such as whether the copy is clear, the buttons are easy to find, or a form makes people stall, and explains it in plain words.', faqQ4: 'Which sites can\'t be checked?', faqA4: 'Pages behind a login, and sites that block automated reading. If a page can\'t be read, the try doesn\'t count. For sites that draw their content with JavaScript, the check works from a screenshot, so details a screenshot can\'t show, such as link targets and image alt text, aren\'t covered.',
       disclaimer: 'These results are generated automatically by AI from the public page. They are a starting point, not a full professional review.',
       cached: 'This URL was checked in the last 24 hours; here is that result.', checked: 'Checked: ',
-      e: { bad_url: "That doesn't look like a valid URL. Try something like example.com.", turnstile: "The human check didn't pass. Please reload the page and try again.", quota_ip: "You've used today's 3 checks. Please try again tomorrow.", busy: 'Too many people are using this right now! Please come back in {t}.', busy_auth: "The check is down for maintenance. Please try again in {t}; this try doesn't count toward your limit.", fetch_failed: "I couldn't read that page. The site may block automated visits, or it needs a login.", empty_page: "This page draws its content with JavaScript after it loads, so the automatic check can't read it. This try doesn't count; try another URL.", ai_failed: 'Something went wrong while writing the suggestions. Please try again later.', origin: 'Please use this tool on fifilee-design.com.', net: 'Connection failed. Please try again later.', empty: 'Please enter a URL first.', wait: 'Please finish the human check first.' }
+      e: { bad_url: "That doesn't look like a valid URL. Try something like example.com.", not_public: "I can only check public websites. Enter a domain like example.com, not an IP address or port.", turnstile: "The human check didn't pass. Please reload the page and try again.", quota_ip: "You've used today's 3 checks. Please try again tomorrow.", busy: 'Too many people are using this right now! Please come back in {t}.', busy_auth: "The check is down for maintenance. Please try again in {t}; this try doesn't count toward your limit.", fetch_failed: "I couldn't read that page. The site may block automated visits, or it needs a login.", empty_page: "This page draws its content with JavaScript after it loads, so the automatic check can't read it. This try doesn't count; try another URL.", ai_failed: 'Something went wrong while writing the suggestions. Please try again later.', origin: 'Please use this tool on fifilee-design.com.', net: 'Connection failed. Please try again later.', empty: 'Please enter a URL first.', wait: 'Please finish the human check first.' }
     }
   };
 
@@ -617,7 +617,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
     return h ? h + (h > 1 ? ' hours' : ' hour') + (m ? ' ' + m + ' min' : '') : m + ' minutes';
   }
   // URL field: format checked on blur, shown right under the field
-  function urlProblem(v) { return !v ? 'empty' : /^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v) ? '' : 'bad_url'; }
+  function urlProblem(v) { if (!v) return 'empty'; if (/^(https?:\/\/)?(\[|localhost\b|[\d.]+(:\d+)?(\/|$)|[^\s\/]+:(?!(80|443)(\/|$))\d+)/i.test(v)) return 'not_public'; return /^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v) ? '' : 'bad_url'; }
   function fieldErr(code) {
     var box = $('uErr');
     if (!code) { box.hidden = true; $('u').setAttribute('aria-invalid', 'false'); return; }
@@ -626,7 +626,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   $('u').addEventListener('blur', function () { var v = $('u').value.trim(); fieldErr(v ? urlProblem(v) : ''); });
   $('u').addEventListener('input', function () { if (!$('uErr').hidden) fieldErr(urlProblem($('u').value.trim())); });
   function showErr(code, d) {
-    if (code === 'bad_url' || code === 'empty') { fieldErr(code); $('u').focus(); return; }
+    if (code === 'bad_url' || code === 'empty' || code === 'not_public') { fieldErr(code); $('u').focus(); return; }
     var t = T[L].e, msg = t[code] || t.net;
     if (code === 'busy' && d && d.reason === 'auth' && t.busy_auth) msg = t.busy_auth;
     if (code === 'busy') msg = msg.replace('{t}', wait(Math.max(1, (d && d.retryMin) || 60)));
