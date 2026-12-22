@@ -17,7 +17,7 @@ if (location.hostname === 'heather45681.github.io') {
 <meta property="og:description" content="Fifi Lee — Product Designer. 註冊、登入、帳號找回與多市場流程設計作品集。Sign-up, login and account recovery across three brands and three markets.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fifilee-design.com/">
-<meta property="og:image" content="https://fifilee-design.com/img/5a12622855edc63d02846815d123024b.png">
+<meta property="og:image" content="https://fifilee-design.com/img/case01-cover-zh.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +226,18 @@ img{max-width:100%}
 @media (max-width:1360px){.fl2{display:none}}
 @media (max-width:1080px){.stickers{display:none}.hero-grid{grid-template-columns:1fr;gap:28px}}
 @media (max-width:900px){.case,.case.rev{grid-template-columns:1fr;gap:24px;padding:18px;border-radius:32px}.case.rev .case-img{order:0}.case-txt,.case.rev .case-txt{padding:4px 8px 12px}.side{grid-template-columns:1fr;padding:18px}.early{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:28px}.c-in{grid-template-columns:1fr}}
+/* 2026-12-22: the full nav needs ~1000px; below that use the menu button */
+@media (max-width:1000px){
+.hd{display:grid;grid-template-columns:1fr auto}
+.hd-r{gap:10px}
+.motion .m-t{display:none}
+.hb{display:flex}.ct-sp{display:inline-flex;height:36px;padding:0 14px !important;font-size:14px}
+.nv{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 28px 20px;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}
+.nv.open{display:flex}
+.lk{flex-direction:column;align-items:stretch;width:100%;gap:0}
+.lk a{padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line);font-size:16px}
+.lk a.ct{display:none}
+}
 @media (max-width:760px){
 .hd{display:grid;grid-template-columns:1fr auto;padding:12px 18px}
 .hd-r{gap:10px}
@@ -365,7 +377,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <div class="wrap">
 <div class="sec-hd"><h2 class="h2">作品</h2><p class="note">所有畫面皆已去識別化</p></div>
 <div class="cases"><article class="case case-orange">
-<a class="case-img" href="work01.html" tabindex="-1"><img src="img/5a12622855edc63d02846815d123024b.png" alt="註冊頁改版前後對比：改版前一頁填完所有欄位，改版後分成帳號與手機號兩種註冊方式" loading="eager"></a>
+<a class="case-img" href="work01.html" tabindex="-1"><img src="img/case01-cover-zh.png" alt="註冊頁改版前後對比：改版前一頁 5 個欄位，改版後分成手機與帳號兩個 Tab" loading="eager"></a>
 <div class="case-txt">
 <p class="date"><span class="dot" aria-hidden="true"></span>2025.12 – 2026.09</p>
 <p class="kicker">跨三品牌 Onboarding 優化</p>
@@ -495,7 +507,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <div class="wrap">
 <div class="sec-hd"><h2 class="h2">Selected work</h2><p class="note">All screens anonymized</p></div>
 <div class="cases"><article class="case case-orange">
-<a class="case-img" href="work01.html" tabindex="-1"><img src="img/5a12622855edc63d02846815d123024b.png" alt="Sign-up before and after: one long form before, separate username and mobile sign-up after" loading="eager"></a>
+<a class="case-img" href="work01.html" tabindex="-1"><img src="img/case01-cover-en.png" alt="Sign-up before and after: five fields on one page before, Phone and Username tabs after" loading="eager"></a>
 <div class="case-txt">
 <p class="date"><span class="dot" aria-hidden="true"></span>2025.12 – 2026.09</p>
 <p class="kicker">Onboarding redesign across three brands</p>
@@ -567,7 +579,7 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
 <section id="process" class="sec">
 <div class="wrap">
 <div class="sec-hd"><h2 class="h2">How I design</h2></div>
-<ul class="how"><li class="how-card how-orange"><svg viewBox="0 0 40 40" class="sh sh-orange"><circle cx="20" cy="20" r="18"/></svg><h3 class="h4">Lay out every scenario first</h3><p>Before drawing a new mockup, I walk through production and list the main path and the exceptions, such as a mobile number already in use, an unverified account or a locked account. Working these out early means fewer full redesigns later.</p></li><li class="how-card how-blue"><svg viewBox="0 0 40 40" class="sh sh-blue"><path d="M2 30a18 18 0 0 1 36 0z"/></svg><h3 class="h4">Let the user's goal on the page decide the behavior</h3><p>Sign-up and login both have Mobile and Username tabs, but I deliberately gave them different switching rules. Sign-up is about finishing fast, so shared fields carry over when you switch; login holds two different sets of credentials, so each tab remembers its own and they don't interfere.</p></li><li class="how-card how-yellow"><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg><h3 class="h4">Design for ease and security together</h3><p>Error messages should make sense to users without letting anyone tell whether an account exists. In account recovery, an unregistered number still reaches the OTP page, but no code is sent. Real users don't notice a difference, and anyone probing learns nothing.</p></li><li class="how-card how-green"><svg viewBox="0 0 40 40" class="sh sh-green"><rect x="4" y="10" width="32" height="20" rx="10"/></svg><h3 class="h4">Unify the rules, then mark the differences</h3><p>Across three brands and three markets, we first set the shared rules, then marked what's brand-specific. On mockups I tag what's new and what's changed against production, so engineers know what to change and QA knows how to test it.</p></li></ul>
+<ul class="how"><li class="how-card how-orange"><svg viewBox="0 0 40 40" class="sh sh-orange"><circle cx="20" cy="20" r="18"/></svg><h3 class="h4">Lay out every scenario first</h3><p>Before drawing a new mockup, I walk through production and list the main path and the exceptions, such as a mobile number already in use, an unverified account or a locked account. Working these out early means fewer full redesigns later.</p></li><li class="how-card how-blue"><svg viewBox="0 0 40 40" class="sh sh-blue"><path d="M2 30a18 18 0 0 1 36 0z"/></svg><h3 class="h4">Let the user's goal on the page decide the behavior</h3><p>Sign-up and login both have Phone and Username tabs, but I deliberately gave them different switching rules. Sign-up is about finishing fast, so shared fields carry over when you switch; login holds two different sets of credentials, so each tab remembers its own and they don't interfere.</p></li><li class="how-card how-yellow"><svg viewBox="0 0 40 40" class="sh sh-yellow"><path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5z"/></svg><h3 class="h4">Design for ease and security together</h3><p>Error messages should make sense to users without letting anyone tell whether an account exists. In account recovery, an unregistered number still reaches the OTP page, but no code is sent. Real users don't notice a difference, and anyone probing learns nothing.</p></li><li class="how-card how-green"><svg viewBox="0 0 40 40" class="sh sh-green"><rect x="4" y="10" width="32" height="20" rx="10"/></svg><h3 class="h4">Unify the rules, then mark the differences</h3><p>Across three brands and three markets, we first set the shared rules, then marked what's brand-specific. On mockups I tag what's new and what's changed against production, so engineers know what to change and QA knows how to test it.</p></li></ul>
 </div>
 </section>
 

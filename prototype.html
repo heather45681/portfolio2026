@@ -16,7 +16,7 @@ if (location.hostname === 'heather45681.github.io') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F0E8;--paper:#FBF9F4;--beige:#E9E3D6;--ink:#1F2427;--soft:#3B4246;--mute:#6E716D;--line:#D6D0C3;--acc:#A8482F;--err:#B3261E;--ok:#2E7D5B;--dark:#2C3236}
+:root{--bg:#F3F0E8;--paper:#FFFFFF;--beige:#F5F4F0;--ink:#000000;--soft:#2B2B2B;--mute:#6B6B6B;--line:#D9D9D9;--acc:#C2410C;--err:#D92D20;--ok:#0B7A47;--dark:#000000}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans TC",sans-serif;min-height:100vh}
@@ -38,14 +38,14 @@ button{font-family:inherit}
 .sheet{position:absolute;left:0;right:0;top:150px;bottom:0;background:var(--paper);border-radius:22px 22px 0 0;padding:18px 0 28px;overflow-y:auto}
 .title{font-size:21px;font-weight:700;text-align:center}
 .sub{font-size:13.5px;color:var(--mute);text-align:center;margin:6px 24px 0;line-height:1.5}
-.tabs{display:flex;margin:12px 22px 2px;border-bottom:1px solid #E3DED2}
-.tab{flex:1;text-align:center;padding:10px 0;font-size:14.5px;color:#8E938F;background:none;border:0;cursor:pointer}
-.tab.on{color:var(--ink);font-weight:600;border-bottom:2.5px solid var(--acc);margin-bottom:-1px}
+.tabs{display:flex;margin:12px 22px 2px;border-bottom:1px solid #E6E4DF}
+.tab{flex:1;text-align:center;padding:10px 0;font-size:14.5px;color:#6B6B6B;background:none;border:0;cursor:pointer}
+.tab.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink);margin-bottom:-1px}
 .fld{margin:12px 22px 0}
-.box{height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px}
+.box{height:46px;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px}
 .box svg{flex:none}
 .box input{border:0;outline:0;flex:1;font:inherit;font-size:15px;color:var(--ink);background:transparent;min-width:0}
-.box input::placeholder{color:#9A9E99}
+.box input::placeholder{color:#A3A3A3}
 .fld.foc .box{border-color:var(--ink)}
 .fld.bad .box{border-color:var(--err);border-width:1.5px}
 .below{font-size:12.5px;margin-top:6px;line-height:1.5}
@@ -62,15 +62,15 @@ button{font-family:inherit}
 .rem label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .rem input{width:16px;height:16px;accent-color:var(--ink);flex:none}
 .rem .link{color:var(--acc);white-space:nowrap;border:0;background:transparent;padding:0;font:inherit;cursor:pointer}
-.cta{display:block;margin:18px 22px 0;height:46px;width:calc(100% - 44px);border-radius:10px;border:0;font-size:16px;font-weight:600;cursor:pointer;background:var(--ink);color:var(--paper)}
-.cta:disabled{background:#E3DED2;color:#9A9E99;cursor:not-allowed}
+.cta{display:block;margin:18px 22px 0;height:46px;width:calc(100% - 44px);border-radius:999px;border:0;font-size:16px;font-weight:600;cursor:pointer;background:var(--ink);color:var(--paper)}
+.cta:disabled{background:#E6E4DF;color:#A3A3A3;cursor:not-allowed}
 .alt{text-align:center;margin-top:16px;font-size:13.5px;color:var(--mute)}
 .alt button{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:0;font-size:inherit}
 .dim{position:absolute;inset:0;background:rgba(31,36,39,.45);z-index:4}
 .toast{position:absolute;left:18px;right:18px;top:50px;z-index:5;background:var(--paper);border-radius:12px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .dlg{position:absolute;left:30px;right:30px;top:240px;z-index:5;background:var(--paper);border-radius:16px;padding:24px 20px 20px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.25)}
-.dlg h4{font-size:17px}.warn{width:42px;height:42px;border-radius:21px;background:#E8B04A;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin:14px auto 12px}
-.dlg p{font-size:14px;line-height:1.55;color:#4A504D}
+.dlg h4{font-size:17px}.warn{width:42px;height:42px;border-radius:21px;background:#FFC83A;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin:14px auto 12px}
+.dlg p{font-size:14px;line-height:1.55;color:#2B2B2B}
 .dlg .cta{margin:16px 0 0;width:100%}
 .otp{display:flex;gap:8px;justify-content:center;margin:22px 22px 0}
 .otp input{width:44px;height:52px;text-align:center;font-size:20px;border:1px solid var(--line);border-radius:10px;font-family:inherit;outline:0;background:#fff}
@@ -81,26 +81,26 @@ button{font-family:inherit}
 .cred{margin:18px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;display:flex;overflow:hidden}
 .cred .rows{flex:1;min-width:0}
 .cred .row{display:flex;align-items:center;padding:12px 14px;gap:12px}
-.cred .row+.row{border-top:1px solid #EEE9DF}
+.cred .row+.row{border-top:1px solid #E6E4DF}
 .cred small{flex:none;width:68px;font-size:12px;color:var(--mute)}
 .cred b{font-family:"DM Mono",monospace;font-size:15px;font-weight:500;letter-spacing:.04em;word-break:break-all}
-.cred .cp{flex:none;width:56px;border:0;border-left:1px solid #EEE9DF;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cred .cp:hover{background:#F6F3EC}
-.cred .cp.ok svg{stroke:#2E7D4F}
-.done p.copied{font-size:12px;color:#2E7D4F;margin-top:8px;min-height:16px;text-align:left}
+.cred .cp{flex:none;width:56px;border:0;border-left:1px solid #E6E4DF;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cred .cp:hover{background:#F5F4F0}
+.cred .cp.ok svg{stroke:#0B7A47}
+.done p.copied{font-size:12px;color:#0B7A47;margin-top:8px;min-height:16px;text-align:left}
 .done .cta{width:100%;margin:22px 0 0}
 .done .sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-top:12px}
 /* panel */
 .panel{width:420px;flex:none;display:flex;flex-direction:column;gap:18px}
 .panel h1{font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.35}
 .panel .lede{font-size:14.5px;line-height:1.7;color:var(--soft)}
-.card{background:var(--paper);border:1px solid #C9C3B4;border-radius:12px;padding:16px 18px}
+.card{background:var(--paper);border:1px solid #E6E4DF;border-radius:12px;padding:16px 18px}
 .card h2{font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--acc);font-weight:500;margin-bottom:10px}
 .seg{display:flex;background:var(--beige);border-radius:999px;padding:3px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:7px 0;font-size:13.5px;font-weight:600;color:var(--soft);cursor:pointer;font-family:inherit}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .tries{display:flex;flex-direction:column}
-.try{width:100%;border:0;border-top:1px solid #E2DDD1;background:transparent;text-align:left;padding:10px 4px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.try{width:100%;border:0;border-top:1px solid #E6E4DF;background:transparent;text-align:left;padding:10px 4px;cursor:pointer;font-family:inherit;color:var(--ink)}
 .try:first-child{border-top:0}
 .try:hover{background:#F3F0E8}
 .try .ar{flex:none;font-family:"DM Mono",monospace;font-size:13px;color:var(--acc)}
@@ -161,7 +161,27 @@ if (/(^|\.)fifilee-design\.com$/.test(location.hostname)) {
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z8wub60myh");
 }
 </script>
-<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */.top,.panel{font-weight:500}</style>
+<style>/* 2026-12-03: body text a step heavier (Fifi: 400 too thin to read) */.top,.panel{font-weight:500}
+/* 2026-12-22: phone mockup aligned with the case-study mockups (light frame, banner slot card, left titles, light-red error toast, green success) */
+.phone{border:1px solid #E6E4DF;border-radius:40px;box-shadow:none}
+.hdr{top:50px;left:22px;right:22px;height:112px;border-radius:16px;background:#F5F4F0;display:flex;align-items:center;justify-content:center}
+.brand{position:static;font-size:12px;font-weight:500;letter-spacing:0;color:#6B6B6B}
+.sheet{top:176px;border-radius:0;padding-top:14px}
+.title{font-family:'Noto Sans TC',sans-serif;font-size:20px;font-weight:900;text-align:left;margin:0 22px}
+.sub{text-align:left;margin:6px 22px 0}
+.dim{background:rgba(0,0,0,.45)}
+.toast{background:#FDECEB;color:#B42318;font-weight:700;box-shadow:none}
+.dlg{box-shadow:none}
+.done{text-align:left}.done .okc{background:#E1F5E9;color:#0B7A47;margin:0 0 16px}
+.otp{justify-content:flex-start}.otp input{border-radius:12px}
+.cred{border:0;background:#F5F4F0;border-radius:16px}.cred .row+.row{border-top:1px solid #E6E4DF}.cred .cp{border-left:1px solid #E6E4DF}
+.bs{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:24px 24px 0 0;padding:18px 22px 30px;display:flex;flex-direction:column}
+.bs .hd{display:flex;align-items:center;justify-content:space-between;font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:17px;margin-bottom:6px}
+.bs .hd button{border:0;background:none;padding:4px;cursor:pointer;display:flex}
+.bs .op{display:flex;align-items:center;gap:12px;height:52px;border:0;border-top:1px solid #E6E4DF;background:none;font:inherit;font-size:15px;color:#000;cursor:pointer;text-align:left;padding:0 2px}
+.bs .op:first-of-type{border-top:0}
+.done .alt{margin-top:14px}
+</style>
 </head>
 <body data-clarity-mask="true">
 <div class="top">
@@ -188,39 +208,40 @@ var T={
 zh:{back:'← 回到案例 01',h:'註冊登入規則 Prototype',
 l:'依決策庫定案規則重建的註冊與登入。切換「註冊／登入」、點選情境即可重現，說明區會解釋剛才觸發的是哪條規則、為什麼這樣設計。',
 tt:'試試看',lt:'剛才發生了什麼',at:'示範帳號',empty:'在畫面上輸入、離開欄位或切換 Tab 看看。',fill:'帶入',
-acct:'用戶名 <code>demouser</code>／密碼 <code>Demo@1234</code><br>demouser 的已驗證手機 <code>13812345678</code>／密碼 <code>Demo@1234</code><br>未驗證手機 <code>13766667777</code>／密碼 <code>Demo@1234</code><br>已有人註冊過的手機 <code>13955556666</code><br>已被使用的用戶名 <code>demouser</code>',
+acct:'帳號 <code>demouser</code>／密碼 <code>Demo@1234</code><br>demouser 的已驗證手機 <code>13812345678</code>／密碼 <code>Demo@1234</code><br>未驗證手機 <code>13766667777</code>／密碼 <code>Demo@1234</code><br>已有人註冊過的手機 <code>13955556666</code><br>已被使用的帳號 <code>demouser</code>',
 note:'以品牌 A、B 在手機 11 碼市場的定案規則為準，畫面已去識別化。',
 grp:['註冊','登入'],
 tries:{su:[
-['在「Username」Tab 填好手機與推薦碼，再切到「Phone」Tab','carry'],
-['用戶名輸入 <code>ab</code> 後離開欄位','userBlur'],
+['在「帳號」Tab 填好手機與推薦碼，再切到「手機」Tab','carry'],
+['帳號輸入 <code>ab</code> 後離開欄位','userBlur'],
 ['密碼欄位 focus，邊打邊看規則','pwCheck'],
-['用已被使用的用戶名 <code>demouser</code> 送出','taken'],
+['用已被使用的帳號 <code>demouser</code> 送出','taken'],
 ['用已有人註冊過的手機再註冊一次','dupPhone']],
 li:[
 ['手機號輸入 <code>123</code> 後離開欄位','loginLen'],
 ['密碼打錯','wrong'],
 ['用未驗證的手機號登入','unverified'],
 ['連續打錯 5 次','lock'],
-['勾選「Remember Login」後登入，再登出','remember']]},
+['勾選「記住帳號與密碼」後登入，再登出','remember']]},
 ev:{
 carry:['切換方式，共用欄位一起帶過去','手機號與推薦碼的值、驗證狀態、錯誤訊息都保留，並依新方式重新評估必填欄位。註冊的所有輸入描述的是「同一個正在建立的帳戶」。'],
 uHint:['focus 時才顯示規則 checklist','輸入中即時打勾或打叉，不打斷輸入；離開欄位時才判斷要不要報錯。'],
 blur:['離開欄位才顯示錯誤（onBlur）','打字途中不跳錯；欄位空著也不報錯。'],
 clear:['重新 focus 或開始輸入，錯誤立即清除','回到預設的提示狀態；全部刪掉則回到未填狀態。'],
-cap:['達到長度上限，直接擋住輸入','用戶名 14 碼、密碼 20 碼、手機 15 碼、推薦碼 20 碼；手打與貼上都只保留上限內的字元，不跳錯誤訊息。'],
+cap:['達到長度上限，直接擋住輸入','帳號 14 碼、密碼 20 碼、手機 15 碼、推薦碼 20 碼；手打與貼上都只保留上限內的字元，不跳錯誤訊息。'],
 enable:['必填都有效時，送出鍵立即啟用','不用等離開欄位（不等 onBlur）。'],
-taken:['用戶名重複：送出後才檢查，用 toast 告知','基於安全考量，移除輸入當下的即時重複提示，避免被拿來逐一試探。'],
+taken:['帳號重複：送出後才檢查，用 toast 告知','基於安全考量，移除輸入當下的即時重複提示，避免被拿來逐一試探。'],
 dupok:['同一支手機，可以再註冊新帳號','品牌 A、B 允許一支手機對應多個帳號，註冊時不擋也不提示；代價放在登入端：手機重複就不能用手機登入。'],
 otp:['手機註冊需要 OTP 驗證','驗證成功才進入註冊成功頁。'],
-gen:['系統自動產生帳密','用戶名 6–14 碼英數（手機末 4 碼 + 市場字元 + 隨機字串），密碼 8 碼含大小寫與特殊字元，並排除 O I L l o i 0 1 等易混淆字元。'],
-copyBoth:['一鍵複製用戶名和密碼','複製鍵放在帳密欄位旁，一次複製兩項資訊，方便保存。品牌 B 上線後驗證，約一半用戶會使用這個按鈕。'],
+gen:['系統自動產生帳密','帳號 6–14 碼英數（手機末 4 碼 + 市場字元 + 隨機字串），密碼 8 碼含大小寫與特殊字元，並排除 O I L l o i 0 1 等易混淆字元。'],
+copyBoth:['一鍵複製帳號和密碼','複製鍵放在帳密欄位旁，一次複製兩項資訊，方便保存。品牌 B 上線後驗證，約一半用戶會使用這個按鈕。'],
+saveSheet:['「保存帳密」：點了才用 Bottom Sheet 選方式','畫面上只放一個「保存帳密」，點了才列出寄到 Email、存成圖片、複製帳密。帳密旁的複製按鈕另外保留。'],
 signup:['註冊完成',''],
-loginLen:['登入的手機號只在離開欄位時檢查位數','登入不套用註冊的新規則：用戶名不檢查最短長度、上限 20 碼，避免擋到舊會員。'],
+loginLen:['登入的手機號只在離開欄位時檢查位數','登入不套用註冊的新規則：帳號不檢查最短長度、上限 20 碼，避免擋到舊會員。'],
 keep:['登入的兩個 Tab 各自保留自己的帳密','識別碼 + 密碼是一組憑證，切換時不帶到另一個 Tab；切回來還原本次輸入。'],
-generic:['帳密錯誤，一律同一句 toast','手機或用戶名不存在、密碼錯誤，都顯示同一句，不透露帳號是否存在。'],
-unverified:['以手機登入，手機需唯一且已驗證','否則擋下並引導改用用戶名登入。手機號 + 密碼要先正確、確認是用戶本人，才會顯示手機未驗證的提示；密碼不正確時，只會顯示帳密錯誤的同一句 toast，不透露這支手機是否存在或已驗證。'],
-lock:['同一帳號連續失敗 5 次即鎖帳','依帳號計算，用戶名與手機登入合併計算；Popup 引導到帳號找回流程解鎖。不存在的帳號不計次，只顯示帳密錯誤的 toast。'],
+generic:['帳密錯誤，一律同一句 toast','手機或帳號不存在、密碼錯誤，都顯示同一句，不透露帳號是否存在。'],
+unverified:['以手機登入，手機需唯一且已驗證','否則擋下並引導改用帳號登入。手機號 + 密碼要先正確、確認是用戶本人，才會顯示手機未驗證的提示；密碼不正確時，只會顯示帳密錯誤的同一句 toast，不透露這支手機是否存在或已驗證。'],
+lock:['同一帳號連續失敗 5 次即鎖帳','依帳號計算，帳號與手機登入合併計算；Popup 引導到帳號找回流程解鎖。不存在的帳號不計次，只顯示帳密錯誤的 toast。'],
 lockedTry:['帳號鎖定中：不論密碼對錯都顯示鎖帳 Popup','鎖定看的是帳號，重設密碼成功才解鎖。'],
 forgot:['導向帳號找回流程','完整流程見作品集案例 01。'],
 recover:['導向帳號找回流程','完整流程見作品集案例 01。這裡直接視為重設密碼成功、解除鎖定，以便繼續試玩。'],
@@ -247,7 +268,7 @@ li:[
 ['Wrong password','wrong'],
 ['An unverified phone number','unverified'],
 ['Get it wrong 5 times in a row','lock'],
-['Check “Remember Login”, log in, then log out','remember']]},
+['Check “Remember username and password”, log in, then log out','remember']]},
 ev:{
 carry:['Method switched; shared fields came along','Phone and referral code keep their values, validation state and error messages, and required fields are re-evaluated. Everything on sign-up describes the one account being created.'],
 uHint:['The rule checklist shows only while focused','It ticks as you type without interrupting; the error decision waits until you leave the field.'],
@@ -260,6 +281,7 @@ dupok:['The same phone number can register another account','Brands A and B allo
 otp:['Phone sign-up needs OTP verification','The success page appears only after OTP passes.'],
 gen:['Credentials generated by the system','Username: 6–14 letters/digits (last 4 digits + market character + random string). Password: 8 characters with upper, lower and special. Look-alikes such as O I L l o i 0 1 are excluded.'],
 copyBoth:['One tap copies username and password','The copy button sits beside the credentials and copies both at once, so they’re easy to save. Validated after launch on Brand B: about half of users tap it.'],
+saveSheet:['“Save credentials” opens a bottom sheet','The screen shows a single “Save credentials” button; tapping it lists email, image and copy. The copy button beside the credentials stays as well.'],
 signup:['Account created',''],
 loginLen:['On login, phone length is checked only on blur','Login doesn’t adopt the new sign-up rules: no minimum username length and a 20-character cap, so existing members aren’t locked out.'],
 keep:['Each login tab keeps its own credentials','Identifier + password are one pair, never carried to the other tab; switching back restores what you typed.'],
@@ -296,7 +318,7 @@ document.addEventListener('pointerdown',function(){ACT++;},true);
 document.addEventListener('keydown',function(){ACT++;},true);
 function logEv(k){if(!t().ev[k])return;if(LACT!==ACT){S.log=[];LACT=ACT;}if(S.log.indexOf(k)>=0)return;S.log.push(k);drawLog();}
 function drawLog(){var el=document.getElementById('log');if(!S.log.length){el.innerHTML='<p class="empty">'+t().empty+'</p>';return;}el.innerHTML=S.log.map(function(k){var e=t().ev[k];return '<div class="it"><b>'+e[0]+'</b>'+(e[1]?'<br>'+e[1]:'')+'</div>';}).join('');}
-function panel(){document.documentElement.lang=L==='en'?'en':'zh-Hant';
+function panel(){document.documentElement.lang=L==='en'?'en':'zh-Hant';document.title=L==='en'?'Prototype — Sign-up & Login rules':'Prototype — 註冊登入規則';
 ['ph','pl','tt','lt','at','nt'].forEach(function(id){});
 document.getElementById('ph').textContent=t().h;document.getElementById('pl').textContent=t().l;document.getElementById('tt').textContent=t().tt;document.getElementById('lt').textContent=t().lt;document.getElementById('at').textContent=t().at;document.getElementById('acct').innerHTML=t().acct;document.getElementById('nt').textContent=t().note;var bk=document.getElementById('back');bk.textContent=t().back;bk.href='https://fifilee-design.com/work01.html?lang='+L;if(!/fifilee-design\.com$/.test(location.hostname))bk.target='_blank';
 document.getElementById('lzh').className=L==='zh'?'on':'';document.getElementById('len').className=L==='en'?'on':'';
@@ -308,32 +330,34 @@ function drawTries(){G=curG();var el=document.getElementById('tries');
  '<div class="tries">'+t().tries[G].map(function(x){return '<button type="button" class="try" data-k="'+x[1]+'"><span>'+x[0]+'</span><span class="ar">→</span></button>';}).join('')+'</div>';
  el.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-g');if(g===G)return;if(g==='su'){S.page='signup';render();}else enterLogin();};});
  el.querySelectorAll('.try').forEach(function(b){b.onclick=function(){fill(b.getAttribute('data-k'));};});}
-function setL(x){L=x;panel();}
+function setL(x){if(x===L)return;L=x;panel();if(typeof render==='function'&&S)render();}
 document.getElementById('lzh').onclick=function(){setL('zh');};document.getElementById('len').onclick=function(){setL('en');};
 
+var PT={zh:{"su": "註冊", "li": "登入", "tPhone": "手機", "tUser": "帳號", "uPh": "帳號", "pwPh": "密碼", "phPh": "手機號碼", "refPh": "推薦碼", "uMsg": "帳號格式不正確", "uL1": "帳號須為 6–14 個字元", "uL2": "只能使用英文字母 A–Z、a–z 與數字 0–9", "pwMsg": "密碼格式不正確", "pwL1": "密碼須為 8–20 個字元", "pwL2": "至少包含一個大寫（A–Z）與一個小寫字母（a–z）", "pwL3": "至少包含一個特殊字元（空格與句點除外）", "phMsg": "手機號碼須為 11 碼", "phHint": "請確認手機號碼正確，才能順利收到獎勵", "refMsg": "推薦碼格式不正確", "refHint": "請輸入推薦碼（6 位數字，例如 100003）", "hidePw": "隱藏密碼", "showPw": "顯示密碼", "refOpt": "推薦碼（選填）", "terms": "註冊即表示你同意我們的<b>條款</b>。", "haveAcc": "已有帳號？", "noAcc": "還沒有帳號？", "taken": "此帳號已被使用", "otpT": "驗證你的手機", "otpS1": "輸入傳送到 ", "otpS2": " 的 6 位數驗證碼", "digit": "第 {n} 碼", "verify": "驗證", "back": "返回", "rem": "記住帳號與密碼", "forgot": "忘記帳號或密碼？", "lockT": "嘗試次數過多", "lockB": "你已達到嘗試次數上限。", "lockC": "找回帳號或密碼", "badP": "手機號碼或密碼錯誤，請再試一次。", "badU": "帳號或密碼錯誤，請再試一次。", "unvT": "無法用手機號碼登入", "unvB": "你的手機號碼尚未驗證，暫時無法用手機登入，請改用帳號登入。", "unvC": "改用帳號登入", "created": "註冊成功", "genB": "系統已為你建立帳號與密碼，請先保存。", "copyAria": "複製帳號和密碼", "goLogin": "前往登入", "restart": "重新開始", "welcome": "歡迎加入。", "loggedIn": "登入成功", "outB": "登出後可以試其他情境。", "logout": "登出", "copied": "已複製帳號和密碼", "cpU": "帳號：", "cpP": "密碼：", "banner": "活動 Banner 版位", "save": "保存帳密", "sEmail": "寄到 Email", "sImg": "存成圖片", "sCopy": "複製帳密", "close": "關閉", "demoOnly": "示範中不會實際寄送或存檔。"},en:{"su": "Sign up", "li": "Log in", "tPhone": "Phone", "tUser": "Username", "uPh": "Username", "pwPh": "Password", "phPh": "Phone number", "refPh": "Referral code", "uMsg": "Invalid username format.", "uL1": "Username must be 6 to 14 characters", "uL2": "Only letters A–Z, a–z and digits 0–9 are allowed", "pwMsg": "Invalid password format.", "pwL1": "Password must be 8 to 20 characters", "pwL2": "Must include at least one uppercase (A–Z) and one lowercase letter (a–z)", "pwL3": "Must include at least one special character (spaces and periods excluded)", "phMsg": "The valid mobile phone number must be 11 digits", "phHint": "Please ensure the phone number entered is correct to receive rewards smoothly", "refMsg": "Invalid referral code format", "refHint": "Enter referral code (6 digits, e.g. 100003)", "hidePw": "Hide password", "showPw": "Show password", "refOpt": "Referral code (optional)", "terms": "By tapping Sign up, you accept our <b>Terms</b>.", "haveAcc": "Have an account?", "noAcc": "No account yet?", "taken": "This username is unavailable. Please try a different one.", "otpT": "Verify your phone", "otpS1": "Enter the 6-digit code sent to ", "otpS2": "", "digit": "Digit {n}", "verify": "Verify", "back": "Back", "rem": "Remember username and password", "forgot": "Forgot Login Credentials?", "lockT": "Too many attempts", "lockB": "You’ve reached the maximum number of attempts.", "lockC": "Recover username or password", "badP": "Phone number or password is incorrect. Please try again.", "badU": "Username or password incorrect, Please try again", "unvT": "Can’t log in with phone number", "unvB": "Your phone number hasn’t been verified yet, so you can’t log in with it for now. Please log in with your username.", "unvC": "Log in with username", "created": "Account created", "genB": "Your login details were generated for you. Save them before you continue.", "copyAria": "Copy username and password", "goLogin": "Go to log in", "restart": "Start over", "welcome": "Welcome aboard.", "loggedIn": "You’re logged in", "outB": "Log out to try another scenario.", "logout": "Log out", "copied": "Username and password copied", "cpU": "Username: ", "cpP": "Password: ", "banner": "Promo banner slot", "save": "Save credentials", "sEmail": "Send to email", "sImg": "Save as image", "sCopy": "Copy both", "close": "Close", "demoOnly": "Nothing is actually sent or saved in this demo."}};
+function P(k){return PT[L][k];}
 /* ---------- rules ---------- */
 var RU={
-username:{max:14,ph:'Username',icon:'user',check:function(v){return /^[A-Za-z0-9]{6,14}$/.test(v);},msg:'Invalid username format.',
- list:function(v){return [[v.length>=6&&v.length<=14,'Username must be 6 to 14 characters'],[v.length>0&&/^[A-Za-z0-9]*$/.test(v),'Only letters A–Z, a–z and digits 0–9 are allowed']];}},
-password:{max:20,ph:'Password',icon:'lock',pw:1,check:function(v){return v.length>=8&&v.length<=20&&/[A-Z]/.test(v)&&/[a-z]/.test(v)&&/[^A-Za-z0-9 .]/.test(v);},msg:'Invalid password format.',
- list:function(v){return [[v.length>=8&&v.length<=20,'Password must be 8 to 20 characters'],[/[A-Z]/.test(v)&&/[a-z]/.test(v),'Must include at least one uppercase (A–Z) and one lowercase letter (a–z)'],[/[^A-Za-z0-9 .]/.test(v),'Must include at least one special character (spaces and periods excluded)']];}},
-phone:{max:15,ph:'Phone number',icon:'phone',num:1,check:function(v){return /^\d{11}$/.test(v);},msg:'The valid mobile phone number must be 11 digits',hint:'Please ensure the phone number entered is correct to receive rewards smoothly'},
-ref:{max:20,ph:'Referral code',icon:'ref',check:function(v){return v===''||/^\d{6}$/.test(v);},msg:'Invalid referral code format',hint:'Enter referral code (6 digits, e.g. 100003)'}};
+username:{max:14,get ph(){return P('uPh');},icon:'user',check:function(v){return /^[A-Za-z0-9]{6,14}$/.test(v);},get msg(){return P('uMsg');},
+ list:function(v){return [[v.length>=6&&v.length<=14,P('uL1')],[v.length>0&&/^[A-Za-z0-9]*$/.test(v),P('uL2')]];}},
+password:{max:20,get ph(){return P('pwPh');},icon:'lock',pw:1,check:function(v){return v.length>=8&&v.length<=20&&/[A-Z]/.test(v)&&/[a-z]/.test(v)&&/[^A-Za-z0-9 .]/.test(v);},get msg(){return P('pwMsg');},
+ list:function(v){return [[v.length>=8&&v.length<=20,P('pwL1')],[/[A-Z]/.test(v)&&/[a-z]/.test(v),P('pwL2')],[/[^A-Za-z0-9 .]/.test(v),P('pwL3')]];}},
+phone:{max:15,get ph(){return P('phPh');},icon:'phone',num:1,check:function(v){return /^\d{11}$/.test(v);},get msg(){return P('phMsg');},get hint(){return P('phHint');}},
+ref:{max:20,get ph(){return P('refPh');},icon:'ref',check:function(v){return v===''||/^\d{6}$/.test(v);},get msg(){return P('refMsg');},get hint(){return P('refHint');}}};
 var RL={
-uid:{max:20,ph:'Username',icon:'user',check:function(){return true;}},
-pid:{max:15,ph:'Phone number',icon:'phone',num:1,check:function(v){return /^\d{11}$/.test(v);},msg:'The valid mobile phone number must be 11 digits'},
-pw:{max:20,ph:'Password',icon:'lock',pw:1,check:function(){return true;}}};
+uid:{max:20,get ph(){return P('uPh');},icon:'user',check:function(){return true;}},
+pid:{max:15,get ph(){return P('phPh');},icon:'phone',num:1,check:function(v){return /^\d{11}$/.test(v);},get msg(){return P('phMsg');}},
+pw:{max:20,get ph(){return P('pwPh');},icon:'lock',pw:1,check:function(){return true;}}};
 
 /* ---------- ui helpers ---------- */
 var ic={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',ref:'<rect x="3" y="7" width="12" height="12" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>'};
-function svg(k){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E938F" stroke-width="1.6">'+ic[k]+'</svg>';}
-var eyeSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E938F" stroke-width="1.6" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg>';
-var copySvg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2427" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/><path d="M11 12.5h6M11 16h6"/></svg>';
-var eyeOffSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E938F" stroke-width="1.6" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg>';
+function svg(k){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.6">'+ic[k]+'</svg>';}
+var eyeSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.6" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+var copySvg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/><path d="M11 12.5h6M11 16h6"/></svg>';
+var eyeOffSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.6" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg>';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
-var statusBar='<div class="island"></div><div class="status"><span>9:41</span><span style="display:flex;gap:5px;align-items:center"><i style="width:3px;height:6px;background:#1F2427;display:inline-block"></i><i style="width:3px;height:8px;background:#1F2427;display:inline-block"></i><i style="width:3px;height:10px;background:#1F2427;display:inline-block"></i><span style="width:22px;height:11px;border:1.5px solid #1F2427;border-radius:3px;margin-left:4px"></span></span></div>';
-var hdr='<div class="hdr"><svg width="375" height="160" viewBox="0 0 375 160"><circle cx="305" cy="78" r="62" fill="#A8482F" opacity=".9"/><rect x="225" y="92" width="116" height="96" rx="22" fill="#1F2427"/><circle cx="232" cy="44" r="18" fill="#FBF9F4"/></svg><span class="brand">BRAND A</span></div>';
-function fieldHTML(id,r,val,opt){opt=opt||{};return '<div class="fld" id="f-'+id+'"><div class="box">'+svg(r.icon)+'<input id="'+id+'" placeholder="'+r.ph+'" value="'+esc(val)+'" maxlength="'+r.max+'" '+(r.pw?'type="'+(opt.show?'text':'password')+'"':'type="text"')+' '+(r.num?'inputmode="numeric"':'')+' autocomplete="off" spellcheck="false">'+(r.pw?'<button class="eye" type="button" data-eye="'+id+'" aria-label="'+(opt.show?'Hide password':'Show password')+'">'+(opt.show?eyeSvg:eyeOffSvg)+'</button>':'')+'</div><div class="belowwrap"></div></div>';}
+var statusBar='<div class="island"></div><div class="status"><span>9:41</span><span style="display:flex;gap:5px;align-items:center"><i style="width:3px;height:6px;background:#000000;display:inline-block"></i><i style="width:3px;height:8px;background:#000000;display:inline-block"></i><i style="width:3px;height:10px;background:#000000;display:inline-block"></i><span style="width:22px;height:11px;border:1.5px solid #000000;border-radius:3px;margin-left:4px"></span></span></div>';
+function hdrH(){return '<div class="hdr"><span class="brand">'+P('banner')+'</span></div>';}
+function fieldHTML(id,r,val,opt){opt=opt||{};return '<div class="fld" id="f-'+id+'"><div class="box">'+svg(r.icon)+'<input id="'+id+'" placeholder="'+r.ph+'" value="'+esc(val)+'" maxlength="'+r.max+'" '+(r.pw?'type="'+(opt.show?'text':'password')+'"':'type="text"')+' '+(r.num?'inputmode="numeric"':'')+' autocomplete="off" spellcheck="false">'+(r.pw?'<button class="eye" type="button" data-eye="'+id+'" aria-label="'+(opt.show?P('hidePw'):P('showPw'))+'">'+(opt.show?eyeSvg:eyeOffSvg)+'</button>':'')+'</div><div class="belowwrap"></div></div>';}
 function belowHTML(r,val,focused,err){
  if(focused){ if(r.list){return '<div class="chk">'+r.list(val).map(function(x){var st=val.length?(x[0]?'pass':'fail'):'';return '<span class="'+st+'"><i>'+(val.length?(x[0]?'✓':'×'):'•')+'</i>'+x[1]+'</span>';}).join('')+'</div>';}
   if(r.hint)return '<p class="below hint">'+r.hint+'</p>'; return '';}
@@ -347,31 +371,31 @@ function wire(id,r,get,set,errObj,onChange){var el=document.getElementById(id);i
  el.addEventListener('input',function(){var v=el.value;if(r.num){var d=v.replace(/\D/g,'');if(d!==v){el.value=d;v=d;}}if(v.length>r.max){v=v.slice(0,r.max);el.value=v;}set(v);errObj[id]='';paint(id,r,v,true,'');onChange&&onChange();});
  el.addEventListener('blur',function(){focused=false;var v=get();if(v&&!r.check(v)&&r.msg){errObj[id]=r.msg;logEv(S.page==='login'?'loginLen':'blur');}paint(id,r,v,false,errObj[id]);onChange&&onChange();});
  paint(id,r,get(),false,errObj[id]);}
-function clearOverlays(){phoneEl.querySelectorAll('.toast,.dlg,.dim').forEach(function(n){n.remove();});}
-function showToast(msg){clearOverlays();var d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" style="flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6" stroke-linecap="round"/></svg><span>'+msg+'</span>';phoneEl.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},2800);}
+function clearOverlays(){phoneEl.querySelectorAll('.toast,.dlg,.dim,.bs').forEach(function(n){n.remove();});}
+function showToast(msg){clearOverlays();var d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="2" style="flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6" stroke-linecap="round"/></svg><span>'+msg+'</span>';phoneEl.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},2800);}
 function showDialog(title,body,cta,fn){clearOverlays();var dim=document.createElement('div');dim.className='dim';var d=document.createElement('div');d.className='dlg';d.setAttribute('role','dialog');d.innerHTML='<h4>'+title+'</h4><div class="warn">!</div><p>'+body+'</p><button class="cta" type="button" id="dlgcta">'+cta+'</button>';phoneEl.appendChild(dim);phoneEl.appendChild(d);document.getElementById('dlgcta').onclick=function(){clearOverlays();fn();};}
 
 /* ---------- sign-up ---------- */
 function suRequired(){return S.su.tab==='user'?['username','password','phone']:['phone'];}
 function suValid(){var s=S.su;var ok=suRequired().every(function(k){return s.v[k]&&RU[k].check(s.v[k])&&!s.err[k];});return ok&&!s.err.ref&&RU.ref.check(s.v.ref);}
 function renderSignup(){var s=S.su,u=s.tab==='user';
- phoneEl.innerHTML=statusBar+hdr+'<div class="sheet"><div class="title">Sign up</div><div class="tabs"><button type="button" class="tab'+(u?' on':'')+'" data-tab="user">Username</button><button type="button" class="tab'+(!u?' on':'')+'" data-tab="phone">Phone</button></div>'+
+ phoneEl.innerHTML=statusBar+hdrH()+'<div class="sheet"><div class="title">'+P('su')+'</div><div class="tabs"><button type="button" class="tab'+(!u?' on':'')+'" data-tab="phone">'+P('tPhone')+'</button><button type="button" class="tab'+(u?' on':'')+'" data-tab="user">'+P('tUser')+'</button></div>'+
  (u?fieldHTML('username',RU.username,s.v.username)+fieldHTML('password',RU.password,s.v.password,{show:S.shown}):'')+
  fieldHTML('phone',RU.phone,s.v.phone)+
- '<button type="button" class="reflab" id="reft">Referral code (optional) <span>'+(s.refOpen?'▴':'▾')+'</span></button>'+(s.refOpen?fieldHTML('ref',RU.ref,s.v.ref):(s.err.ref?'<p class="below err" style="margin:6px 22px 0">'+s.err.ref+'</p>':''))+
- '<p class="terms">By tapping Sign up, you accept our <b>Terms</b>.</p><button type="button" class="cta" id="go">Sign up</button><p class="alt">Have an account? <button type="button" data-goto="login">Log in</button></p></div>';
+ '<button type="button" class="reflab" id="reft">'+P('refOpt')+' <span>'+(s.refOpen?'▴':'▾')+'</span></button>'+(s.refOpen?fieldHTML('ref',RU.ref,s.v.ref):(s.err.ref?'<p class="below err" style="margin:6px 22px 0">'+s.err.ref+'</p>':''))+
+ '<p class="terms">'+P('terms')+'</p><button type="button" class="cta" id="go">'+P('su')+'</button><p class="alt">'+P('haveAcc')+' <button type="button" data-goto="login">'+P('li')+'</button></p></div>';
  var go=document.getElementById('go');var was=suValid();
  function upd(){var v=suValid();go.disabled=!v;if(v&&!was)logEv('enable');was=v;}
  ['username','password','phone','ref'].forEach(function(k){wire(k,RU[k],function(){return s.v[k];},function(v){s.v[k]=v;},s.err,upd);});
  go.disabled=!suValid();
  document.getElementById('reft').onclick=function(){s.refOpen=!s.refOpen;renderSignup();};
  go.onclick=function(){if(!suValid())return;
-  if(u&&ACC.user[s.v.username.toLowerCase()]){showToast('This username is unavailable. Please try a different one.');logEv('taken');return;}
+  if(u&&ACC.user[s.v.username.toLowerCase()]){showToast(P('taken'));logEv('taken');return;}
   var dup=phoneUsed(s.v.phone);
   if(u){addAcct(s.v.username,s.v.password,s.v.phone,false);S.signupKind='user';S.page='done';render();logEv('signup');}else{S.page='otp';render();logEv('otp');}
   if(dup)logEv('dupok');};
  bindCommon();}
-function renderOtp(){phoneEl.innerHTML=statusBar+hdr+'<div class="sheet"><div class="title">Verify your phone</div><p class="sub">Enter the 6-digit code sent to '+esc(S.su.v.phone)+'</p><div class="otp">'+[0,1,2,3,4,5].map(function(i){return '<input inputmode="numeric" maxlength="1" data-i="'+i+'" aria-label="Digit '+(i+1)+'">';}).join('')+'</div><button type="button" class="cta" id="vf" disabled>Verify</button><p class="alt"><button type="button" data-goto="signup">Back</button></p></div>';
+function renderOtp(){phoneEl.innerHTML=statusBar+hdrH()+'<div class="sheet"><div class="title">'+P('otpT')+'</div><p class="sub">'+P('otpS1')+''+esc(S.su.v.phone)+''+P('otpS2')+'</p><div class="otp">'+[0,1,2,3,4,5].map(function(i){return '<input inputmode="numeric" maxlength="1" data-i="'+i+'" aria-label="'+P('digit').replace('{n}',i+1)+'">';}).join('')+'</div><button type="button" class="cta" id="vf" disabled>'+P('verify')+'</button><p class="alt"><button type="button" data-goto="signup">'+P('back')+'</button></p></div>';
  var ins=[].slice.call(phoneEl.querySelectorAll('.otp input')),vf=document.getElementById('vf');
  ins.forEach(function(el,i){el.oninput=function(){el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&ins[i+1])ins[i+1].focus();vf.disabled=!ins.every(function(x){return x.value;});};el.onkeydown=function(e){if(e.key==='Backspace'&&!el.value&&ins[i-1])ins[i-1].focus();};});
  ins[0].focus();vf.onclick=function(){S.gen=genCreds(S.su.v.phone);addAcct(S.gen.u,S.gen.p,S.su.v.phone,true);S.signupKind='phone';S.page='done';render();logEv('gen');};bindCommon();}
@@ -383,9 +407,9 @@ function genCreds(ph){var A='abcdefghjkmnpqrstuvwxyz23456789',U='ABCDEFGHJKMNPQR
 function enterLogin(){var st=S.stored;S.li={tab:st?st.method:'user',user:{id:'',pw:'',chk:false,pre:false},phone:{id:'',pw:'',chk:false,pre:false},err:{}};
  if(st){var c=S.li[st.method];c.id=st.id;c.pw=st.pw;c.chk=true;c.pre=true;}S.page='login';S.shown=false;render();if(st)logEv('restore');}
 function renderLogin(){var l=S.li,isP=l.tab==='phone',c=l[l.tab],idK=isP?'pid':'uid';
- phoneEl.innerHTML=statusBar+hdr+'<div class="sheet"><div class="title">Log in</div><div class="tabs"><button type="button" class="tab'+(!isP?' on':'')+'" data-tab="user">Username</button><button type="button" class="tab'+(isP?' on':'')+'" data-tab="phone">Phone</button></div>'+
+ phoneEl.innerHTML=statusBar+hdrH()+'<div class="sheet"><div class="title">'+P('li')+'</div><div class="tabs"><button type="button" class="tab'+(isP?' on':'')+'" data-tab="phone">'+P('tPhone')+'</button><button type="button" class="tab'+(!isP?' on':'')+'" data-tab="user">'+P('tUser')+'</button></div>'+
  fieldHTML(idK,RL[idK],c.id)+fieldHTML('pw',RL.pw,c.pw,{show:S.shown&&!c.pre})+
- '<div class="rem"><label><input type="checkbox" id="rem" '+(c.chk?'checked':'')+'>Remember Login</label><button type="button" class="link" id="forgot">Forgot Login Credentials?</button></div><button type="button" class="cta" id="go">Log in</button><p class="alt">No account yet? <button type="button" data-goto="signup">Sign up</button></p></div>';
+ '<div class="rem"><label><input type="checkbox" id="rem" '+(c.chk?'checked':'')+'>'+P('rem')+'</label><button type="button" class="link" id="forgot">'+P('forgot')+'</button></div><button type="button" class="cta" id="go">'+P('li')+'</button><p class="alt">'+P('noAcc')+' <button type="button" data-goto="signup">'+P('su')+'</button></p></div>';
  var go=document.getElementById('go');function upd(){go.disabled=!(c.id&&c.pw&&!l.err[idK]);}
  wire(idK,RL[idK],function(){return c.id;},function(v){c.id=v;},l.err,upd);
  wire('pw',RL.pw,function(){return c.pw;},function(v){c.pw=v;c.pre=false;},l.err,upd);upd();
@@ -393,24 +417,31 @@ function renderLogin(){var l=S.li,isP=l.tab==='phone',c=l[l.tab],idK=isP?'pid':'
  document.getElementById('rem').onchange=function(e){c.chk=e.target.checked;if(!c.chk){if(S.stored&&S.stored.method===l.tab){S.stored=null;logEv('remOff');}else logEv('remOther');}};
  go.onclick=function(){if(go.disabled)return;
   var a=isP?ACC.phone[c.id]:null,owner=isP?(a&&a.owner):(ACC.user[c.id.toLowerCase()]?c.id.toLowerCase():null);
-  function lockDlg(){showDialog('Too many attempts','You’ve reached the maximum number of attempts.','Recover username or password',function(){S.locked[owner]=false;S.fails[owner]=0;logEv('recover');renderLogin();});}
-  function bad(){showToast(isP?'Phone number or password is incorrect. Please try again.':'Username or password incorrect, Please try again');logEv('generic');}
+  function lockDlg(){showDialog(P('lockT'),P('lockB'),P('lockC'),function(){S.locked[owner]=false;S.fails[owner]=0;logEv('recover');renderLogin();});}
+  function bad(){showToast(isP?P('badP'):P('badU'));logEv('generic');}
   if(owner&&S.locked[owner]){logEv('lockedTry');lockDlg();return;}
   if(!owner){bad();return;}
   if(ACC.user[owner].pw!==c.pw){S.fails[owner]=(S.fails[owner]||0)+1;if(S.fails[owner]>=5){S.locked[owner]=true;logEv('lock');lockDlg();return;}bad();return;}
-  if(isP&&(!a.verified||!a.unique)){logEv('unverified');showDialog('Can’t log in with phone number','Your phone number hasn’t been verified yet, so you can’t log in with it for now. Please log in with your username.','Log in with username',function(){l.tab='user';renderLogin();});return;}
+  if(isP&&(!a.verified||!a.unique)){logEv('unverified');showDialog(P('unvT'),P('unvB'),P('unvC'),function(){l.tab='user';renderLogin();});return;}
   S.fails[owner]=0;if(c.chk){S.stored={method:l.tab,id:c.id,pw:c.pw};logEv('saved');}logEv('ok');S.page='done';S.signupKind='';render();};
  bindCommon();}
 
 /* ---------- done ---------- */
 function renderDone(){var k=S.signupKind,body;
- if(k==='phone')body='<div class="okc">✓</div><h3>Account created</h3><p>Your login details were generated for you. Save them before you continue.</p><div class="cred"><div class="rows"><div class="row"><small>Username</small><b id="gu">'+S.gen.u+'</b></div><div class="row"><small>Password</small><b id="gp">'+esc(S.gen.p)+'</b></div></div><button type="button" class="cp" id="cpall" aria-label="Copy username and password">'+copySvg+'</button></div><p class="copied" id="cpmsg" aria-live="polite"></p><button type="button" class="cta" data-goto="login">Go to log in</button><button type="button" class="cta sec" id="reset">Start over</button>';
- else if(k==='user')body='<div class="okc">✓</div><h3>Account created</h3><p>Welcome aboard.</p><button type="button" class="cta" data-goto="login">Go to log in</button><button type="button" class="cta sec" id="reset">Start over</button>';
- else body='<div class="okc">✓</div><h3>You’re logged in</h3><p>Log out to try another scenario.</p><button type="button" class="cta" id="out">Log out</button><button type="button" class="cta sec" id="reset">Start over</button>';
- phoneEl.innerHTML=statusBar+hdr+'<div class="sheet"><div class="done">'+body+'</div></div>';
+ if(k==='phone')body='<div class="okc">✓</div><h3>'+P('created')+'</h3><p>'+P('genB')+'</p><div class="cred"><div class="rows"><div class="row"><small>'+P('tUser')+'</small><b id="gu">'+S.gen.u+'</b></div><div class="row"><small>'+P('pwPh')+'</small><b id="gp">'+esc(S.gen.p)+'</b></div></div><button type="button" class="cp" id="cpall" aria-label="'+P('copyAria')+'">'+copySvg+'</button></div><p class="copied" id="cpmsg" aria-live="polite"></p><button type="button" class="cta" id="savebs">'+P('save')+'</button><button type="button" class="cta sec" data-goto="login">'+P('goLogin')+'</button><p class="alt"><button type="button" id="reset">'+P('restart')+'</button></p>';
+ else if(k==='user')body='<div class="okc">✓</div><h3>'+P('created')+'</h3><p>'+P('welcome')+'</p><button type="button" class="cta" data-goto="login">'+P('goLogin')+'</button><button type="button" class="cta sec" id="reset">'+P('restart')+'</button>';
+ else body='<div class="okc">✓</div><h3>'+P('loggedIn')+'</h3><p>'+P('outB')+'</p><button type="button" class="cta" id="out">'+P('logout')+'</button><button type="button" class="cta sec" id="reset">'+P('restart')+'</button>';
+ phoneEl.innerHTML=statusBar+hdrH()+'<div class="sheet"><div class="done">'+body+'</div></div>';
  var out=document.getElementById('out');if(out)out.onclick=enterLogin;
  document.getElementById('reset').onclick=function(){var lg=S.log;S=fresh();S.log=lg;enterLogin();};
- var cp=document.getElementById('cpall');if(cp)cp.onclick=function(){var tx='Username: '+S.gen.u+'\nPassword: '+S.gen.p;try{navigator.clipboard.writeText(tx);}catch(e){}cp.classList.add('ok');document.getElementById('cpmsg').textContent='Username and password copied';logEv('copyBoth');};
+ var cp=document.getElementById('cpall');if(cp)cp.onclick=function(){var tx=P('cpU')+S.gen.u+'\n'+P('cpP')+S.gen.p;try{var pr=navigator.clipboard.writeText(tx);if(pr&&pr.catch)pr.catch(function(){});}catch(e){}cp.classList.add('ok');document.getElementById('cpmsg').textContent=P('copied');logEv('copyBoth');};
+ var sb=document.getElementById('savebs');if(sb)sb.onclick=function(){clearOverlays();var dim=document.createElement('div');dim.className='dim';var d=document.createElement('div');d.className='bs';d.setAttribute('role','dialog');
+  var ico={mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',cp:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/>'};
+  function ic2(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ico[k]+'</svg>';}
+  d.innerHTML='<div class="hd"><span>'+P('save')+'</span><button type="button" id="bsx" aria-label="'+P('close')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+   '<button type="button" class="op" data-op="mail">'+ic2('mail')+P('sEmail')+'</button><button type="button" class="op" data-op="img">'+ic2('img')+P('sImg')+'</button><button type="button" class="op" data-op="cp">'+ic2('cp')+P('sCopy')+'</button>';
+  phoneEl.appendChild(dim);phoneEl.appendChild(d);logEv('saveSheet');dim.onclick=clearOverlays;document.getElementById('bsx').onclick=clearOverlays;
+  d.querySelectorAll('.op').forEach(function(o){o.onclick=function(){var k=o.getAttribute('data-op');clearOverlays();if(k==='cp'){cp.click();}else{document.getElementById('cpmsg').textContent=P('demoOnly');}};});};
  bindCommon();}
 
 /* ---------- common ---------- */
@@ -421,7 +452,7 @@ function bindCommon(){
  phoneEl.querySelectorAll('[data-goto]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-goto');if(g==='login')enterLogin();else{S.page='signup';render();}};});
  phoneEl.querySelectorAll('[data-eye]').forEach(function(b){b.onmousedown=function(e){e.preventDefault();};b.onclick=function(){var id=b.getAttribute('data-eye'),el=document.getElementById(id);
   if(S.page==='login'){var c=S.li[S.li.tab];if(c.pre){c.pw='';c.pre=false;el.value='';el.type='password';el.focus();logEv('eyeClear');document.getElementById('go').disabled=true;return;}}
-  var ss=el.selectionStart,se=el.selectionEnd,hadF=document.activeElement===el;S.shown=!S.shown;el.type=S.shown?'text':'password';if(hadF){var a=ss==null?el.value.length:ss,z=se==null?el.value.length:se;var fix=function(){try{el.focus();el.setSelectionRange(a,z);}catch(e){}};fix();setTimeout(fix,0);}b.innerHTML=S.shown?eyeSvg:eyeOffSvg;b.setAttribute('aria-label',S.shown?'Hide password':'Show password');};});}
+  var ss=el.selectionStart,se=el.selectionEnd,hadF=document.activeElement===el;S.shown=!S.shown;el.type=S.shown?'text':'password';if(hadF){var a=ss==null?el.value.length:ss,z=se==null?el.value.length:se;var fix=function(){try{el.focus();el.setSelectionRange(a,z);}catch(e){}};fix();setTimeout(fix,0);}b.innerHTML=S.shown?eyeSvg:eyeOffSvg;b.setAttribute('aria-label',S.shown?P('hidePw'):P('showPw'));};});}
 function render(){clearOverlays();if(S.page==='signup')renderSignup();else if(S.page==='otp')renderOtp();else if(S.page==='done')renderDone();else renderLogin();if(document.getElementById('tries')&&curG()!==G)drawTries();}
 
 /* ---------- scenarios ---------- */
