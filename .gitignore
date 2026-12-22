@@ -1,3 +1,5 @@
 dist/
 .wrangler/
 node_modules/
+__fs
+__pycache__/
