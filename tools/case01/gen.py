@@ -101,6 +101,7 @@ CSS = r'''<style id="mk-css">
 /* phones: tap a mockup to see it full size */.mk-zoom{display:none;position:fixed;inset:0;z-index:100;background:#FFF;flex-direction:column}.mk-zoom.on{display:flex}.mk-zoom .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #E6E4DF;font-size:13px;color:#6B6B6B}.mk-zoom .bar button{flex:none;width:40px;height:40px;border-radius:999px;border:0;background:#F5F4F0;color:#000;font-size:16px;cursor:pointer}.mk-zoom .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:20px}
 @media (max-width:760px){.mk-fit{cursor:zoom-in}.mk-fit::after{content:'＋ 點一下放大';display:block;margin-top:8px;font-size:12px;font-weight:700;color:#C2410C}html[lang=en] .mk-fit::after{content:'+ Tap to enlarge'}}
 /* iOS Safari: keep text at its set size (no auto text inflation) */html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* numbered lists: text line as tall as the 28px number circle, so the first line lines up in every browser */li>span[style*="width: 28px; height: 28px; border-radius: 50%"]+span{line-height:28px}
 /* NOVA hi-fi sign-up (self-initiated) */
 .nv-tag{display:inline-flex;align-self:flex-start;margin-top:12px;padding:4px 10px;border-radius:6px;background:#F5F4F0;color:#6B6B6B;font-size:12px;font-weight:700;cursor:default}
 .nv-shots{display:flex;flex-direction:column;gap:12px}
