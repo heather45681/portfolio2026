@@ -258,5 +258,26 @@ setEn: () => { try { window.localStorage.setItem('fifi-lang', 'en'); } catch (e)
 
 DC.mount(Component);
 </script>
+<script id="pf-track">/* portfolio tracking (Clarity): ?ref= per application, and key clicks. Events start with pf_ so they don't mix with the health-check tool. */
+(function(){
+function c(){try{if(window.clarity)window.clarity.apply(null,arguments);}catch(e){}}
+var ref=null;
+try{var q=new URLSearchParams(location.search).get('ref');if(q){ref=q.slice(0,40).replace(/[^\w-]/g,'');sessionStorage.setItem('pf_ref',ref);}else{ref=sessionStorage.getItem('pf_ref');}}catch(e){}
+if(ref)c('set','pf_ref',ref);
+var onWork=/work0\d/.test(location.pathname);
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+ var h=a.getAttribute('href')||'',m=h.match(/work0([123])/);
+ if(m&&!onWork){c('set','pf_case','0'+m[1]);c('event','pf_case_open');}
+ else if(a.classList.contains('nv-jump')){c('event','pf_hifi_jump');}
+ else if(/prototype/.test(h)){c('event','pf_prototype_open');}
+ else if(/drive\.google\.com/.test(h)){c('event','pf_resume_click');}
+ else if(/^mailto:/i.test(h)){c('set','pf_contact','email');c('event','pf_contact_click');}
+ else if(/linkedin\.com/i.test(h)){c('set','pf_contact','linkedin');c('event','pf_contact_click');}
+},true);
+var seen=false;
+function chk(){if(seen)return;var s=document.getElementById('hifi');if(!s)return;var r=s.getBoundingClientRect();if(r.top<innerHeight*0.6&&r.bottom>0){seen=true;c('event','pf_hifi_view');}}
+addEventListener('scroll',chk,{passive:true});addEventListener('load',chk);
+})();</script>
 </body>
 </html>

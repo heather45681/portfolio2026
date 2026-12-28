@@ -45,3 +45,10 @@ kill %1; rm __fs
 | `proto2.py`, `proto3.py` | prototype scenarios (login, lock, sign-up, OTP, saved credentials) in zh and en |
 
 The server and the check must run in the same shell command: background processes are stopped between commands.
+
+## track/ — portfolio tracking (Clarity)
+
+`track/pf-track.html` is one script on index, work01–03, side-project and prototype. `python3 tools/track/inject.py .` puts it before `</body>` of every page except work01, which gets it from `gen.py`. Change the script there, then run both.
+
+- `?ref=<name>` on any portfolio URL (one name per application, e.g. `?ref=wonder`) sets the Clarity tag `pf_ref`; it stays for the rest of that visit.
+- Events: `pf_case_open` (tag `pf_case` 01/02/03, from the home page), `pf_hifi_jump`, `pf_hifi_view`, `pf_prototype_open`, `pf_resume_click`, `pf_contact_click` (tag `pf_contact` email/linkedin). Case 01 also has `mockup_zoom`.

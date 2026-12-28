@@ -1,3 +1,4 @@
+import os
 # Builds the HTML phone mockups for work01.html (zh + en) from the Figma visual page,
 # using the portfolio site's Design Token. Run: python3 gen.py <repo_dir>
 import re, subprocess, sys
@@ -431,6 +432,11 @@ for note, L in [('示意圖，依實際設計重新繪製，不含品牌素材�
     a = f'<p class="mk-note" style="margin-top:12px">{note}</p>'
     i = s.index(a, h) + len(a)
     s = s[:i] + f'<a class="nv-jump" href="#hifi">{NOVA_T[L]["jump"]}</a>' + s[i:]
+# portfolio tracking (shared with the other portfolio pages, see tools/track)
+_snip = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'track', 'pf-track.html'), encoding='utf-8').read().strip()
+s = re.sub(r'\n?<script id="pf-track">.*?</script>', '', s, flags=re.S)
+assert s.count('</body>') == 1
+s = s.replace('</body>', _snip + '\n</body>')
 assert '{{' not in re.sub(r'\{\{[a-zA-Z0-9_. ]+\}\}', '', s), 'stray braces'
 open(f'{REPO}/work01.html', 'w', encoding='utf-8').write(s)
 print('ok', len(src), '->', len(s), 'imgs left:', s.count('18d2d9336b'), s.count('9bb146914b'), s.count('867be16b9a'))
