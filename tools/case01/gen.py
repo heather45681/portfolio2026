@@ -100,6 +100,17 @@ CSS = r'''<style id="mk-css">
 /* results: the before value is smaller so the after value carries the line */.mk-from{font-size:.5em;font-weight:700;color:#A3A3A3;letter-spacing:0}
 /* phones: tap a mockup to see it full size */.mk-zoom{display:none;position:fixed;inset:0;z-index:100;background:#FFF;flex-direction:column}.mk-zoom.on{display:flex}.mk-zoom .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #E6E4DF;font-size:13px;color:#6B6B6B}.mk-zoom .bar button{flex:none;width:40px;height:40px;border-radius:999px;border:0;background:#F5F4F0;color:#000;font-size:16px;cursor:pointer}.mk-zoom .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:20px}
 @media (max-width:760px){.mk-fit{cursor:zoom-in}.mk-fit::after{content:'＋ 點一下放大';display:block;margin-top:8px;font-size:12px;font-weight:700;color:#C2410C}html[lang=en] .mk-fit::after{content:'+ Tap to enlarge'}}
+/* NOVA hi-fi sign-up (self-initiated) */
+.nv-tag{display:inline-flex;align-self:flex-start;margin-top:12px;padding:4px 10px;border-radius:6px;background:#F5F4F0;color:#6B6B6B;font-size:12px;font-weight:700;cursor:default}
+.nv-shots{display:flex;flex-direction:column;gap:12px}
+.nv-shots img{display:block;width:100%;height:auto;cursor:zoom-in}
+.nv-row{display:grid;grid-template-columns:2.7fr 1fr 1fr;gap:12px;align-items:end}
+.nv-cap{font-size:12px;color:#6B6B6B;margin:0}
+.nv-jump{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#C2410C;text-decoration:none}
+.nv-jump:hover{text-decoration:underline}
+.nv-cards li:last-child{grid-column:1/-1}
+@media (max-width:760px){.nv-row{grid-template-columns:1fr 1fr}.nv-row img:first-child{grid-column:1/-1}}
+
 </style>
 <script>(function(){/* mockups scale down as one picture (like the old images): on wide screens one shared scale so phones match; on phones each block fits its own width */function fit(){var m=innerWidth<=760,fs=[].slice.call(document.querySelectorAll('.mk-fit')),z=1;fs.forEach(function(f){var i=f.firstElementChild;if(i){i.style.zoom=1;i.style.width='';}});fs.forEach(function(f){var i=f.firstElementChild;f._z=(i&&i.scrollWidth)?Math.min(1,f.clientWidth/i.scrollWidth):1;if(!f.classList.contains('solo'))z=Math.min(z,f._z);});fs.forEach(function(f){var i=f.firstElementChild;if(!i)return;var k=(m||f.classList.contains('solo'))?f._z:z;i.style.width=(f.clientWidth/k)+'px';if(k<1)i.style.zoom=k;});}addEventListener('resize',fit);addEventListener('load',fit);document.addEventListener('DOMContentLoaded',function(){fit();new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.body,{childList:true,subtree:true});});if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',function(){requestAnimationFrame(fit)});}setTimeout(fit,800);})();</script>
 <script>(function(){var ov;function en(){return document.documentElement.lang==='en';}
@@ -393,6 +404,31 @@ for a, b in [('1.36', '1.11'), ('22–33%', '91%')]:
     s = s.replace(f'>{a} → {b}<', f'><span class="mk-from">{a} →</span> {b}<')
 # share preview uses the new cover
 s = s.replace('https://fifilee-design.com/img/5a12622855edc63d02846815d123024b.png', 'https://fifilee-design.com/img/case01-cover-zh.png')
+NOVA_T = {"zh": {"h": "延伸練習：同一份規格，做成完整的註冊頁", "tag": "自主練習・非上線畫面", "p": "Banner 規格是我訂的，但當時的視覺由品牌團隊製作。為了練習從規格到成品的整段工作，我虛構了品牌 NOVA，用同一份版位規格，自己完成新會員迎賓的 Banner 與註冊頁：桌機、手機各一套，Light 與 Dark 都有。畫面中的禮物盒由 AI 生成，版位、構圖、配色分工與文字層級由我決定並驗收。", "alt": ["NOVA 註冊頁，桌機 Light", "NOVA 註冊頁，桌機 Dark", "NOVA 註冊頁，手機 Light", "NOVA 註冊頁，手機 Dark"], "cap": "點圖可放大。品牌 NOVA 為虛構。", "cards": [["配色分工", "藍色只留給能點的地方（按鈕、Tab、連結），沿用產品主色；紫色負責品牌，和藍色是鄰近色，同畫面不打架又分得出主次；金色代表獎勵，用在緞帶、星星和標籤邊框。Light 背景從淺藍漸變到淡紫，把介面的藍接到品牌的紫。"], ["規格怎麼落實", "文字只放在安全區，避開頂部 40px 的關閉按鈕和底部的輪播點；主體下緣用漸層淡出，不硬切；Light、Dark 各一套，桌機和手機各自構圖。"], ["對比度檢查", "主標在 Light 背景上 12.7:1、標籤白字 7.0:1，都達到 WCAG AA。表單主色藍配白字只有 2.7:1，未達 4.5:1，建議調深到 #0077CC（4.7:1）。"]], "jump": "另有一組高擬真註冊頁定稿（延伸練習）↓"}, "en": {"h": "Side study: the same spec, taken to a finished sign-up page", "tag": "Self-initiated · not a shipped screen", "p": "I wrote the banner spec, but the brand team made the visuals at the time. To practise the whole path from spec to finished screen, I invented a brand, NOVA, and used the same slot spec to design a new-member welcome banner and sign-up page myself: desktop and phone, each in light and dark. The gift box is AI-generated; the layout, composition, colour roles and type hierarchy are my decisions, and I checked the result.", "alt": ["NOVA sign-up page, desktop light", "NOVA sign-up page, desktop dark", "NOVA sign-up page, phone light", "NOVA sign-up page, phone dark"], "cap": "Click an image to enlarge. NOVA is a fictional brand.", "cards": [["Colour roles", "Blue is kept for what you can tap (buttons, tabs, links) and stays the product colour. Violet carries the brand: it sits next to blue on the wheel, so the two live together but still read as primary and secondary. Gold means reward: the ribbon, stars and tag border. The light background shifts from pale blue to lilac, bridging the interface blue and the brand violet."], ["Spec, applied", "Text stays inside the safe area, clear of the close button in the top 40px and the carousel dots at the bottom. The subject fades out at the bottom instead of a hard cut. Light and dark each get their own set, with separate desktop and phone layouts."], ["Contrast check", "The headline on the light background is 12.7:1 and white on the tag is 7.0:1, both WCAG AA. White on the form blue is only 2.7:1, short of 4.5:1, so I suggested darkening it to #0077CC (4.7:1)."]], "jump": "Also: a polished hi-fi sign-up page (side study) ↓"}}
+def nova(L):
+    t = NOVA_T[L]
+    f = ['img/nova-desktop-light.webp', 'img/nova-desktop-dark.webp', 'img/nova-phone-light.webp', 'img/nova-phone-dark.webp']
+    wh = [(1600, 1280), (1600, 1280), (750, 1624), (750, 1624)]
+    im = lambda i: f'<img src="{f[i]}" alt="{t["alt"][i]}" width="{wh[i][0]}" height="{wh[i][1]}" loading="lazy" onClick="{{{{openZoom}}}}">'
+    hfont = "'Noto Sans TC', sans-serif; font-size: 32px; font-weight: 900" if L == 'zh' else "'Bricolage Grotesque', 'Noto Sans TC', sans-serif; font-size: 32px; font-weight: 800"
+    cards = ''.join(f'<li><b>{a}</b>{b}</li>' for a, b in t['cards'])
+    return ('\n<section id="hifi" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 0; display: flex; flex-wrap: wrap; gap: 48px">\n'
+            f'<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: {hfont}">{t["h"]}</h2><span class="nv-tag">{t["tag"]}</span></div>\n'
+            '<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">\n'
+            f'<p style="margin: 0">{t["p"]}</p>\n'
+            f'<div class="nv-shots">{im(0)}<div class="nv-row">{im(1)}{im(2)}{im(3)}</div><p class="nv-cap">{t["cap"]}</p></div>\n'
+            f'<ul class="mk-judg nv-cards">{cards}</ul>\n</div>\n</section>\n')
+
+# NOVA section right after the banner-spec section, and a jump link under the hero
+for L, alt in [('zh', '註冊流程 Banner 規格示意：三種版位尺寸與安全區'), ('en', 'Sign-up banner spec: three slot sizes and safe areas')]:
+    assert s.count(f'alt="{alt}"') == 1
+    i = s.index(f'alt="{alt}"'); j = s.index('</section>', i) + len('</section>')
+    s = s[:j] + '\n' + nova(L) + s[j:]
+for note, L in [('示意圖，依實際設計重新繪製，不含品牌素材與公司資料。', 'zh'), ('Redrawn from the real design, without brand assets or company data.', 'en')]:
+    h = s.index('mk-stage hero', s.index('<sc-if value="{{is' + ('Zh' if L == 'zh' else 'En') + '}}"'))
+    a = f'<p class="mk-note" style="margin-top:12px">{note}</p>'
+    i = s.index(a, h) + len(a)
+    s = s[:i] + f'<a class="nv-jump" href="#hifi">{NOVA_T[L]["jump"]}</a>' + s[i:]
 assert '{{' not in re.sub(r'\{\{[a-zA-Z0-9_. ]+\}\}', '', s), 'stray braces'
 open(f'{REPO}/work01.html', 'w', encoding='utf-8').write(s)
 print('ok', len(src), '->', len(s), 'imgs left:', s.count('18d2d9336b'), s.count('9bb146914b'), s.count('867be16b9a'))

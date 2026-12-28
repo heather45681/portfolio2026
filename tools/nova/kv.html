@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NOVA sign-up — hi-fi</title>
+<style>
+@import url('/__fs/poppins/600.css');@import url('/__fs/poppins/700.css');@import url('/__fs/poppins/800.css');
+@import url('/__fs/inter/400.css');@import url('/__fs/inter/500.css');@import url('/__fs/inter/600.css');@import url('/__fs/inter/700.css');
+@import url('/__fs/noto-sans-tc/900.css');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;font-family:Inter,'Noto Sans TC',sans-serif}
+
+/* ---------- theme tokens (from the KV colour notes) ---------- */
+.nv{--title:#1A1A1A;--sub:#6B6F7B;--ph:#A3A7B3;--in-bg:#FFF;--in-bd:#E4E6EE;--pri:#00A3FF;
+  --h:#1A1446;--slogan:#5A34BE;--stroke:transparent;--dot:rgba(26,20,70,.18);--dot-on:#6C2BD9;--icon:#1A1446;
+  position:relative;overflow:hidden;color:var(--title)}
+.nv.dark{--title:#FFF;--sub:#A0A6BA;--ph:#8A90A6;--in-bg:rgba(255,255,255,.07);--in-bd:rgba(255,255,255,.18);
+  --h:#FFF;--slogan:#FFF;--stroke:#1E0C46;--dot:rgba(255,255,255,.3);--dot-on:#F6C95E;--icon:#FFF}
+.nv .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+
+/* ---------- banner type ---------- */
+.kv-t{display:flex;flex-direction:column;align-items:center;text-align:center}
+.slogan{font:700 16px/1.2 Poppins,sans-serif;color:var(--slogan);-webkit-text-stroke:3px var(--stroke);paint-order:stroke fill}
+.word{font:800 42px/1 Poppins,sans-serif;letter-spacing:.02em;margin-top:2px;display:flex;align-items:flex-start;gap:3px}
+.word b{background:linear-gradient(180deg,#8C5BEA,#5A34BE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .word b{background:linear-gradient(180deg,#FFE28C,#E8AA3C);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 0 #1E0C46) drop-shadow(1px 1px 0 #1E0C46) drop-shadow(-1px -1px 0 #1E0C46)}
+.word svg{width:18px;height:18px;margin-top:3px}
+.tag{margin-top:10px;padding:5px 16px 6px;border:2px solid #F6C95E;border-radius:6px;background:linear-gradient(90deg,#6C2BD9,#C93BC4);
+  font:800 22px/1.15 Poppins,sans-serif;color:#FFF;letter-spacing:.01em}
+.head{margin-top:12px;font:900 30px/1.16 'Noto Sans TC',sans-serif;color:var(--h);-webkit-text-stroke:5px var(--stroke);paint-order:stroke fill}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--dot)}
+.dots i.on{width:16px;background:var(--dot-on)}
+.gift{display:block}
+
+/* ---------- form ---------- */
+.form h2{font:700 20px/1.3 Inter,sans-serif;color:var(--title);text-align:center}
+.tabs{display:flex;margin-top:18px;border-bottom:1px solid var(--in-bd)}
+.tabs span{flex:1;text-align:center;padding:0 0 10px;font:500 14px/1 Inter,sans-serif;color:var(--sub)}
+.tabs span.on{color:var(--title);font-weight:600;box-shadow:inset 0 -2px 0 var(--pri)}
+.inp{margin-top:20px;height:44px;border:1px solid var(--in-bd);background:var(--in-bg);border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 14px;font:400 14px Inter,sans-serif;color:var(--ph)}
+.inp svg{width:16px;height:16px;flex:none}
+.ref{margin-top:12px;font:400 12px Inter,sans-serif;color:var(--sub);display:flex;align-items:center;gap:4px}
+.terms{margin-top:16px;font:400 11.5px/1.5 Inter,sans-serif;color:var(--sub)}
+.terms a,.alt a{color:var(--pri);font-weight:500;text-decoration:none}
+.cta{margin-top:20px;height:44px;border-radius:8px;background:var(--pri);color:#FFF;font:600 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.alt{margin-top:16px;text-align:center;font:400 13px Inter,sans-serif;color:var(--sub)}
+.x{position:absolute;width:28px;height:28px;display:flex;align-items:center;justify-content:center;z-index:3}
+.x svg{width:18px;height:18px}
+
+/* ---------- desktop 800x640 ---------- */
+.d{width:800px;height:640px;border-radius:16px}
+.d .bg{background-image:url(bg_desktop_light_1600x1280.jpg)}
+.d.dark .bg{background-image:url(bg_desktop_dark_1600x1280.jpg)}
+.d .banner{position:absolute;left:0;top:0;width:400px;height:640px}
+.d .kv-t{position:absolute;left:24px;right:24px;top:40px}
+.d .gift{position:absolute;left:50%;transform:translateX(-46%);bottom:40px;width:310px;-webkit-mask:linear-gradient(180deg,#000 80%,transparent);mask:linear-gradient(180deg,#000 80%,transparent)}
+.d .dots{position:absolute;left:0;right:0;bottom:18px}
+.d .form{position:absolute;left:448px;right:56px;top:50%;transform:translateY(-50%)}
+.d .x{right:20px;top:18px}
+
+/* ---------- phone 375x812 ---------- */
+.m{width:375px;height:812px;border-radius:44px}
+.m .bg{background-image:url(bg_mobile_light_1080x2400.jpg)}
+.m.dark .bg{background-image:url(bg_mobile_dark_1080x2400.jpg)}
+.sb{position:absolute;left:0;right:0;top:0;height:47px;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 34px;font:600 15px Inter,sans-serif;color:var(--title);z-index:4}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:4}
+.m .banner{position:absolute;left:0;right:0;top:47px;height:200px}
+.m .x{left:12px;top:6px}
+.m .x.r{left:auto;right:12px}
+.m .kv-t{position:absolute;left:16px;top:40px;width:214px;align-items:flex-start;text-align:left}
+.m .slogan{font-size:12px}
+.m .word{font-size:30px}.m .word svg{width:13px;height:13px}
+.m .tag{font-size:15px;padding:3px 10px 4px;margin-top:6px;border-width:1.5px}
+.m .head{font-size:19px;margin-top:6px;-webkit-text-stroke-width:4px}
+.m .gift{position:absolute;right:4px;top:34px;height:150px;-webkit-mask:linear-gradient(180deg,#000 78%,transparent);mask:linear-gradient(180deg,#000 78%,transparent)}
+.m .dots{position:absolute;left:0;right:0;bottom:6px}
+.m .form{position:absolute;left:20px;right:20px;top:270px}
+.m .form h2{font-size:18px}
+.home{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--title)}
+</style>
+</head>
+<body>
+<template id="gift">
+<svg class="gift" viewBox="0 0 320 300" fill="none" aria-hidden="true">
+ <defs>
+  <radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#FFE28C" stop-opacity=".75"/><stop offset=".55" stop-color="#F6C95E" stop-opacity=".18"/><stop offset="1" stop-color="#F6C95E" stop-opacity="0"/></radialGradient>
+  <linearGradient id="boxF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D6BF0"/><stop offset="1" stop-color="#6C2BD9"/></linearGradient>
+  <linearGradient id="boxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B23B8"/><stop offset="1" stop-color="#3F1585"/></linearGradient>
+  <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B48CF5"/><stop offset="1" stop-color="#8048E6"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE28C"/><stop offset="1" stop-color="#E8AA3C"/></linearGradient>
+  <linearGradient id="goldS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8AA3C"/><stop offset="1" stop-color="#C98A22"/></linearGradient>
+  <linearGradient id="mag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E066DB"/><stop offset="1" stop-color="#C93BC4"/></linearGradient>
+  <symbol id="spk" viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/></symbol>
+ </defs>
+ <circle cx="160" cy="150" r="150" fill="url(#glow)"/>
+ <!-- light rays from the box -->
+ <g opacity=".55" fill="#FFE9A8"><path d="M150 132 120 10h14Z"/><path d="M160 130 172 0h12Z"/><path d="M170 134 236 28l10 6Z"/><path d="M150 136 76 40l9-7Z"/></g>
+ <!-- box: front and side -->
+ <path d="M84 160h128v108a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8Z" fill="url(#boxF)"/>
+ <path d="M212 160l26-14v104a8 8 0 0 1-4 7l-22 19Z" fill="url(#boxS)"/>
+ <rect x="138" y="160" width="22" height="116" fill="url(#gold)"/>
+ <path d="M212 160l26-14v20l-26 14Z" fill="url(#goldS)" opacity=".0"/>
+ <path d="M220 156l8-4v118l-8 7Z" fill="url(#goldS)"/>
+ <!-- lid, tilted open -->
+ <g transform="rotate(-9 150 138)">
+  <path d="M72 128h156l20-10v24l-20 12H72a6 6 0 0 1-6-6v-14a6 6 0 0 1 6-6Z" fill="url(#lid)"/>
+  <path d="M228 128l20-10v24l-20 12Z" fill="#6A2FC9"/>
+  <rect x="134" y="128" width="26" height="26" fill="url(#gold)"/>
+  <!-- bow -->
+  <path d="M147 127c-30-34-62-28-58-10 4 15 34 14 58 10Z" fill="url(#gold)"/>
+  <path d="M147 127c30-34 62-28 58-10-4 15-34 14-58 10Z" fill="url(#gold)"/>
+  <path d="M147 127c-22-20-40-17-42-9" stroke="#C98A22" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M147 127c22-20 40-17 42-9" stroke="#C98A22" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M140 130l-18 26 10-2 6 9 10-30Z" fill="#E8AA3C"/><path d="M154 130l18 26-10-2-6 9-10-30Z" fill="#E8AA3C"/>
+  <circle cx="147" cy="128" r="9" fill="#FFE28C" stroke="#E8AA3C" stroke-width="2"/>
+ </g>
+ <!-- rewards flying out: stars and tokens in brand colours -->
+ <g fill="#F6C95E"><use href="#spk" x="48" y="40" width="22" height="22"/><use href="#spk" x="250" y="58" width="26" height="26"/><use href="#spk" x="268" y="150" width="14" height="14"/><use href="#spk" x="30" y="150" width="16" height="16"/><use href="#spk" x="206" y="20" width="12" height="12"/></g>
+ <g fill="#FFF"><use href="#spk" x="96" y="70" width="12" height="12"/><use href="#spk" x="228" y="104" width="10" height="10"/></g>
+ <g><circle cx="58" cy="104" r="11" fill="url(#gold)"/><path d="M58 98l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5Z" fill="#C98A22"/>
+  <circle cx="262" cy="214" r="9" fill="url(#gold)"/><path d="M262 209l1.6 3.2 3.4.4-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.4Z" fill="#C98A22"/>
+  <rect x="222" y="66" width="14" height="14" rx="3" transform="rotate(20 229 73)" fill="url(#mag)"/>
+  <rect x="86" y="200" width="11" height="11" rx="2" transform="rotate(-24 91 205)" fill="url(#mag)"/>
+  <circle cx="40" cy="236" r="5" fill="#9D6BF0"/><circle cx="286" cy="96" r="4" fill="#C93BC4"/></g>
+</svg>
+</template>
+<template id="star"><svg viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#F6C95E"/></svg></template>
+<template id="type">
+ <div class="kv-t"><div class="slogan">Every step, a new star.</div><div class="word"><b>NOVA</b><span class="st"></span></div><div class="tag">WELCOME TO NOVA</div><div class="head">Unlock Your Exclusive<br>Welcome Gift</div></div>
+</template>
+<template id="form">
+ <div class="form">
+  <h2>Register Now</h2>
+  <div class="tabs"><span class="on">Phone</span><span>Username</span></div>
+  <div class="inp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="1.5" width="8" height="13" rx="1.6"/><path d="M7 12.2h2"/></svg>Enter phone number</div>
+  <div class="ref">Referral code (optional)<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4l2.5 2.5L7.5 4"/></svg></div>
+  <p class="terms">By clicking “Register”, you agree to our <a>Terms</a> and <a>Privacy Policy</a>.</p>
+  <div class="cta">Register</div>
+  <p class="alt">Have an account? <a>Log in</a></p>
+ </div>
+</template>
+<template id="xicon"><svg viewBox="0 0 18 18" fill="none" stroke="var(--icon)" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4 4 14"/></svg></template>
+<template id="help"><svg viewBox="0 0 18 18" fill="none" stroke="var(--icon)" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" stroke-linecap="round"/><circle cx="9" cy="12.6" r=".5" fill="var(--icon)"/></svg></template>
+
+<div class="nv d" id="dl"></div>
+<div class="nv d dark" id="dd"></div>
+<div class="nv m" id="ml"></div>
+<div class="nv m dark" id="md"></div>
+
+<script>
+const T=id=>document.getElementById(id).innerHTML;
+const dots='<div class="dots"><i class="on"></i><i></i></div>';
+for(const id of ['dl','dd']){
+  document.getElementById(id).innerHTML='<div class="bg"></div><div class="banner">'+T('type')+'<img class="gift" src="gift-d.png" alt="">'+dots+'</div><div class="x">'+T('xicon')+'</div>'+T('form');
+}
+for(const id of ['ml','md']){
+  document.getElementById(id).innerHTML='<div class="bg"></div><div class="island"></div><div class="sb"><span>9:41</span><span><svg width="66" height="12" viewBox="0 0 66 12" fill="var(--title)"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M33 3.5a9 9 0 0 1 11 0l-1.4 1.6a7 7 0 0 0-8.2 0Zm2.6 3a5 5 0 0 1 5.8 0L38.5 10Z"/><rect x="48" y="1" width="16" height="10" rx="3" fill="none" stroke="var(--title)"/><rect x="50" y="3" width="11" height="6" rx="1.5"/></svg></span></div>'+
+   '<div class="banner"><div class="x">'+T('xicon')+'</div><div class="x r">'+T('help')+'</div>'+T('type')+'<img class="gift" src="gift-m.png" alt="">'+dots+'</div>'+T('form')+'<div class="home"></div>';
+}
+document.querySelectorAll('.st').forEach(s=>s.innerHTML=T('star'));
+// unique gradient ids per copy so each SVG keeps its own defs
+document.querySelectorAll('svg.gift').forEach((g,i)=>{g.innerHTML=g.innerHTML.replace(/id="([^"]+)"/g,'id="$1_'+i+'"').replace(/url\(#([^)]+)\)/g,'url(#$1_'+i+')').replace(/href="#([^"]+)"/g,'href="#$1_'+i+'"');});
+</script>
+</body>
+</html>
